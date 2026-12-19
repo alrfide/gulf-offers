@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادات نقاء — حجز موعد (نموذج تجريبي)</title>
+<meta name="description" content="نموذج تجريبي لصفحة حجز عربية للعيادات والصالونات: اختر الخدمة والطبيب والموعد، ويصلك التأكيد عبر واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2b3e;--teal:#0e7c7b;--teal-d:#0a5f5e;--mint:#e7f3f1;--paper:#f7faf9;--line:#d8e6e3;--muted:#5d7370;--amber:#d98a1f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Readex Pro",system-ui,sans-serif;background:var(--paper);color:var(--navy);overflow-x:hidden;line-height:1.75}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+.demo-flag{background:var(--navy);color:#cfe6e2;text-align:center;font-size:.82rem;padding:.45rem 1rem}
+.demo-flag a{color:#7fd1c8;font-weight:600}
+.wrap{width:min(1080px,100%);margin:0 auto;padding:0 1.2rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;font-weight:700;font-size:1.35rem}
+.brand .mark{width:40px;height:40px;border-radius:13px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:1.25rem}
+.top .loc{color:var(--muted);font-size:.88rem;text-align:left}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;padding:1.4rem 0 2.6rem}
+.hero h1{font-size:clamp(2rem,5.4vw,3.2rem);line-height:1.4;font-weight:700}
+.hero h1 span{color:var(--teal)}
+.hero p{color:var(--muted);font-size:1.08rem;margin-top:.7rem;max-width:32rem}
+.hero .facts{display:flex;gap:1.6rem;margin-top:1.4rem;flex-wrap:wrap}
+.hero .facts b{display:block;font-size:1.25rem;color:var(--teal-d)}
+.hero .facts span{color:var(--muted);font-size:.86rem}
+.hero-photo{border-radius:28px;overflow:hidden;position:relative;box-shadow:0 26px 55px rgba(13,43,62,.2)}
+.hero-photo img{height:420px;width:100%;object-fit:cover}
+.hero-photo figcaption{position:absolute;inset-inline:1rem;bottom:1rem;background:rgba(255,255,255,.94);border-radius:16px;padding:.8rem 1.1rem;font-size:.92rem}
+.hero-photo figcaption b{color:var(--teal-d)}
+/* booking card */
+.book{background:#fff;border:1px solid var(--line);border-radius:28px;padding:2rem;margin-bottom:3rem;box-shadow:0 18px 44px rgba(13,43,62,.08)}
+.book h2{font-size:1.55rem;margin-bottom:.3rem}
+.book .hint{color:var(--muted);margin-bottom:1.6rem}
+.step-label{display:flex;align-items:center;gap:.6rem;font-weight:700;margin:1.7rem 0 .8rem}
+.step-label .n{width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--teal-d);display:grid;place-items:center;font-size:.9rem}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:.8rem}
+.svc{border:1.5px solid var(--line);border-radius:18px;padding:1rem;text-align:right;background:#fff;transition:.25s;width:100%}
+.svc:hover{border-color:var(--teal)}
+.svc.sel{border-color:var(--teal);background:var(--mint);box-shadow:0 8px 20px rgba(14,124,123,.14)}
+.svc h3{font-size:1.02rem}
+.svc p{color:var(--muted);font-size:.86rem}
+.svc .meta{display:flex;justify-content:space-between;margin-top:.6rem;font-weight:700;color:var(--teal-d)}
+.svc .meta span:last-child{color:var(--muted);font-weight:500;font-size:.85rem}
+.doc-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:.8rem}
+.doc{border:1.5px solid var(--line);border-radius:18px;padding:.9rem;display:flex;gap:.8rem;align-items:center;background:#fff;text-align:right;transition:.25s;width:100%}
+.doc:hover{border-color:var(--teal)}
+.doc.sel{border-color:var(--teal);background:var(--mint)}
+.doc img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.doc h3{font-size:.98rem}
+.doc p{color:var(--muted);font-size:.83rem}
+.days{display:flex;gap:.55rem;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:.6rem .95rem;text-align:center;min-width:76px;transition:.25s}
+.day small{display:block;color:var(--muted);font-size:.78rem}
+.day b{font-size:1.05rem}
+.day.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.day.sel small{color:#b9d4d1}
+.day:disabled{opacity:.38;cursor:default}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:.55rem}
+.slot{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:.6rem .3rem;font-weight:600;transition:.2s}
+.slot:hover:not(:disabled){border-color:var(--teal)}
+.slot.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+.slot:disabled{background:#eef2f1;color:#a7b8b4;text-decoration:line-through;cursor:default}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
+.field input{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:.75rem .95rem;font-family:inherit;font-size:1rem;background:#fff}
+.field input:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.summary{margin-top:1.8rem;background:var(--mint);border-radius:18px;padding:1.1rem 1.3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;align-items:center}
+.summary .txt{font-weight:600}
+.summary .txt span{color:var(--muted);font-weight:400}
+.confirm{width:100%;margin-top:1rem;background:#1faa55;color:#fff;border:none;border-radius:16px;padding:1.05rem;font-size:1.08rem;font-weight:700;transition:.25s}
+.confirm:disabled{background:#b7c8c4;cursor:default}
+.confirm:not(:disabled):hover{background:#178a44}
+.note{color:var(--muted);font-size:.85rem;text-align:center;margin-top:.6rem}
+footer{background:var(--navy);color:#b9d4d1;padding:2.2rem 0;text-align:center;font-size:.92rem}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero-photo img{height:280px}.fields{grid-template-columns:1fr}.book{padding:1.3rem}}
+</style>
+</head>
+<body>
+<div class="demo-flag">نموذج تجريبي — اسم العيادة والأطباء والأسعار للعرض فقط، ويُبنى بنفس الأسلوب لعيادتك أو صالونك. <a href="index.html">صفحة العرض والسعر</a></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="mark">ن</span> عيادات نقاء</div>
+    <div class="loc">جدة · حي الروضة<br>السبت – الخميس، 10 ص – 10 م</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>موعدك القادم… <span>محجوز في دقيقة</span>، بلا مكالمات وبلا انتظار على الخط</h1>
+      <p>اختر الخدمة والطبيب والوقت الذي يناسبك من المواعيد المتاحة فعلياً، ويصلنا حجزك على واتساب فوراً لنؤكده لك. أسنان وجلدية وتجميل تحت سقف واحد.</p>
+      <div class="facts">
+        <div><b>3</b><span>تخصصات في مكان واحد</span></div>
+        <div><b>حجز فوري</b><span>من جوالك، في أي وقت</span></div>
+        <div><b>تذكير واتساب</b><span>قبل موعدك بيوم</span></div>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="../assets/img/photo-1622253692010-333f2da6031d.jpg" alt="طبيب في عيادات نقاء" onerror="this.src='../assets/img/photo-1559839734-2b71ea197ec2.jpg'">
+      <figcaption><b>المواعيد المعروضة محدّثة:</b> ما تراه متاحاً هو متاح فعلاً، والمحجوز يظهر مشطوباً.</figcaption>
+    </figure>
+  </section>
+
+  <section class="book" id="book">
+    <h2>احجز موعدك</h2>
+    <p class="hint">أربع خطوات قصيرة، ولا حاجة لإنشاء حساب.</p>
+
+    <div class="step-label"><span class="n">1</span> اختر الخدمة</div>
+    <div class="svc-grid" id="services"></div>
+
+    <div class="step-label"><span class="n">2</span> اختر الطبيب أو المختص</div>
+    <div class="doc-row" id="doctors"></div>
+
+    <div class="step-label"><span class="n">3</span> اختر اليوم والوقت</div>
+    <div class="days" id="days"></div>
+    <div class="slots" id="slots" style="margin-top:.8rem"></div>
+
+    <div class="step-label"><span class="n">4</span> بياناتك للتأكيد</div>
+    <div class="fields">
+      <div class="field"><label for="pName">الاسم الكريم</label><input id="pName" placeholder="مثال: سارة العتيبي" autocomplete="name"></div>
+      <div class="field"><label for="pPhone">رقم الجوال (واتساب)</label><input id="pPhone" inputmode="tel" placeholder="05xxxxxxxx" autocomplete="tel"></div>
+    </div>
+
+    <div class="summary">
+      <div class="txt" id="summaryTxt">اختر الخدمة والطبيب والموعد ليظهر ملخص حجزك هنا</div>
+      <div class="txt" id="summaryPrice"></div>
+    </div>
+    <button class="confirm" id="confirmBtn" disabled>تأكيد الحجز عبر واتساب</button>
+    <p class="note">في النموذج التجريبي تصل الرسالة موسومة «تجربة حجز» إلى مطوّر العرض، وفي نسختك تصل إلى رقم عيادتك مباشرة.</p>
+  </section>
+</div>
+
+<footer>عيادات نقاء — نموذج تجريبي لا يمثل منشأة حقيقية. نسختك تُبنى باسم منشأتك وخدماتك ومواعيدك.</footer>
+
+<script>
+const OWNER_WA = "967771796368";
+const SERVICES = [
+  {id:"clean", name:"تنظيف وتلميع أسنان", desc:"إزالة الجير والتصبغات السطحية", price:199, mins:45, dept:"أسنان"},
+  {id:"white", name:"تبييض أسنان بالليزر", desc:"جلسة واحدة مع فحص قبل التبييض", price:899, mins:60, dept:"أسنان"},
+  {id:"derm",  name:"استشارة جلدية", desc:"تشخيص وخطة علاج مكتوبة", price:250, mins:30, dept:"جلدية"},
+  {id:"hydra", name:"تنظيف بشرة عميق (هيدرافيشل)", desc:"تنظيف وترطيب ونضارة فورية", price:449, mins:60, dept:"تجميل"},
+  {id:"laser", name:"ليزر إزالة شعر — جلسة", desc:"منطقة واحدة، جهاز تبريد مدمج", price:349, mins:40, dept:"تجميل"}
+];
+const DOCTORS = [
+  {id:"any",  name:"أقرب موعد متاح", spec:"أي مختص متفرغ", img:"../assets/img/photo-1576091160399-112ba8d25d1d.jpg"},
+  {id:"d1",   name:"د. خالد الشمري", spec:"طب وتجميل الأسنان", img:"../assets/img/photo-1622253692010-333f2da6031d.jpg"},
+  {id:"d2",   name:"د. ريم القحطاني", spec:"جلدية وتجميل", img:"../assets/img/photo-1559839734-2b71ea197ec2.jpg"},
+  {id:"d3",   name:"أ. نورة الدوسري", spec:"أخصائية بشرة وليزر", img:"../assets/img/photo-1596462502278-27bfdc403348.jpg"}
+];
+const TIMES = ["10:00 ص","10:45 ص","11:30 ص","12:15 م","1:00 م","4:00 م","4:45 م","5:30 م","6:15 م","7:00 م","7:45 م","8:30 م"];
+const state = {svc:null, doc:DOCTORS[0], day:null, time:null};
+
+const $ = id => document.getElementById(id);
+const svcEl = $("services"), docEl = $("doctors"), daysEl = $("days"), slotsEl = $("slots");
+
+SERVICES.forEach(s => {
+  const b = document.createElement("button");
+  b.className = "svc"; b.dataset.id = s.id;
+  b.innerHTML = `<h3>${s.name}</h3><p>${s.desc} · ${s.dept}</p>
+    <div class="meta"><span>${s.price} ر.س</span><span>${s.mins} دقيقة</span></div>`;
+  b.onclick = () => { state.svc = s; mark(svcEl, b); update(); };
+  svcEl.appendChild(b);
+});
+DOCTORS.forEach(d => {
+  const b = document.createElement("button");
+  b.className = "doc" + (d.id === "any" ? " sel" : ""); b.dataset.id = d.id;
+  b.innerHTML = `<img src="${d.img}" alt="${d.name}" onerror="this.style.display='none'">
+    <span><h3>${d.name}</h3><p>${d.spec}</p></span>`;
+  b.onclick = () => { state.doc = d; mark(docEl, b); renderSlots(); update(); };
+  docEl.appendChild(b);
+});
+function mark(parent, btn){ parent.querySelectorAll("button").forEach(x => x.classList.remove("sel")); btn.classList.add("sel"); }
+
+// next 7 days, Friday closed (demo rule)
+const dayFmt = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", {weekday:"long"});
+const dateFmt = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", {day:"numeric", month:"long"});
+const days = [];
+for (let i = 0; days.length < 7 && i < 12; i++) {
+  const d = new Date(); d.setDate(d.getDate() + i);
+  days.push({date:d, closed:d.getDay() === 5, label: i === 0 ? "اليوم" : i === 1 ? "غداً" : dayFmt.format(d)});
+}
+days.forEach((d, i) => {
+  const b = document.createElement("button");
+  b.className = "day"; b.disabled = d.closed;
+  b.innerHTML = `<small>${d.closed ? "الجمعة · مغلق" : d.label}</small><b>${dateFmt.format(d.date)}</b>`;
+  b.onclick = () => { state.day = d; state.time = null; mark(daysEl, b); renderSlots(); update(); };
+  daysEl.appendChild(b);
+  if (!d.closed && !state.day) { state.day = d; b.classList.add("sel"); }
+});
+
+// deterministic "booked" pattern so the demo feels real and stable per day/doctor
+function isBooked(dayIdx, timeIdx){
+  const seed = (state.day.date.getDate() * 7 + dayIdx * 3 + timeIdx * 5 + state.doc.id.length * 11) % 9;
+  return seed < 3;
+}
+function renderSlots(){
+  slotsEl.innerHTML = "";
+  if (!state.day) return;
+  const dayIdx = days.indexOf(state.day);
+  TIMES.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.className = "slot" + (state.time === t ? " sel" : "");
+    b.textContent = t;
+    b.disabled = isBooked(dayIdx, i);
+    if (b.disabled) b.title = "محجوز";
+    b.onclick = () => { state.time = t; mark(slotsEl, b); update(); };
+    slotsEl.appendChild(b);
+  });
+}
+
+function update(){
+  const name = $("pName").value.trim(), phone = $("pPhone").value.trim();
+  const ready = state.svc && state.day && state.time && name.length >= 2 && phone.replace(/\D/g,"").length >= 9;
+  $("confirmBtn").disabled = !ready;
+  if (state.svc && state.day && state.time) {
+    $("summaryTxt").innerHTML =
+      `${state.svc.name} <span>مع</span> ${state.doc.name} <span>·</span> ${state.day.label} ${dateFmt.format(state.day.date)} <span>الساعة</span> ${state.time}`;
+    $("summaryPrice").textContent = state.svc.price + " ر.س · " + state.svc.mins + " دقيقة";
+  } else {
+    $("summaryTxt").textContent = "اختر الخدمة والطبيب والموعد ليظهر ملخص حجزك هنا";
+    $("summaryPrice").textContent = "";
+  }
+}
+$("pName").addEventListener("input", update);
+$("pPhone").addEventListener("input", update);
+
+$("confirmBtn").onclick = () => {
+  const msg = [
+    "[تجربة حجز] حجز جديد — عيادات نقاء (نموذج تجريبي)",
+    "الخدمة: " + state.svc.name + " (" + state.svc.price + " ر.س)",
+    "المختص: " + state.doc.name,
+    "الموعد: " + state.day.label + " " + dateFmt.format(state.day.date) + " — " + state.time,
+    "الاسم: " + $("pName").value.trim(),
+    "الجوال: " + $("pPhone").value.trim()
+  ].join("\n");
+  window.open("https://wa.me/" + OWNER_WA + "?text=" + encodeURIComponent(msg), "_blank");
+};
+
+renderSlots(); update();
+</script>
+</body>
+</html>

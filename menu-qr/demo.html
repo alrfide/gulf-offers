@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دار الزعفران — المنيو وطلب واتساب (نموذج تجريبي)</title>
+<meta name="description" content="نموذج تجريبي لمنيو QR عربي مع سلة طلب تصل إلى واتساب المطعم مباشرة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#221a12; --paper:#faf5ec; --cream:#f3ead9; --saffron:#c47b12; --saffron-d:#9c5f08;
+  --olive:#5c6636; --line:#e4d7bf; --card:#fffdf8; --muted:#7a6a55;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;line-height:1.7}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+.demo-flag{background:var(--ink);color:#f3ead9;text-align:center;font-size:.82rem;padding:.45rem 1rem}
+.demo-flag a{color:#f0b95a;font-weight:600}
+/* hero */
+.hero{position:relative;min-height:62svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,16,8,.88) 8%,rgba(24,16,8,.25) 55%,rgba(24,16,8,.15))}
+.hero-in{position:relative;z-index:2;width:min(1080px,100%);margin:0 auto;padding:2.2rem 1.2rem 2.6rem}
+.hero .kicker{letter-spacing:.14em;font-size:.8rem;color:#f0c987;font-weight:600}
+.hero h1{font-family:"Aref Ruqaa",serif;font-size:clamp(2.6rem,9vw,4.6rem);line-height:1.25;font-weight:700}
+.hero p.sub{max-width:34rem;color:#f6ecda;font-size:1.05rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.hero-meta span{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.22rem .85rem;font-size:.85rem;background:rgba(24,16,8,.35);backdrop-filter:blur(4px)}
+/* category bar */
+.cats{position:sticky;top:0;z-index:30;background:rgba(250,245,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.cats-in{width:min(1080px,100%);margin:0 auto;display:flex;gap:.5rem;overflow-x:auto;padding:.7rem 1.2rem;scrollbar-width:none}
+.cats-in::-webkit-scrollbar{display:none}
+.cat-btn{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.42rem 1.15rem;font-size:.95rem;font-weight:500;transition:.25s}
+.cat-btn.active{background:var(--ink);color:#f6ecda;border-color:var(--ink)}
+main{width:min(1080px,100%);margin:0 auto;padding:1.6rem 1.2rem 8.5rem}
+.sec-title{font-family:"Aref Ruqaa",serif;font-size:1.9rem;margin:1.8rem 0 .2rem}
+.sec-note{color:var(--muted);font-size:.92rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.dish:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(60,40,10,.13)}
+.dish .ph{height:150px;overflow:hidden;position:relative}
+.dish .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dish:hover .ph img{transform:scale(1.06)}
+.tag{position:absolute;top:.6rem;inset-inline-start:.6rem;background:var(--saffron);color:#fff;font-size:.72rem;font-weight:700;border-radius:999px;padding:.14rem .7rem}
+.dish .bd{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.25rem;flex:1}
+.dish h3{font-size:1.08rem}
+.dish p{color:var(--muted);font-size:.88rem;flex:1}
+.dish .row{display:flex;align-items:center;justify-content:space-between;margin-top:.55rem}
+.price{font-weight:700;color:var(--saffron-d);font-size:1.05rem}
+.price small{font-weight:500;color:var(--muted)}
+.add{background:var(--ink);color:#f6ecda;border:none;border-radius:999px;padding:.5rem 1.2rem;font-weight:600;font-size:.92rem;transition:.25s}
+.add:hover{background:var(--saffron-d)}
+.qty{display:none;align-items:center;gap:.7rem;background:var(--cream);border-radius:999px;padding:.28rem .7rem}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1rem;line-height:1}
+.qty b{min-width:1.2rem;text-align:center}
+.dish.in-cart .add{display:none}
+.dish.in-cart .qty{display:flex}
+/* cart bar + drawer */
+.cart-bar{position:fixed;inset-inline:0;bottom:0;z-index:40;padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(250,245,236,.97) 70%,transparent)}
+.cart-bar button{width:min(640px,100%);margin:0 auto;display:flex;justify-content:space-between;align-items:center;background:var(--olive);color:#fff;border:none;border-radius:16px;padding:1rem 1.3rem;font-size:1.02rem;font-weight:700;box-shadow:0 12px 28px rgba(70,80,30,.35);transition:transform .2s}
+.cart-bar button:disabled{background:#b9b09c;box-shadow:none;cursor:default}
+.overlay{position:fixed;inset:0;background:rgba(24,16,8,.55);z-index:50;opacity:0;pointer-events:none;transition:.3s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;inset-inline:0;bottom:0;z-index:60;background:var(--paper);border-radius:24px 24px 0 0;max-height:88svh;overflow-y:auto;transform:translateY(105%);transition:transform .45s cubic-bezier(.22,1,.36,1);padding:1.3rem 1.2rem 2rem}
+.drawer.open{transform:none}
+.drawer-in{width:min(640px,100%);margin:0 auto}
+.drawer h2{font-family:"Aref Ruqaa",serif;font-size:1.7rem}
+.drawer .close{float:left;background:var(--cream);border:none;width:36px;height:36px;border-radius:50%;font-size:1rem}
+.line-item{display:flex;justify-content:space-between;align-items:center;padding:.65rem 0;border-bottom:1px dashed var(--line)}
+.line-item .nm{font-weight:600}
+.line-item .dt{color:var(--muted);font-size:.85rem}
+.seg{display:flex;gap:.5rem;margin:1rem 0}
+.seg button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.65rem .3rem;font-weight:600;font-size:.93rem}
+.seg button.active{background:var(--ink);color:#f6ecda;border-color:var(--ink)}
+.field{margin:.8rem 0}
+.field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:.7rem .9rem;font-family:inherit;font-size:1rem}
+.totals{margin-top:1rem;background:var(--cream);border-radius:14px;padding:.9rem 1.1rem}
+.totals div{display:flex;justify-content:space-between;padding:.18rem 0}
+.totals .grand{font-weight:700;font-size:1.12rem;border-top:1px solid var(--line);margin-top:.4rem;padding-top:.55rem}
+.send{width:100%;margin-top:1.1rem;background:#1faa55;color:#fff;border:none;border-radius:16px;padding:1.05rem;font-size:1.08rem;font-weight:700}
+.send:hover{background:#178a44}
+.empty{color:var(--muted);text-align:center;padding:1.6rem 0}
+footer{background:var(--ink);color:#d9cbb2;padding:2.2rem 1.2rem 9rem;text-align:center;font-size:.92rem}
+footer .brand{font-family:"Aref Ruqaa",serif;font-size:1.6rem;color:#f6ecda}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:.7rem}.dish .ph{height:104px}.dish p{display:none}.add{padding:.45rem .8rem}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.dish p{display:block}}
+</style>
+</head>
+<body>
+<div class="demo-flag">نموذج تجريبي — اسم المطعم والأصناف والأسعار للعرض فقط، ويُبنى بنفس الأسلوب لنشاطك. <a href="index.html">صفحة العرض والسعر</a></div>
+
+<header class="hero">
+  <img class="bg" src="../assets/img/photo-1414235077428-338989a2e8c0.jpg" alt="أجواء مطعم دار الزعفران">
+  <div class="hero-in">
+    <div class="kicker">الرياض · حي الياسمين</div>
+    <h1>دار الزعفران</h1>
+    <p class="sub">مطبخ خليجي على أصوله: كبسة ومندي ومشويات تُحضَّر عند الطلب. اختر أطباقك هنا، ويصلنا طلبك على واتساب كاملاً بلا مكالمة وبلا انتظار.</p>
+    <div class="hero-meta">
+      <span>يومياً 12 ظهراً – 12 منتصف الليل</span>
+      <span>توصيل داخل الحي 15 ر.س</span>
+      <span>الطلب من هذا المنيو مباشرة</span>
+    </div>
+  </div>
+</header>
+
+<nav class="cats" aria-label="أقسام المنيو"><div class="cats-in" id="cats"></div></nav>
+
+<main id="menu"></main>
+
+<footer>
+  <div class="brand">دار الزعفران</div>
+  <p>طريق الملك فهد، حي الياسمين، الرياض — نموذج تجريبي لا يمثل مطعماً حقيقياً.</p>
+</footer>
+
+<div class="cart-bar">
+  <button id="cartBtn" disabled>
+    <span id="cartLabel">سلتك فارغة — اختر طبقاً</span>
+    <span id="cartTotal"></span>
+  </button>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<section class="drawer" id="drawer" aria-label="سلة الطلب">
+  <div class="drawer-in">
+    <button class="close" id="closeDrawer" aria-label="إغلاق">✕</button>
+    <h2>طلبك</h2>
+    <div id="cartLines"></div>
+    <div class="seg" id="orderType" role="group" aria-label="نوع الطلب">
+      <button data-type="استلام من المطعم" class="active">استلام</button>
+      <button data-type="توصيل">توصيل</button>
+      <button data-type="طلب على الطاولة">على الطاولة</button>
+    </div>
+    <div class="field"><label for="custName">الاسم</label><input id="custName" placeholder="مثال: أبو فهد" autocomplete="name"></div>
+    <div class="field" id="tableField" hidden><label for="tableNo">رقم الطاولة</label><input id="tableNo" inputmode="numeric" placeholder="مثال: 7"></div>
+    <div class="field"><label for="notes">ملاحظات (اختياري)</label><textarea id="notes" rows="2" placeholder="مثال: بدون بصل، الشطة على جنب"></textarea></div>
+    <div class="totals">
+      <div><span>المجموع الفرعي</span><span id="subTotal">0 ر.س</span></div>
+      <div id="deliveryRow" hidden><span>رسوم التوصيل</span><span>15 ر.س</span></div>
+      <div class="grand"><span>الإجمالي</span><span id="grandTotal">0 ر.س</span></div>
+    </div>
+    <button class="send" id="sendBtn">إرسال الطلب عبر واتساب</button>
+    <p style="color:var(--muted);font-size:.85rem;text-align:center;margin-top:.6rem">في النموذج التجريبي تصل الرسالة موسومة «تجربة منيو» إلى مطوّر العرض، وفي نسختك تصل إلى رقم مطعمك مباشرة.</p>
+  </div>
+</section>
+
+<script>
+const OWNER_WA = "967771796368";
+const IMG = id => "../assets/img/" + id + ".jpg";
+const MENU = [
+ {cat:"الأطباق الرئيسية", note:"تُقدَّم مع صلصة الدقوس والليمون", items:[
+   {id:"kabsa", name:"كبسة لحم غنم", desc:"أرز بسمتي بالزعفران ولحم غنم طري يُطهى على مهل", price:68, tag:"الأكثر طلباً", img:"photo-1600891964092-4316c288032e"},
+   {id:"mandi", name:"مندي دجاج", desc:"نصف دجاجة مدخّنة على الفحم مع أرز مندي وبيض مسلوق", price:42, img:"photo-1504674900247-0877df9cc836"},
+   {id:"jareesh", name:"جريش باللبن", desc:"جريش قمح مطبوخ باللبن والسمن البري على الطريقة النجدية", price:28, img:"photo-1546069901-ba9599a7e63c"},
+   {id:"margoug", name:"مرقوق لحم", desc:"عجين مرقوق مع لحم وخضار الموسم في مرق غني", price:45, img:"photo-1476224203421-9ac39bcb3327"}
+ ]},
+ {cat:"المشويات", note:"على الفحم، وتُوزن قبل الشوي", items:[
+   {id:"mixgrill", name:"مشكل مشويات", desc:"كباب وتكة وريش مع خبز تنور وبصل مشوي", price:85, tag:"يكفي شخصين", img:"photo-1555396273-367ea4eb4db5"},
+   {id:"kebab", name:"كباب لحم", desc:"أربعة أسياخ كباب متبّلة بالبهارات الخليجية", price:48, img:"photo-1517248135467-4c7edcad34c4"}
+ ]},
+ {cat:"المقبلات والسلطات", note:"بداية خفيفة قبل الطبق الرئيسي", items:[
+   {id:"sambosa", name:"سمبوسة لحم", desc:"ست حبات سمبوسة مقرمشة بحشوة لحم وبقدونس", price:18, img:"photo-1546069901-ba9599a7e63c"},
+   {id:"fattoush", name:"فتوش الدار", desc:"خضار موسمية وخبز محمّص ودبس رمان", price:22, img:"photo-1504674900247-0877df9cc836"}
+ ]},
+ {cat:"الحلويات والمشروبات", note:"ختامها مسك", items:[
+   {id:"kunafa", name:"كنافة نابلسية", desc:"كنافة بالجبن والقطر تُخبز عند الطلب", price:26, tag:"تُخبز عند الطلب", img:"photo-1551024506-0bccd828d307"},
+   {id:"karak", name:"كرك بالهيل", desc:"شاي كرك مركز بالحليب والهيل والزعفران", price:10, img:"photo-1571934811356-5cc061b6821f"},
+   {id:"laban", name:"لبن رائب", desc:"لبن بارد بالنعناع، رفيق الكبسة الأول", price:8, img:"photo-1626200419199-391ae4be7a41"}
+ ]}
+];
+const cart = new Map();
+const byId = {};
+MENU.forEach(s => s.items.forEach(i => byId[i.id] = i));
+
+const catsEl = document.getElementById("cats");
+const menuEl = document.getElementById("menu");
+MENU.forEach((sec, si) => {
+  const b = document.createElement("button");
+  b.className = "cat-btn" + (si === 0 ? " active" : "");
+  b.textContent = sec.cat;
+  b.onclick = () => {
+    document.querySelectorAll(".cat-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById("sec-" + si).scrollIntoView({behavior:"smooth", block:"start"});
+  };
+  catsEl.appendChild(b);
+
+  const s = document.createElement("section");
+  s.id = "sec-" + si;
+  s.style.scrollMarginTop = "64px";
+  s.innerHTML = `<h2 class="sec-title">${sec.cat}</h2><p class="sec-note">${sec.note}</p>`;
+  const g = document.createElement("div"); g.className = "grid";
+  sec.items.forEach(it => {
+    const d = document.createElement("article");
+    d.className = "dish"; d.id = "dish-" + it.id;
+    d.innerHTML = `
+      <div class="ph"><img loading="lazy" src="${IMG(it.img)}" alt="${it.name}" onerror="this.parentElement.style.background='var(--cream)';this.remove()">${it.tag ? `<span class="tag">${it.tag}</span>` : ""}</div>
+      <div class="bd">
+        <h3>${it.name}</h3><p>${it.desc}</p>
+        <div class="row">
+          <span class="price">${it.price} <small>ر.س</small></span>
+          <button class="add" data-add="${it.id}">أضف للطلب</button>
+          <span class="qty">
+            <button data-dec="${it.id}" aria-label="إنقاص">−</button>
+            <b id="qty-${it.id}">0</b>
+            <button data-inc="${it.id}" aria-label="زيادة">+</button>
+          </span>
+        </div>
+      </div>`;
+    g.appendChild(d);
+  });
+  s.appendChild(g);
+  menuEl.appendChild(s);
+});
+
+let orderType = "استلام من المطعم";
+const fmt = n => n.toLocaleString("ar-SA-u-nu-latn") + " ر.س";
+
+function render(){
+  let count = 0, sub = 0;
+  cart.forEach((q, id) => { count += q; sub += q * byId[id].price; });
+  MENU.forEach(s => s.items.forEach(it => {
+    const q = cart.get(it.id) || 0;
+    document.getElementById("dish-" + it.id).classList.toggle("in-cart", q > 0);
+    document.getElementById("qty-" + it.id).textContent = q;
+  }));
+  const btn = document.getElementById("cartBtn");
+  btn.disabled = count === 0;
+  document.getElementById("cartLabel").textContent = count === 0
+    ? "سلتك فارغة — اختر طبقاً"
+    : `عرض الطلب · ${count} ${count === 1 ? "صنف" : "أصناف"}`;
+  document.getElementById("cartTotal").textContent = count ? fmt(sub) : "";
+
+  const lines = document.getElementById("cartLines");
+  if (count === 0) {
+    lines.innerHTML = `<p class="empty">لم تختر شيئاً بعد.</p>`;
+  } else {
+    lines.innerHTML = "";
+    cart.forEach((q, id) => {
+      const it = byId[id];
+      const row = document.createElement("div");
+      row.className = "line-item";
+      row.innerHTML = `<div><div class="nm">${it.name}</div><div class="dt">${q} × ${it.price} ر.س</div></div>
+        <span class="qty" style="display:flex">
+          <button data-dec="${id}" aria-label="إنقاص">−</button><b>${q}</b>
+          <button data-inc="${id}" aria-label="زيادة">+</button>
+        </span>
+        <b>${fmt(q * it.price)}</b>`;
+      lines.appendChild(row);
+    });
+  }
+  const delivery = orderType === "توصيل" && count > 0 ? 15 : 0;
+  document.getElementById("deliveryRow").hidden = delivery === 0;
+  document.getElementById("subTotal").textContent = fmt(sub);
+  document.getElementById("grandTotal").textContent = fmt(sub + delivery);
+}
+
+document.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]"), inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
+  const id = add?.dataset.add || inc?.dataset.inc || dec?.dataset.dec;
+  if (!id) return;
+  let q = cart.get(id) || 0;
+  q += dec ? -1 : 1;
+  if (q <= 0) cart.delete(id); else cart.set(id, q);
+  render();
+});
+
+const drawer = document.getElementById("drawer"), overlay = document.getElementById("overlay");
+const openDrawer = o => { drawer.classList.toggle("open", o); overlay.classList.toggle("open", o); };
+document.getElementById("cartBtn").onclick = () => openDrawer(true);
+document.getElementById("closeDrawer").onclick = () => openDrawer(false);
+overlay.onclick = () => openDrawer(false);
+
+document.getElementById("orderType").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#orderType button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  orderType = b.dataset.type;
+  document.getElementById("tableField").hidden = orderType !== "طلب على الطاولة";
+  render();
+});
+
+document.getElementById("sendBtn").onclick = () => {
+  if (cart.size === 0) return;
+  let sub = 0; const lines = [];
+  cart.forEach((q, id) => { const it = byId[id]; sub += q * it.price; lines.push(`• ${it.name} × ${q} = ${q * it.price} ر.س`); });
+  const delivery = orderType === "توصيل" ? 15 : 0;
+  const name = document.getElementById("custName").value.trim();
+  const table = document.getElementById("tableNo").value.trim();
+  const notes = document.getElementById("notes").value.trim();
+  const msg = [
+    "[تجربة منيو] طلب جديد — دار الزعفران (نموذج تجريبي)",
+    "النوع: " + orderType + (orderType === "طلب على الطاولة" && table ? " رقم " + table : ""),
+    name ? "الاسم: " + name : null,
+    "—", ...lines, "—",
+    delivery ? "رسوم التوصيل: 15 ر.س" : null,
+    "الإجمالي: " + (sub + delivery) + " ر.س",
+    notes ? "ملاحظات: " + notes : null
+  ].filter(Boolean).join("\n");
+  window.open("https://wa.me/" + OWNER_WA + "?text=" + encodeURIComponent(msg), "_blank");
+};
+render();
+</script>
+</body>
+</html>

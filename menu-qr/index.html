@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سُفرة — منيو QR وطلبات واتساب لمطعمك بلا عمولة | عبد العليم الرفيد</title>
+<meta name="description" content="منيو عربي بهوية مطعمك: العميل يمسح رمز QR، يختار أطباقه، ويصلك الطلب كاملاً على واتساب. إعداد كامل خلال 3 أيام بسعر إطلاق 349 ر.س.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#221a12;--paper:#faf5ec;--cream:#f3ead9;--saffron:#c47b12;--saffron-d:#9c5f08;--olive:#5c6636;--line:#e4d7bf;--muted:#7a6a55}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;line-height:1.75}
+img{max-width:100%}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:0 1.2rem}
+a{color:inherit}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.logo{font-family:"Aref Ruqaa",serif;font-size:1.9rem;font-weight:700}
+.logo i{color:var(--saffron);font-style:normal}
+.topbar .who{font-size:.88rem;color:var(--muted);text-align:left}
+.btn{display:inline-block;background:var(--ink);color:#f6ecda;text-decoration:none;font-weight:700;border-radius:999px;padding:.85rem 1.9rem;transition:.25s;border:1px solid var(--ink)}
+.btn:hover{background:var(--saffron-d);border-color:var(--saffron-d);transform:translateY(-2px)}
+.btn.wa{background:#1faa55;border-color:#1faa55;color:#fff}
+.btn.wa:hover{background:#178a44}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--cream)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding:2.2rem 0 3.4rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;color:var(--saffron-d);font-weight:700;font-size:.9rem;letter-spacing:.06em}
+.eyebrow::before{content:"";width:2rem;height:2px;background:var(--saffron)}
+h1{font-family:"Aref Ruqaa",serif;font-size:clamp(2.3rem,6.2vw,4rem);line-height:1.35;margin:.6rem 0 1rem}
+h1 .hl{color:var(--saffron-d);position:relative;white-space:nowrap}
+.lede{font-size:1.14rem;color:#4c3f2e;max-width:36rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem}
+.hero-points{display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;margin-top:1.4rem;font-size:.94rem;color:var(--muted)}
+.hero-points b{color:var(--olive)}
+.phone{justify-self:center;width:min(330px,88vw);background:#171008;border-radius:44px;padding:12px;box-shadow:0 34px 70px rgba(50,32,5,.35);transform:rotate(-2deg)}
+.phone .scr{border-radius:34px;overflow:hidden;background:#fff;height:600px}
+.phone iframe{width:100%;height:100%;border:0}
+.phone-cap{text-align:center;color:var(--muted);font-size:.86rem;margin-top:.9rem}
+/* marquee */
+.marquee{background:var(--ink);color:#f0dcae;overflow:hidden;padding:.75rem 0;transform:rotate(-.6deg)}
+.marquee-track{display:flex;gap:2.6rem;width:max-content;animation:slide 30s linear infinite;font-family:"Aref Ruqaa",serif;font-size:1.25rem;white-space:nowrap}
+@keyframes slide{to{transform:translateX(50%)}}
+section{padding:3.6rem 0}
+h2{font-family:"Aref Ruqaa",serif;font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.4;margin-bottom:.5rem}
+.sub{color:var(--muted);max-width:42rem;margin-bottom:2rem}
+/* calculator */
+.calc{background:var(--ink);color:#f6ecda;border-radius:28px;padding:2.2rem;display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
+.calc h2{color:#fff}
+.calc .sub{color:#cdbd9d}
+.calc label{display:block;font-weight:600;margin:1.2rem 0 .35rem}
+.calc output{color:#f0b95a;font-weight:700}
+.calc input[type=range]{width:100%;accent-color:var(--saffron);height:2rem}
+.calc-result{background:rgba(255,255,255,.06);border:1px dashed #8a744e;border-radius:20px;padding:1.6rem;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.calc-result .big{font-family:"Aref Ruqaa",serif;font-size:clamp(2.2rem,6vw,3.4rem);color:#f0b95a;line-height:1.3}
+.calc-result p{color:#cdbd9d;font-size:.92rem}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;counter-reset:st}
+.step{border-top:3px solid var(--ink);padding-top:1.1rem}
+.step .no{font-family:"Aref Ruqaa",serif;font-size:2.6rem;color:var(--saffron);line-height:1}
+.step h3{margin:.4rem 0 .3rem;font-size:1.15rem}
+.step p{color:var(--muted);font-size:.96rem}
+/* includes */
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:start}
+.inc ul{list-style:none}
+.inc li{padding:.75rem 0;border-bottom:1px dashed var(--line);display:flex;gap:.7rem}
+.inc li::before{content:"✓";color:var(--olive);font-weight:700}
+.inc li.no::before{content:"—";color:var(--muted)}
+.qr-box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:1.8rem;text-align:center}
+.qr-box #qr{display:flex;justify-content:center;margin:1rem auto}
+.qr-box #qr img,.qr-box #qr canvas{border:8px solid #fff;box-shadow:0 6px 22px rgba(60,40,10,.15)}
+.qr-box p{color:var(--muted);font-size:.92rem}
+/* pricing ticket */
+.ticket{background:#fff;border:2px solid var(--ink);border-radius:26px;display:grid;grid-template-columns:1.2fr .8fr;overflow:hidden}
+.ticket .main{padding:2.2rem}
+.ticket .stub{background:var(--cream);border-inline-start:2px dashed var(--ink);padding:2.2rem;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:.4rem}
+.price-now{font-family:"Aref Ruqaa",serif;font-size:3.6rem;line-height:1.2;color:var(--saffron-d)}
+.price-now small{font-size:1.2rem}
+.ticket ul{list-style:none;margin-top:1rem}
+.ticket li{padding:.42rem 0;display:flex;gap:.6rem}
+.ticket li::before{content:"✓";color:var(--olive);font-weight:700}
+.faq details{border-bottom:1px solid var(--line);padding:1rem 0}
+.faq summary{font-weight:700;cursor:pointer;font-size:1.05rem}
+.faq p{color:var(--muted);padding-top:.5rem;max-width:46rem}
+.final{background:var(--olive);color:#fff;border-radius:28px;padding:2.6rem 2rem;text-align:center}
+.final h2{color:#fff}
+.final p{color:#e6ead2;max-width:36rem;margin:0 auto 1.6rem}
+footer{padding:2.4rem 0 3rem;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.reveal{opacity:0;transform:translateY(26px)}
+.no-gsap .reveal{opacity:1;transform:none}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:1rem}
+  .calc,.inc,.ticket{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .ticket .stub{border-inline-start:none;border-top:2px dashed var(--ink)}
+  .phone .scr{height:540px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo">سُفرة<i>.</i></div>
+    <div class="who">من عبد العليم الرفيد<br>مطوّر مواقع عربية للأنشطة الصغيرة</div>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="eyebrow">للمطاعم والمقاهي في الخليج</span>
+      <h1>منيو مطعمك على جوال عميلك، وطلبه يصلك واتساب… <span class="hl">بلا عمولة</span></h1>
+      <p class="lede">يمسح العميل رمز QR على الطاولة أو من حسابك في إنستغرام، يتصفح منيو بهوية مطعمك وأسعارك بالريال، يبني طلبه، ويضغط زراً واحداً — فيصلك على واتساب طلباً مكتوباً كاملاً بالأصناف والكميات والإجمالي. لا تطبيق يقتطع من كل طلب، ولا مكالمات تضيع في الزحمة.</p>
+      <div class="hero-cta">
+        <a class="btn wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%86%D9%8A%D9%88%20QR%20%D9%88%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20(%D8%B3%D9%81%D8%B1%D8%A9)%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20349%20%D8%B1.%D8%B3" target="_blank" rel="noopener">اطلب منيوك على واتساب</a>
+        <a class="btn ghost" href="demo.html">جرّب النموذج الحي</a>
+      </div>
+      <div class="hero-points">
+        <span><b>3 أيام</b> من استلام منيوك</span>
+        <span><b>دفعة واحدة</b> بلا اشتراك شهري</span>
+        <span><b>عربي كامل</b> مصمم للجوال أولاً</span>
+      </div>
+    </div>
+    <div>
+      <div class="phone"><div class="scr"><iframe src="demo.html" title="نموذج حي لمنيو دار الزعفران" loading="lazy"></iframe></div></div>
+      <p class="phone-cap">هذا النموذج يعمل الآن: أضف أطباقاً وأرسل طلباً تجريبياً بنفسك</p>
+    </div>
+  </header>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<div class="wrap">
+  <section>
+    <div class="calc reveal">
+      <div>
+        <h2>كم تأخذ العمولة منك كل شهر؟</h2>
+        <p class="sub">حرّك الأرقام بأرقام مطعمك أنت. الحاسبة لا تدّعي شيئاً عن نشاطك — هي فقط تُظهر حجم ما يخرج من كل طلب عبر وسيط، مقابل طلب مباشر على واتسابك بلا وسيط.</p>
+        <label>طلباتك اليومية عبر التطبيقات: <output id="oOrders">25</output> طلباً</label>
+        <input type="range" id="rOrders" min="5" max="150" value="25">
+        <label>متوسط قيمة الطلب: <output id="oTicket">70</output> ر.س</label>
+        <input type="range" id="rTicket" min="20" max="300" step="5" value="70">
+        <label>نسبة العمولة التي تدفعها: <output id="oPct">20</output>%</label>
+        <input type="range" id="rPct" min="5" max="35" value="20">
+      </div>
+      <div class="calc-result">
+        <p>عمولة تخرج من مطعمك كل شهر بهذه الأرقام</p>
+        <div class="big" id="calcOut">10,500 ر.س</div>
+        <p id="calcYear">أي 126,000 ر.س في السنة. منيو سُفرة كاملاً بسعر إطلاق 349 ر.س مرة واحدة — وطلبات زبائنك المباشرة تبقى لك كاملة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="reveal">كيف يعمل، من الماسح إلى مطبخك</h2>
+    <p class="sub reveal">ثلاث خطوات لعميلك، ولا خطوة إضافية لفريقك: الطلب يصل حيث تستقبل طلباتك أصلاً.</p>
+    <div class="steps">
+      <div class="step reveal"><div class="no">١</div><h3>يمسح الرمز</h3><p>رمز QR على الطاولة، أو رابط في بايو إنستغرام وخرائط جوجل. يفتح المنيو فوراً بلا تحميل تطبيق وبلا تسجيل.</p></div>
+      <div class="step reveal"><div class="no">٢</div><h3>يختار ويبني طلبه</h3><p>أقسام واضحة وصور وأسعار بالريال، سلة تجمع الأصناف وتحسب الإجمالي ورسوم التوصيل إن وُجدت، مع ملاحظات مثل «بدون بصل».</p></div>
+      <div class="step reveal"><div class="no">٣</div><h3>يصلك واتساب جاهزاً</h3><p>رسالة مرتبة: النوع (استلام/توصيل/طاولة)، الأصناف والكميات، الإجمالي، الاسم والملاحظات. ترد بالتأكيد ووقت التحضير، وانتهى.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="inc">
+      <div class="reveal">
+        <h2>ماذا تستلم بالضبط</h2>
+        <ul>
+          <li>منيو عربي كامل بهوية مطعمك: اسمك وألوانك وصور أطباقك، حتى 60 صنفاً بأقسامها</li>
+          <li>سلة طلب تحسب الإجمالي تلقائياً، وأنواع طلب: استلام، توصيل برسومك، أو على الطاولة برقمها</li>
+          <li>زر إرسال يفتح واتساب رقم مطعمك برسالة طلب مرتبة جاهزة</li>
+          <li>ملف رمز QR جاهز للطباعة على الطاولات والواجهة والأكياس</li>
+          <li>رابط منيو خاص بنشاطك يعمل على كل الجوالات، سريع بلا تطبيق</li>
+          <li>جولتا تعديل ضمن النطاق، وشرح بسيط كيف تطلب تعديل الأسعار والأصناف لاحقاً</li>
+          <li class="no">لا يشمل: الدفع الإلكتروني داخل المنيو، أو إدارة سائقي التوصيل — تُتفق منفصلة إن احتجتها</li>
+        </ul>
+      </div>
+      <div class="qr-box reveal">
+        <h3>امسح وجرّب بنفسك</h3>
+        <div id="qr"></div>
+        <p>هذا رمز النموذج الحي «دار الزعفران» — امسحه بجوالك واطلب كأنك عميل. رمز مطعمك سيقود إلى منيوك أنت.</p>
+        <p style="margin-top:.6rem"><a href="demo.html" style="color:var(--saffron-d);font-weight:700">أو افتح النموذج مباشرة</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="reveal">سعر الإطلاق</h2>
+    <p class="sub reveal">أبني أول أعمالي في السوق الخليجي، لذلك السعر الآن أقل مما سيكون عليه لاحقاً — والجودة كاملة كما في النموذج أمامك. لا أرقام عملاء مخترعة ولا تقييمات وهمية: النموذج الحي هو الدليل.</p>
+    <div class="ticket reveal">
+      <div class="main">
+        <h3 style="font-size:1.3rem">منيو سُفرة الكامل لمطعم واحد</h3>
+        <ul>
+          <li>تسليم خلال 3 أيام من استلام المنيو والصور</li>
+          <li>الدفع على مرحلتين: نصف للبدء، ونصف عند اعتمادك النتيجة</li>
+          <li>دعم إصلاح أي خطأ ضمن النطاق لمدة 14 يوماً بعد التسليم</li>
+          <li>فرع إضافي بنفس الهوية: 149 ر.س</li>
+        </ul>
+      </div>
+      <div class="stub">
+        <div>سعر الإطلاق</div>
+        <div class="price-now">349 <small>ر.س</small></div>
+        <div style="color:var(--muted)">مرة واحدة · بلا اشتراك شهري<br>≈ 93 دولاراً</div>
+        <a class="btn wa" style="margin-top:.8rem" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%86%D9%8A%D9%88%20%D8%B3%D9%81%D8%B1%D8%A9%20%D9%84%D9%85%D8%B7%D8%B9%D9%85%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20349%20%D8%B1.%D8%B3.%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D9%84%D9%8A%D8%A9%D8%9F" target="_blank" rel="noopener">ابدأ على واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2 class="reveal">أسئلة صاحب المطعم</h2>
+    <details class="reveal"><summary>ماذا تحتاج مني للبدء؟</summary><p>منيوك الحالي بأي صورة (PDF أو صور أو حتى قائمة مكتوبة)، اسم النشاط والشعار إن وُجد، رقم الواتساب الذي تستقبل عليه الطلبات، ورسوم التوصيل ومناطقه إن كنت توصل. أبني النموذج الأول بهويتك، تعتمده، ثم نكمل.</p></details>
+    <details class="reveal"><summary>كيف أغيّر الأسعار أو أضيف صنفاً لاحقاً؟</summary><p>ترسل لي التعديل على واتساب وأحدّث المنيو؛ التعديلات الصغيرة ضمن فترة الدعم مجاناً، وبعدها بسعر رمزي متفق عليه — أو أسلّمك الملفات مع شرح تعديل الأسعار بنفسك إن فضّلت.</p></details>
+    <details class="reveal"><summary>هل يحتاج العميل تحميل تطبيق أو إنشاء حساب؟</summary><p>لا. المنيو صفحة ويب تفتح من الماسح أو الرابط مباشرة، والطلب يتم من واتساب العميل نفسه — وهذا بالضبط ما يجعل إتمام الطلب سريعاً.</p></details>
+    <details class="reveal"><summary>أنا خارج السعودية، هل يناسبني؟</summary><p>نعم؛ يُبنى بعملة بلدك (درهم، ريال عماني، دينار كويتي أو بحريني) ولهجة واجهة تناسب عملاءك، والدفع والاتفاق يتم على واتساب بما يناسب الطرفين.</p></details>
+  </section>
+
+  <section>
+    <div class="final reveal">
+      <h2>طلبات زبائنك المباشرة… تبقى لك كاملة</h2>
+      <p>أرسل لي منيوك الحالي على واتساب، وأرد عليك بخطة قصيرة: ما سأبنيه، والمدة، والسعر الثابت — قبل أن تدفع شيئاً.</p>
+      <a class="btn wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%87%D8%B0%D8%A7%20%D9%85%D9%86%D9%8A%D9%88%20%D9%85%D8%B7%D8%B9%D9%85%D9%8A%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%86%D9%8A%D9%88%20QR%20%D9%88%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8" target="_blank" rel="noopener">أرسل منيوك الآن</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>سُفرة — من عبد العليم الرفيد، مطوّر عربي مستقل.</span>
+    <span>النموذج «دار الزعفران» تجريبي؛ نسختك تُبنى باسم نشاطك ومنيوك الحقيقي.</span>
+  </footer>
+</div>
+
+<script src="../assets/gsap.min.js"></script>
+<script src="../assets/ScrollTrigger.min.js"></script>
+<script src="../assets/qrcode.min.js"></script>
+<script>
+(function(){
+  var words = ["كبسة","مندي","مشويات على الفحم","جريش","كنافة","كرك بالهيل","سمبوسة","مرقوق","فتوش","لبن رائب"];
+  var track = document.getElementById("marquee");
+  var html = words.concat(words).map(function(w){return "<span>"+w+" ✦</span>"}).join("");
+  track.innerHTML = html;
+
+  // QR to the live demo (absolute URL of this page's demo)
+  var demoUrl = new URL("demo.html", location.href).href;
+  if (window.QRCode) {
+    new QRCode(document.getElementById("qr"), {text: demoUrl, width: 190, height: 190, colorDark: "#221a12", colorLight: "#ffffff"});
+  } else {
+    document.getElementById("qr").innerHTML = '<a href="demo.html">افتح النموذج الحي</a>';
+  }
+
+  // commission calculator
+  var rO=document.getElementById("rOrders"), rT=document.getElementById("rTicket"), rP=document.getElementById("rPct");
+  function calc(){
+    var o=+rO.value, t=+rT.value, p=+rP.value;
+    document.getElementById("oOrders").textContent=o;
+    document.getElementById("oTicket").textContent=t;
+    document.getElementById("oPct").textContent=p;
+    var month = Math.round(o*t*30*p/100);
+    document.getElementById("calcOut").textContent = month.toLocaleString("en-US") + " ر.س";
+    document.getElementById("calcYear").textContent = "أي " + (month*12).toLocaleString("en-US") + " ر.س في السنة. منيو سُفرة كاملاً بسعر إطلاق 349 ر.س مرة واحدة — وطلبات زبائنك المباشرة تبقى لك كاملة.";
+  }
+  [rO,rT,rP].forEach(function(r){r.addEventListener("input",calc)});
+  calc();
+
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from(".hero h1", {y:36, opacity:0, duration:.9, ease:"power3.out"});
+    gsap.from(".hero .lede, .hero-cta, .hero-points", {y:24, opacity:0, duration:.8, stagger:.12, delay:.25, ease:"power3.out"});
+    gsap.from(".phone", {y:50, opacity:0, rotate:2, duration:1, delay:.35, ease:"power3.out"});
+    gsap.utils.toArray(".reveal").forEach(function(el){
+      gsap.to(el, {opacity:1, y:0, duration:.85, ease:"power3.out",
+        scrollTrigger:{trigger:el, start:"top 88%"}});
+    });
+  } else {
+    document.documentElement.classList.add("no-gsap");
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سُفرة — شرح النظام والسعر | منيو QR وطلبات واتساب لمطاعم الخليج</title>
+<meta name="description" content="ما هي سُفرة: منيو QR بهوية مطعمك، طلبات واتساب بلا عمولة، وميزة قسّم السُفرة لتقسيم فاتورة المجلس بالاسم. 349 ر.س مرة واحدة، تسليم 3 أيام.">
+<link rel="icon" href="../assets/favicon-menu.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-menu.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="سُفرة — منيو مطعمك وطلبات واتساب، مع تقسيم فاتورة المجلس بالاسم">
+<meta property="og:description" content="شرح النظام والسعر: 349 ر.س مرة واحدة. جرّب المنيو الحي بنفسك قبل أن تكلمني.">
+<meta property="og:url" content="https://alrfide.github.io/gulf-offers/menu-qr/about.html">
+<meta property="og:image" content="https://alrfide.github.io/gulf-offers/assets/img/og-menu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/ReadexPro-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/IBMPlexSansArabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+/* سُفرة — صفحة الشرح: نفس عائلة الهوية، كل قسم بجوّه */
+:root{
+  --sand:#F6EFE0; --ink:#241A0E; --muted:#5C4A2E;
+  --palm-deep:#12291D; --palm:#173B28; --saffron:#F2C063; --saffron-ink:#2E1C02;
+  --cream:#F7ECD2; --wa:#0A5C2E; --wa-d:#084A25; --line:#E2D3B4;
+  --shadow:0 14px 34px rgba(46,28,2,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.42;text-wrap:balance}
+.ic{width:1.25em;height:1.25em;flex:0 0 auto;vertical-align:-.22em}
+:focus-visible{outline:3px solid #B97A10;outline-offset:3px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:0 1.1rem}
+.weave{height:10px;background:repeating-linear-gradient(90deg,var(--saffron) 0 14px,var(--palm) 14px 28px,#9C3D12 28px 42px,var(--cream) 42px 56px)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 0;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink);min-height:52px}
+.logo .stamp{width:46px;height:46px;border-radius:50%;border:2px dashed #9C6A10;display:grid;place-items:center}
+.logo .stamp b{font-family:"Aref Ruqaa",serif;font-size:1.25rem;color:#8A5205;line-height:1}
+.logo .word{font-family:"Aref Ruqaa",serif;font-size:1.9rem;font-weight:700;line-height:1.2}
+.topbar nav{display:flex;gap:.3rem;flex-wrap:wrap}
+.topbar nav a{text-decoration:none;font-weight:600;font-size:.93rem;padding:.55rem .85rem;border-radius:999px;min-height:46px;display:inline-flex;align-items:center;color:var(--muted)}
+.topbar nav a:hover{background:#F0E4C8;color:var(--ink)}
+.topbar nav a.here{background:var(--ink);color:var(--cream)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:56px;background:var(--ink);color:var(--cream);text-decoration:none;font-weight:700;border-radius:999px;padding:.85rem 1.9rem;font-size:1.02rem;transition:transform .18s,background .18s;border:1.5px solid var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.wa:hover{background:var(--wa-d)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:#F0E4C8}
+/* البطل: رمل السُفرة */
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:2.4rem;align-items:center;padding:2.2rem 0 3rem}
+.sector{display:inline-flex;align-items:center;gap:.5rem;background:#FAEFD2;color:#6B4A12;font-weight:700;font-size:.93rem;padding:.35rem 1rem;border-radius:999px;border:1px solid #E8CF96}
+h1{font-size:clamp(2rem,5.4vw,3.4rem);margin:.9rem 0 1rem}
+.lede{font-size:1.12rem;color:#453723;max-width:36rem}
+.lede b{color:#8A5205}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.7rem}
+.hero-points{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.4rem;font-size:.95rem;color:var(--muted)}
+.hero-points span{display:inline-flex;gap:.45rem;align-items:center}
+.hero-points .ic{color:#2F5D2A}
+.hero-photo{justify-self:center;width:min(380px,92vw)}
+.hero-photo figure{border-radius:999px 999px 26px 26px;overflow:hidden;border:3px solid #D9B45C;box-shadow:var(--shadow)}
+.hero-photo img{width:100%;height:440px;object-fit:cover}
+.hero-photo figcaption{text-align:center;color:var(--muted);font-size:.85rem;margin-top:.7rem}
+section{padding:3.2rem 0}
+h2{font-size:clamp(1.7rem,4.4vw,2.45rem);margin-bottom:.55rem}
+.sub{max-width:44rem;margin-bottom:1.9rem;font-size:1.03rem}
+/* المشكلة: طين المشويات */
+.band-problem{background:#F8E4D4;color:#4E1D0B}
+.band-problem .sub{color:#7A3B1C}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.pain{background:#FFF6EE;border:1px solid rgba(78,29,11,.14);border-radius:20px;padding:1.45rem}
+.pain .ic{width:30px;height:30px;color:#9C3D12}
+.pain h3{margin:.65rem 0 .35rem;font-size:1.14rem;color:#3E1A0C}
+.pain p{color:#7A3B1C;font-size:.96rem}
+/* الميزة النادرة: مجلس النخيل العميق */
+.band-majlis{background:var(--palm-deep);color:var(--cream);position:relative;overflow:hidden}
+.band-majlis::before{content:"";position:absolute;inset-inline-end:-170px;top:-170px;width:480px;height:480px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 26px,rgba(242,192,99,.12) 26px 28px)}
+.band-majlis .wrap{position:relative}
+.band-majlis h2{color:#fff}
+.band-majlis h2 .gold{color:var(--saffron)}
+.band-majlis .sub{color:#DCE5D2}
+.majlis-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:start}
+.majlis-steps{list-style:none;counter-reset:ms}
+.majlis-steps li{padding:.85rem 0;border-bottom:1px dashed rgba(247,236,210,.3);display:flex;gap:.9rem;align-items:flex-start}
+.majlis-steps li:last-child{border-bottom:0}
+.majlis-steps .n{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:2px dashed var(--saffron);color:var(--saffron);display:grid;place-items:center;font-weight:700}
+.majlis-steps b{color:#fff}
+.receipt{background:#FBF5E6;color:var(--ink);border-radius:22px;padding:1.6rem;box-shadow:0 24px 50px rgba(0,0,0,.35);transform:rotate(-1deg)}
+.receipt h3{font-size:1.08rem;margin-bottom:.7rem;color:#472A04}
+.receipt .r{display:flex;justify-content:space-between;padding:.3rem 0;font-size:.97rem}
+.receipt .r.shared{color:#6B4A12}
+.receipt .sep{border-top:1.5px dashed #C99B45;margin:.65rem 0}
+.receipt .person{font-weight:700}
+.receipt .grand{font-weight:700;font-size:1.12rem}
+.receipt .note{font-size:.84rem;color:var(--muted);margin-top:.6rem}
+/* كيف يعمل: زعفران فاتح */
+.band-how{background:#FAEFD2;color:#472A04}
+.band-how .sub{color:#6B4A12}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.step{background:#FFF9EA;border:1px solid rgba(71,42,4,.14);border-radius:20px;padding:1.5rem}
+.step .ic{width:32px;height:32px;color:#8A5205}
+.step h3{margin:.65rem 0 .35rem;font-size:1.16rem;color:#33200A}
+.step p{color:#6B4A12;font-size:.97rem}
+/* ماذا تستلم: نخيل فاتح */
+.band-get{background:#E3EDD8;color:#1C3A22}
+.band-get .sub{color:#3F5C3A}
+.inc{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:start}
+.inc ul{list-style:none}
+.inc li{padding:.78rem 0;border-bottom:1px dashed rgba(28,58,34,.3);display:flex;gap:.65rem;align-items:flex-start}
+.inc li .ic{color:#2F5D2A;margin-top:.3em}
+.inc li.no{color:#3F5C3A}
+.inc li.no .ic{color:#3F5C3A}
+.qr-box{background:#F7FAF0;border:1px solid rgba(28,58,34,.18);border-radius:24px;padding:1.8rem;text-align:center;box-shadow:var(--shadow)}
+.qr-box #qr{display:flex;justify-content:center;margin:1rem auto;min-height:190px;align-items:center}
+.qr-box #qr img,.qr-box #qr canvas{border:8px solid #fff;box-shadow:0 6px 22px rgba(28,58,34,.18)}
+.qr-box p{color:#3F5C3A;font-size:.94rem}
+.qr-box a.demo-link{display:inline-flex;align-items:center;gap:.45rem;min-height:48px;color:#1C3A22;font-weight:700}
+/* الحاسبة: فحم */
+.calc{background:#1C1409;color:#EFE3C8;border-radius:28px;padding:2.4rem;display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
+.calc h2{color:#fff}
+.calc .sub{color:#D8C8A8;margin-bottom:.4rem}
+.calc label{display:block;font-weight:600;margin:1.2rem 0 .3rem}
+.calc output{color:var(--saffron);font-weight:700;font-variant-numeric:tabular-nums}
+.calc input[type=range]{width:100%;accent-color:#C47B12;height:2.75rem;cursor:pointer}
+.calc-result{background:rgba(255,255,255,.06);border:1.5px dashed #8A744E;border-radius:20px;padding:1.7rem;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.calc-result .big{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:700;color:var(--saffron);line-height:1.35;font-variant-numeric:tabular-nums}
+.calc-result p{color:#D8C8A8;font-size:.95rem}
+/* المقارنة */
+.cmp-wrap{overflow-x:auto;border-radius:20px}
+.cmp{width:100%;border-collapse:collapse;background:#FFFDF6;border:1px solid var(--line);font-size:.99rem;min-width:560px}
+.cmp th,.cmp td{padding:1rem 1.15rem;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{background:#F0E4C8}
+.cmp thead th.sufra{background:var(--palm);color:var(--cream)}
+.cmp td.sufra{font-weight:700;background:#FAEFD2;color:#472A04}
+.cmp tr:last-child td{border-bottom:0}
+/* السعر: ورد التمر */
+.band-price{background:#F6E3E0;color:#4A1E2B}
+.band-price .sub{color:#7A3A4A}
+.ticket{background:#FFF7F4;border:2px solid #4A1E2B;border-radius:26px;display:grid;grid-template-columns:1.2fr .8fr;overflow:hidden}
+.ticket .main{padding:2.2rem;color:#3D1A24}
+.ticket .stub{background:#F6E3E0;border-inline-start:2px dashed #4A1E2B;padding:2.2rem;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:.35rem;align-items:center;color:#4A1E2B}
+.price-now{font-size:3.6rem;font-weight:700;line-height:1.25;color:#8A2F45}
+.price-now small{font-size:1.15rem}
+.ticket ul{list-style:none;margin-top:1rem}
+.ticket li{padding:.45rem 0;display:flex;gap:.6rem;align-items:flex-start}
+.ticket li .ic{color:#8A2F45;margin-top:.3em}
+/* الأسئلة */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{font-weight:700;cursor:pointer;font-size:1.05rem;padding:1.05rem 0;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{color:#8A5205;transition:transform .25s}
+.faq details[open ] summary .ic{transform:rotate(180deg)}
+.faq p{color:var(--muted);padding:0 0 1.1rem;max-width:46rem}
+/* الختام: نخيل */
+.final{background:var(--palm);color:var(--cream);border-radius:28px;padding:2.7rem 2rem;text-align:center}
+.final h2{color:#fff}
+.final p{color:#DCE5D2;max-width:37rem;margin:0 auto 1.7rem}
+.final .btn.wa{background:#fff;border-color:#fff;color:#084A25}
+.final .btn.wa:hover{background:#E3EDD8}
+footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem 2rem}
+footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
+footer a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink);font-weight:600}
+.sticky-cta{display:none}
+@media(max-width:760px){
+  .sticky-cta{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:90;gap:.6rem;align-items:center;padding:.65rem .9rem calc(.65rem + env(safe-area-inset-bottom));background:rgba(255,253,246,.97);backdrop-filter:blur(10px);border-top:1px solid rgba(36,26,14,.14);box-shadow:0 -8px 28px rgba(36,26,14,.14)}
+  .sticky-cta .p{font-weight:800;line-height:1.25;font-size:.98rem;white-space:nowrap}
+  .sticky-cta .p small{display:block;font-weight:500;font-size:.74rem;color:var(--muted)}
+  .sticky-cta a{flex:1;display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:52px;border-radius:14px;text-decoration:none;font-weight:800}
+  .sticky-cta a.wa{background:var(--wa);color:#fff}
+  .sticky-cta a.demo{flex:0 0 auto;padding:0 1.05rem;border:1.5px solid rgba(36,26,14,.3);color:var(--ink);background:#fff}
+  body{padding-bottom:86px}
+}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:1.2rem}
+  .hero-photo img{height:240px}
+  .pains,.steps,.majlis-grid,.inc,.calc,.ticket{grid-template-columns:1fr}
+  .ticket .stub{border-inline-start:0;border-top:2px dashed #4A1E2B}
+  .calc{padding:1.7rem 1.3rem}
+  section{padding:2.5rem 0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="./" aria-label="سُفرة — المنيو الحي"><span class="stamp" aria-hidden="true"><b>س</b></span><span class="word">سُفرة</span></a>
+    <nav aria-label="التنقل">
+      <a href="./">المنيو الحي</a>
+      <a class="here" href="about.html">شرح النظام</a>
+      <a href="../">كل العروض</a>
+      <a href="../booking/">موعدي</a>
+      <a href="../excel-hr/">مسير</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="sector"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-utensils"/></svg> للمطاعم والمقاهي في الخليج</span>
+      <h1>منيو مطعمك على جوال عميلك، وطلبه يصلك واتساب كاملاً</h1>
+      <p class="lede">يمسح العميل رمز QR على الطاولة أو يفتح رابطك في إنستغرام، يتصفح منيو بهوية مطعمك وأسعارك بالريال، ويضغط زراً واحداً. يصلك الطلب مكتوباً بالأصناف والكميات والإجمالي، <b>وقيمة طلبات زبائنك المباشرة تبقى لك كاملة</b>.</p>
+      <div class="hero-cta">
+        <a class="btn wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%86%D9%8A%D9%88%20QR%20%D9%88%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20(%D8%B3%D9%81%D8%B1%D8%A9)%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20349%20%D8%B1.%D8%B3" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> اطلب منيوك على واتساب</a>
+        <a class="btn ghost" href="./"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-play"/></svg> جرّب المنيو الحي</a>
+      </div>
+      <div class="hero-points">
+        <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-clock"/></svg> <b>3 أيام</b> من استلام منيوك</span>
+        <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wallet"/></svg> <b>349 ر.س</b> مرة واحدة</span>
+        <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-qr"/></svg> رمز ثابت يصلح للطباعة</span>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <figure><img src="../assets/img/kabsa.webp" width="800" height="840" alt="أطباق كبسة متبّلة تُقدَّم على سُفرة" fetchpriority="high"></figure>
+      <figcaption>صورة توضيحية — نسختك بصور أطباقك أنت</figcaption>
+    </div>
+  </header>
+</div>
+<div class="weave" aria-hidden="true"></div>
+
+<section class="band-problem">
+  <div class="wrap">
+    <h2>ثلاث مشاكل تأكل من مطعمك كل أسبوع</h2>
+    <p class="sub">سُفرة وُلدت من مشاهد تتكرر في مطاعم الخليج كل يوم، لا من قالب جاهز.</p>
+    <div class="pains">
+      <div class="pain"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wallet"/></svg><h3>عمولة على زبونك المباشر</h3><p>زبون يعرفك ويطلب منك أصلاً، ثم يمر طلبه عبر تطبيق يقتطع نسبة من كل طلب. الطلب المباشر عبر منيوك وواتسابك يبقى قيمته كاملة عندك.</p></div>
+      <div class="pain"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-users"/></svg><h3>فوضى طلب المجلس</h3><p>عزيمة أو طلب دوام: عشر رسائل واتساب، كل واحد يغيّر رأيه، ثم حساب يدوي لمن دفع ماذا. أخطاء في المطبخ وحرج عند الحساب.</p></div>
+      <div class="pain"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-phone-off"/></svg><h3>مكالمات وقت الذروة</h3><p>الهاتف يرن والمطبخ مشغول، والطلب الشفهي يُسمع خطأ. الطلب المكتوب من المنيو يصل مرتباً بالأصناف والكميات والملاحظات.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band-majlis">
+  <div class="wrap">
+    <h2>الميزة النادرة: <span class="gold">قسّم السُفرة</span></h2>
+    <p class="sub">منصات المنيو QR المعتادة تعطيك سلة واحدة لشخص واحد. سُفرة تضيف ما يحدث فعلاً على موائد الخليج: مجموعة تطلب معاً وتريد حساباً عادلاً بلا حرج.</p>
+    <div class="majlis-grid">
+      <ol class="majlis-steps">
+        <li><span class="n">1</span><span><b>أضف أسماء المجموعة</b> — أبو فهد، أم فهد، سارة… حتى 12 شخصاً في طلب واحد.</span></li>
+        <li><span class="n">2</span><span><b>أسند كل طبق</b> — طبق خاص لصاحبه، أو «مشترك على المجلس» للمشكل والبقلاوة التي يتقاسمها الجميع.</span></li>
+        <li><span class="n">3</span><span><b>النظام يقسم بعدل</b> — المشترك ورسوم التوصيل بالتساوي، وباقي الهللات يُوزَّع هللةً هللة حتى يجمع نصيب الأشخاص الإجمالي تماماً، بلا كسور ضائعة.</span></li>
+        <li><span class="n">4</span><span><b>رسالة واتساب واحدة</b> — تصل مطعمك مرتبة بالأشخاص: طلب كل واحد، المشترك، نصيب كل شخص، والإجمالي. المطبخ يجهّز، والمحاسب لا يجادل.</span></li>
+      </ol>
+      <div class="receipt" aria-label="مثال محسوب على تقسيم فاتورة مجلس">
+        <h3>مثال حقيقي الحساب من النموذج الحي</h3>
+        <div class="r"><span>كبسة لحم غنم — أبو فهد</span><b class="num">68 ر.س</b></div>
+        <div class="r"><span>مندي دجاج — أم فهد</span><b class="num">42 ر.س</b></div>
+        <div class="r"><span>سلطة الدار — سارة</span><b class="num">22 ر.س</b></div>
+        <div class="r shared"><span>مشكل مشويات + بقلاوة — مشترك</span><b class="num">111 ر.س</b></div>
+        <div class="sep"></div>
+        <div class="r person"><span>نصيب أبو فهد</span><b class="num">105 ر.س</b></div>
+        <div class="r person"><span>نصيب أم فهد</span><b class="num">79 ر.س</b></div>
+        <div class="r person"><span>نصيب سارة</span><b class="num">59 ر.س</b></div>
+        <div class="sep"></div>
+        <div class="r grand"><span>الإجمالي</span><b class="num">243 ر.س</b></div>
+        <p class="note">المشترك 111 ÷ 3 = 37 لكل شخص. ولو كان المشترك 100 ر.س لكان النصيب 33.34 و33.33 و33.33 — الهللة الزائدة لا تضيع.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band-how">
+  <div class="wrap">
+    <h2>من الماسح إلى مطبخك في ثلاث خطوات</h2>
+    <p class="sub">خطوات قصيرة لعميلك، والطلب يصل حيث تستقبل طلباتك أصلاً: واتساب مطعمك.</p>
+    <div class="steps">
+      <div class="step"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-qr"/></svg><h3>يمسح الرمز</h3><p>رمز QR على الطاولة، أو رابط في بايو إنستغرام وخرائط جوجل وسناب شات. يفتح المنيو فوراً من المتصفح، بلا تطبيق وبلا حساب.</p></div>
+      <div class="step"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-utensils"/></svg><h3>يختار ويبني طلبه</h3><p>أقسام واضحة وصور وأسعار بالريال وسعرات ومسببات حساسية، بحث وتصفية، سلة تحسب الإجمالي ورسوم التوصيل ووقت تجهيز تقديري.</p></div>
+      <div class="step"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg><h3>يصلك واتساب جاهزاً</h3><p>رسالة مرتبة: نوع الطلب، الأصناف والكميات، الإجمالي، الاسم والملاحظات — وفي طلب المجلس نصيب كل شخص. ترد بالتأكيد ووقت التحضير.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band-get">
+  <div class="wrap">
+    <h2>ماذا تستلم بالضبط</h2>
+    <p class="sub">نطاق واضح من البداية، حتى تعرف ما تدفع مقابله وما لا يدخل فيه.</p>
+    <div class="inc">
+      <ul>
+        <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> منيو عربي كامل بهوية مطعمك: اسمك وألوانك وصور أطباقك، حتى 60 صنفاً بأقسامها وسعراتها ومسببات حساسيتها</li>
+        <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> سلة طلب تحسب الإجمالي تلقائياً: استلام، توصيل برسومك، أو طلب على الطاولة برقمها</li>
+        <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-users"/></svg> ميزة «قسّم السُفرة»: طلب مجلس حتى 12 شخصاً مقسّماً بالاسم بدقة الهللة في رسالة واتساب واحدة</li>
+        <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> زر إرسال يفتح واتساب رقم مطعمك برسالة طلب مرتبة جاهزة</li>
+        <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-qr"/></svg> ملف رمز QR جاهز للطباعة على الطاولات والواجهة والأكياس، ورابط منيو خاص بنشاطك</li>
+        <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> جولتا تعديل ضمن النطاق، وشرح بسيط كيف تطلب تعديل الأسعار والأصناف لاحقاً</li>
+        <li class="no"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-x"/></svg> لا يشمل السعر: الدفع الإلكتروني داخل المنيو أو إدارة سائقي التوصيل، وتُتفق منفصلة إن احتجتها</li>
+      </ul>
+      <div class="qr-box">
+        <h3>امسح وجرّب بنفسك</h3>
+        <div id="qr" role="img" aria-label="رمز QR يقود إلى المنيو الحي دار الزعفران"></div>
+        <p>هذا رمز المنيو الحي «دار الزعفران». امسحه بجوالك واطلب كأنك عميل، وجرّب تقسيم فاتورة مجلس، ورمز مطعمك سيقود إلى منيوك أنت.</p>
+        <a class="demo-link" href="./">أو افتح المنيو مباشرة <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section>
+    <div class="calc">
+      <div>
+        <h2>كم تأخذ العمولة منك كل شهر؟</h2>
+        <p class="sub">حرّك الأرقام بأرقام مطعمك أنت. الحاسبة تُظهر حجم ما يخرج من طلباتك عبر وسيط، مقابل طلب مباشر يصلك على واتسابك.</p>
+        <label for="rOrders">طلباتك اليومية عبر التطبيقات: <output id="oOrders">25</output> طلباً</label>
+        <input type="range" id="rOrders" min="5" max="150" value="25">
+        <label for="rTicket">متوسط قيمة الطلب: <output id="oTicket">70</output> ر.س</label>
+        <input type="range" id="rTicket" min="20" max="300" step="5" value="70">
+        <label for="rPct">نسبة العمولة التي تدفعها: <output id="oPct">20</output>%</label>
+        <input type="range" id="rPct" min="5" max="35" value="20">
+      </div>
+      <div class="calc-result" aria-live="polite">
+        <p>عمولة تخرج من مطعمك كل شهر بهذه الأرقام</p>
+        <div class="big" id="calcOut">10,500 ر.س</div>
+        <p id="calcYear">أي 126,000 ر.س في السنة. منيو سُفرة كاملاً بسعر إطلاق 349 ر.س مرة واحدة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>سُفرة أم منصة اشتراك؟</h2>
+    <p class="sub" style="color:var(--muted)">منصات المنيو الرقمي في الخليج تعمل باشتراك شهري أو سنوي يتجدد، وقوالب جاهزة. سُفرة تُبنى لمطعمك وحده وتُدفع مرة واحدة.</p>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col">المقارنة</th><th scope="col" class="sufra">سُفرة</th><th scope="col">منصات الاشتراك</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">التكلفة</th><td class="sufra">349 ر.س مرة واحدة</td><td>اشتراك يتجدد كل شهر أو سنة</td></tr>
+          <tr><th scope="row">الهوية</th><td class="sufra">تصميم خاص باسم مطعمك وألوانه، كل قسم بجوّه</td><td>قالب من قوالب جاهزة</td></tr>
+          <tr><th scope="row">طلب المجلس</th><td class="sufra">تقسيم الفاتورة بالاسم بدقة الهللة</td><td>سلة واحدة لشخص واحد غالباً</td></tr>
+          <tr><th scope="row">الطلبات والزبائن</th><td class="sufra">تصلك مباشرة على واتسابك، وبيانات زبائنك عندك</td><td>تمر عبر لوحة المنصة وحسابك فيها</td></tr>
+          <tr><th scope="row">عند التوقف</th><td class="sufra">المنيو والرمز يبقيان يعملان، والملفات عندك</td><td>يتوقف المنيو بانتهاء الاشتراك</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<section class="band-price">
+  <div class="wrap">
+    <h2>سعر الإطلاق</h2>
+    <p class="sub">أبني أول أعمالي في السوق الخليجي، لذلك السعر الآن أقل مما سيكون عليه لاحقاً، والجودة كاملة كما في المنيو الحي أمامك.</p>
+    <div class="ticket">
+      <div class="main">
+        <h3 style="font-size:1.3rem">منيو سُفرة الكامل لمطعم واحد</h3>
+        <ul>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> تسليم خلال 3 أيام من استلام المنيو والصور</li>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> الدفع على مرحلتين: نصف للبدء، ونصف عند اعتمادك النتيجة</li>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> دعم إصلاح أي خطأ ضمن النطاق لمدة 14 يوماً بعد التسليم</li>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> فرع إضافي بنفس الهوية: 149 ر.س</li>
+        </ul>
+      </div>
+      <div class="stub">
+        <div>سعر الإطلاق</div>
+        <div class="price-now num">349 <small>ر.س</small></div>
+        <div style="color:#7A3A4A">مرة واحدة، وبلا اشتراك شهري<br>≈ 93 دولاراً</div>
+        <a class="btn wa" style="margin-top:.9rem" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%86%D9%8A%D9%88%20%D8%B3%D9%81%D8%B1%D8%A9%20%D9%84%D9%85%D8%B7%D8%B9%D9%85%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20349%20%D8%B1.%D8%B3.%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D9%84%D9%8A%D8%A9%D8%9F" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> ابدأ على واتساب</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="faq">
+    <h2>أسئلة صاحب المطعم</h2>
+    <details><summary>ماذا تحتاج مني للبدء؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>منيوك الحالي بأي صورة (PDF أو صور أو قائمة مكتوبة)، اسم النشاط والشعار إن وُجد، رقم الواتساب الذي تستقبل عليه الطلبات، ورسوم التوصيل ومناطقه إن كنت توصل. أبني النموذج الأول بهويتك، تعتمده، ثم نكمل.</p></details>
+    <details><summary>كيف تعمل ميزة تقسيم فاتورة المجلس عندي؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>تُفعَّل في منيوك كما في النموذج الحي تماماً: العميل يضيف أسماء مجموعته ويسند كل طبق، وتصلك رسالة واحدة فيها طلب كل شخص ونصيبه. لا تحتاج أي إعداد إضافي من طرفك، والدفع بينهم يبقى شأنهم أو عند الكاشير بالنصيب المكتوب.</p></details>
+    <details><summary>كيف أغيّر الأسعار أو أضيف صنفاً لاحقاً؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>ترسل لي التعديل على واتساب وأحدّث المنيو، ورمز QR المطبوع يبقى كما هو. التعديلات الصغيرة ضمن فترة الدعم مجاناً، وبعدها بسعر رمزي متفق عليه، أو أسلّمك الملفات مع شرح تعديل الأسعار بنفسك إن فضّلت.</p></details>
+    <details><summary>هل يحتاج العميل تحميل تطبيق أو إنشاء حساب؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>يفتح المنيو من الماسح أو الرابط مباشرة في متصفح جواله، ويتم الطلب من واتساب العميل نفسه. قلة الخطوات هي ما يجعل إتمام الطلب سريعاً.</p></details>
+    <details><summary>أنا خارج السعودية، هل يناسبني؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>نعم، يُبنى بعملة بلدك (درهم، ريال عماني، دينار كويتي أو بحريني) وبأسلوب يناسب عملاءك، والدفع والاتفاق يتم على واتساب بما يناسب الطرفين.</p></details>
+  </section>
+
+  <section>
+    <div class="final">
+      <h2>طلبات زبائنك المباشرة تبقى لك كاملة</h2>
+      <p>أرسل لي منيوك الحالي على واتساب، وأرد عليك بخطة قصيرة: ما سأبنيه، والمدة، والسعر الثابت، قبل أن تدفع شيئاً.</p>
+      <a class="btn wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%87%D8%B0%D8%A7%20%D9%85%D9%86%D9%8A%D9%88%20%D9%85%D8%B7%D8%B9%D9%85%D9%8A%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%86%D9%8A%D9%88%20QR%20%D9%88%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> أرسل منيوك الآن</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>سُفرة، من عبد العليم الرفيد، مطوّر عربي مستقل. النموذج «دار الزعفران» تجريبي والصور توضيحية موثقة المصدر، ونسختك تُبنى باسم نشاطك ومنيوك الحقيقي.</span>
+    <nav aria-label="عروض أخرى"><a href="./">المنيو الحي</a><a href="../">كل العروض</a><a href="../booking/">موعدي للعيادات</a><a href="../excel-hr/">مسير للرواتب</a></nav>
+  </footer>
+</div>
+
+<div class="sticky-cta">
+  <span class="p">349 ر.س<small>مرة واحدة · 3 أيام</small></span>
+  <a class="demo" href="./">المنيو الحي</a>
+  <a class="wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%86%D9%8A%D9%88%20%D8%B3%D9%81%D8%B1%D8%A9%20%D9%84%D9%85%D8%B7%D8%B9%D9%85%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20349%20%D8%B1.%D8%B3" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> اطلب منيوك</a>
+</div>
+
+<script src="../assets/qrcode.min.js"></script>
+<script>
+(function(){
+  var menuUrl = new URL("./", location.href).href;
+  if (window.QRCode) {
+    new QRCode(document.getElementById("qr"), {text: menuUrl, width: 190, height: 190, colorDark: "#1C3A22", colorLight: "#ffffff"});
+  } else {
+    document.getElementById("qr").innerHTML = '<a href="./">افتح المنيو الحي</a>';
+  }
+  var rO=document.getElementById("rOrders"), rT=document.getElementById("rTicket"), rP=document.getElementById("rPct");
+  function calc(){
+    var o=+rO.value, t=+rT.value, p=+rP.value;
+    document.getElementById("oOrders").textContent=o;
+    document.getElementById("oTicket").textContent=t;
+    document.getElementById("oPct").textContent=p;
+    var month = Math.round(o*t*30*p/100);
+    document.getElementById("calcOut").textContent = month.toLocaleString("en-US") + " ر.س";
+    document.getElementById("calcYear").textContent = "أي " + (month*12).toLocaleString("en-US") + " ر.س في السنة. منيو سُفرة كاملاً بسعر إطلاق 349 ر.س مرة واحدة، وطلبات زبائنك المباشرة تبقى لك كاملة.";
+  }
+  [rO,rT,rP].forEach(function(r){r.addEventListener("input",calc)});
+  calc();
+})();
+</script>
+</body>
+</html>

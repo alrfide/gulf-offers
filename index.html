@@ -3,231 +3,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عروض الخليج — عبد العليم الرفيد | منيو QR، حجز مواعيد، أتمتة رواتب</title>
-<meta name="description" content="ثلاثة عروض عربية لأنشطة الخليج الصغيرة بسعر إطلاق واحد لكل منها: منيو QR وطلبات واتساب للمطاعم، صفحة حجز للعيادات والصالونات، وأتمتة Excel للرواتب. كل عرض بنموذج حي يعمل الآن.">
+<title>عروض الخليج — عبد العليم الرفيد | بوابة أنظمة لأنشطة الخليج</title>
+<meta name="description" content="ثلاثة أنظمة عربية لأنشطة الخليج الصغيرة، كل واحد بنموذج حي يعمل وسعر إطلاق واحد: سُفرة منيو QR للمطاعم 349 ر.س، موعدي حجز للعيادات والصالونات 449 ر.س، مسير أتمتة رواتب Excel 399 ر.س.">
 <link rel="icon" href="assets/favicon-hub.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-hub.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
-<meta property="og:title" content="عروض الخليج — جرّب النموذج الحي قبل أن تكلمني">
-<meta property="og:description" content="منيو QR للمطاعم، حجز مواعيد للعيادات والصالونات، أتمتة رواتب Excel. سعر إطلاق واحد، ودفع على مرحلتين.">
-<meta property="og:url" content="https://alrfide.github.io/gulf-offers/">
-<meta property="og:image" content="https://alrfide.github.io/gulf-offers/assets/img/og-hub.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="عروض الخليج — ثلاثة أنظمة، جرّبها حية قبل أن تكلمني">
+<meta property="og:description" content="منيو QR للمطاعم، حجز مواعيد للعيادات والصالونات، أتمتة رواتب Excel. سعر إطلاق واحد لكل نظام، ودفع على مرحلتين.">
+<meta property="og:image" content="assets/img/og-hub.jpg">
 <link rel="preload" href="assets/fonts/ReadexPro-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ReadexPro-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/shared.css">
 <style>
-:root{--paper:#fbf7ef;--ink:#1d2420;--muted:#55645b;--line:#e3dac7;--saffron:#9a5b13;--teal:#0a5f5e;--green:#14532d}
-*{margin:0;padding:0}
-body{font-family:"Readex Pro",system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;line-height:1.8}
-.wrap{width:min(1140px,100%);margin:0 auto;padding:0 1.25rem}
-a{color:inherit}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.12rem;text-decoration:none}
-.brand .mark{width:40px;height:40px;border-radius:12px;background:#12201a;color:#f0b95a;display:grid;place-items:center;font-size:1.25rem;font-weight:700}
-.topbar nav{display:flex;gap:.4rem;flex-wrap:wrap}
-.topbar nav a{text-decoration:none;font-weight:600;font-size:.94rem;padding:.55rem .95rem;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-.topbar nav a:hover{background:#f1e8d4}
-header.hero{padding:3.4rem 0 2.4rem;display:grid;grid-template-columns:1.12fr .88fr;gap:2.8rem;align-items:center}
-.hero-collage{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
-.hero-collage a{border-radius:20px;overflow:hidden;position:relative;display:block;box-shadow:0 18px 40px rgba(29,36,32,.16)}
-.hero-collage a:first-child{grid-column:1/-1}
-.hero-collage img{width:100%;height:100%;aspect-ratio:16/8.6;object-fit:cover;display:block;transition:transform .6s}
-.hero-collage a:not(:first-child) img{aspect-ratio:4/3.1}
-.hero-collage a:hover img{transform:scale(1.05)}
-.hero-collage span{position:absolute;bottom:.65rem;inset-inline-start:.65rem;background:rgba(18,32,26,.92);color:#fff;border-radius:999px;padding:.22rem .9rem;font-size:.86rem;font-weight:700}
-@media(max-width:880px){header.hero{grid-template-columns:1fr}.hero-collage{display:none}}
-.who{color:var(--saffron);font-weight:700;font-size:.96rem}
-h1{font-size:clamp(2.15rem,6vw,3.7rem);line-height:1.38;font-weight:700;margin:.55rem 0 1rem}
-h1 .u{position:relative;white-space:nowrap}
-h1 .u svg{position:absolute;inset-inline:0;bottom:-.12em;width:100%;height:.22em;color:#c47b12}
-.lede{color:#3d4a42;font-size:1.14rem;max-width:42rem}
-.trust{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem}
-.trust span{display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.42rem 1rem;font-size:.92rem;font-weight:600}
-.trust .ic{color:var(--green)}
-/* editorial offer rows — each sector keeps its own identity */
-.offer{display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center;padding:2.6rem 0;border-top:1px solid var(--line)}
-.offer.flip .ph{order:2}
-.offer .ph{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 24px 50px rgba(29,36,32,.16)}
-.offer .ph img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.22,1,.36,1)}
-.offer:hover .ph img{transform:scale(1.045)}
-.offer .ph .chip{position:absolute;bottom:1rem;inset-inline-start:1rem;background:rgba(18,32,26,.92);color:#fff;border-radius:14px;padding:.55rem 1rem;font-weight:700;font-size:.94rem;display:flex;gap:.5rem;align-items:center}
-.offer .sector{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.95rem;padding:.3rem .9rem;border-radius:999px}
-.s-menu .sector{background:#f6e8cf;color:#7c4d06}.s-book .sector{background:#dff0ee;color:var(--teal)}.s-excel .sector{background:#e2efe4;color:var(--green)}
-.offer h2{font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1.45;margin:.7rem 0 .55rem}
-.offer h2 .brand-name{font-weight:700}
-.offer p{color:#3d4a42;font-size:1.05rem;max-width:34rem}
-.offer ul{list-style:none;margin:1.05rem 0 1.35rem;display:grid;gap:.45rem}
-.offer li{display:flex;gap:.55rem;align-items:flex-start;font-size:.99rem}
-.offer li .ic{margin-top:.32em}
-.s-menu li .ic{color:var(--saffron)}.s-book li .ic{color:var(--teal)}.s-excel li .ic{color:var(--green)}
-.cta-row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:52px;padding:.8rem 1.7rem;border-radius:999px;text-decoration:none;font-weight:700;border:1.5px solid var(--ink);transition:transform .18s,background .18s}
-.btn:hover{transform:translateY(-2px)}
-.btn.solid{background:var(--ink);color:#fff}
-.btn.ghost{background:transparent}
-.btn.ghost:hover{background:#f1e8d4}
-.price-note{font-weight:700;font-size:1.02rem}
-.price-note small{display:block;color:var(--muted);font-weight:500;font-size:.85rem}
-/* how it works */
-.how{background:#12201a;color:#eef2ee;border-radius:30px;padding:2.7rem 2.4rem;margin:1.4rem 0 3rem}
-.how h2{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.45;margin-bottom:.5rem}
-.how .sub{color:#b9c8bc;max-width:40rem;margin-bottom:2rem}
-.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-.how-grid .ic{width:30px;height:30px;color:#f0b95a}
-.how-grid h3{margin:.65rem 0 .35rem;font-size:1.14rem}
-.how-grid p{color:#c3d2c6;font-size:.97rem}
-.how .wa-row{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
-.how .wa-row p{color:#c3d2c6;flex:1;min-width:240px}
-.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
-.btn.wa:hover{background:var(--wa-d)}
-footer{padding:0 0 3rem;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem 2rem;border-top:1px solid var(--line);padding-top:1.6rem}
-footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
-footer a{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:860px){
-  .offer{grid-template-columns:1fr;gap:1.4rem;padding:2.1rem 0}
-  .offer.flip .ph{order:0}
-  .how-grid{grid-template-columns:1fr;gap:1.5rem}
-  .how{padding:2.1rem 1.4rem}
-  header.hero{padding-top:2.2rem}
-  .topbar nav a{padding:.5rem .65rem;font-size:.88rem}
-}
+:root{--bg:#FBF7EE;--ink:#221A12;--mut:#6E5B47;--line:#EADFC8;--gold:#9A5B13}
+body{font-family:'Readex Pro',sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;overflow-x:hidden}
+.wrap{max-width:1140px;margin:auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:40;background:rgba(251,247,238,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:66px}
+.mark{width:44px;height:44px;border-radius:14px;background:#221A12;color:#E9C46A;display:grid;place-items:center;font-weight:700;font-size:20px}
+.brand b{display:block;line-height:1.25;font-size:18px}.brand span{font-size:12.5px;color:var(--mut)}
+.top nav{margin-inline-start:auto;display:flex;gap:2px}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{background:#F3E9D2}
+@media(max-width:680px){.top nav a:not(:last-child){display:none}}
+.hero{padding:52px 0 30px;text-align:center}
+.hero h1{font-size:clamp(32px,5.6vw,56px);line-height:1.3;max-width:16em;margin:auto}
+.hero h1 .hl{color:var(--gold);box-shadow:inset 0 -0.32em 0 #F0DCAE}
+.hero p{color:var(--mut);font-size:17.5px;max-width:38em;margin:16px auto 0}
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:34px 0 10px}
+@media(max-width:920px){.gates{grid-template-columns:1fr}}
+.gate{border-radius:28px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);background:#fff;box-shadow:0 24px 48px -30px rgba(60,40,10,.35);transition:transform .2s}
+.gate:hover{transform:translateY(-4px)}
+.gate .art{position:relative;height:190px}
+.gate .art img{width:100%;height:100%;object-fit:cover}
+.gate .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--gate-deep) 130%)}
+.gate .sys{position:absolute;z-index:2;inset-inline-start:18px;bottom:14px;color:#fff}
+.gate .sys b{font-size:30px;display:block;line-height:1.2;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.gate .sys span{font-size:13.5px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.gate .price{position:absolute;z-index:2;top:14px;inset-inline-end:14px;background:#fff;color:var(--ink);font-weight:700;border-radius:999px;padding:7px 15px;font-size:14.5px;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.gate .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1;background:var(--gate-bg)}
+.gate h2{font-size:20px;line-height:1.45}
+.gate .pain{color:var(--gate-mut);font-size:15px;flex:1}
+.gate ul{list-style:none;padding:0;display:grid;gap:7px;font-size:14.5px;font-weight:600}
+.gate ul li{display:flex;gap:9px;align-items:flex-start}
+.gate ul svg{width:19px;height:19px;flex:0 0 19px;color:var(--gate-pri);margin-top:4px}
+.gate .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:11px 20px;border-radius:14px;border:2px solid var(--gate-pri,#221A12);font-weight:700;font-size:15.5px;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn-pri{background:var(--gate-pri);color:#fff}
+.btn-ghost{background:transparent;color:var(--gate-pri)}
+.btn-about{border-color:transparent;color:var(--gate-mut);padding-inline:8px}
+.gate-sufra{--gate-deep:#7A2E1D;--gate-bg:#FFF8EC;--gate-pri:#9A3B12;--gate-mut:#7A5741}
+.gate-mawidi{--gate-deep:#0B4F4A;--gate-bg:#EFF9F6;--gate-pri:#0E7C7B;--gate-mut:#4A6B66}
+.gate-maseer{--gate-deep:#14532D;--gate-bg:#F2F7EE;--gate-pri:#14532D;--gate-mut:#4E6B52}
+section{padding:54px 0}
+.router{background:#221A12;color:#FBF3E2;border-radius:32px;padding:38px}
+@media(max-width:640px){.router{padding:26px 20px}}
+.router h2{font-size:clamp(25px,4vw,36px);line-height:1.4}
+.router .sub{color:#D8C49C;margin:10px 0 24px;max-width:40em}
+.router h3{font-size:16px;margin:20px 0 10px;color:#E9C46A}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{border:2px solid #5A4632;background:#2E2115;color:#FBF3E2;border-radius:999px;padding:11px 18px;min-height:50px;font:inherit;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:#E9C46A;border-color:#E9C46A;color:#221A12}
+.verdict{margin-top:26px;background:#FBF7EE;color:var(--ink);border-radius:22px;padding:24px;display:none}
+.verdict.show{display:block}
+.verdict b.big{font-size:23px}
+.verdict p{color:var(--mut);margin:8px 0 16px}
+.verdict .actions{display:flex;gap:9px;flex-wrap:wrap}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.how{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.step .n{width:44px;height:44px;border-radius:14px;background:#F3E9D2;color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:18px;margin-bottom:12px}
+.step h3{font-size:17.5px;margin-bottom:6px}.step p{color:var(--mut);font-size:14.5px}
+.sec-head{max-width:640px;margin-bottom:26px}
+.sec-head h2{font-size:clamp(26px,4vw,38px);line-height:1.35}
+.sec-head p{color:var(--mut);margin-top:8px}
+footer{background:#221A12;color:#CBB287;padding:34px 0 44px;font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer nav{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:#E9C46A;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.reveal{animation:rise .55s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#offers">تخطَّ إلى العروض</a>
-<div class="wrap">
-  <div class="topbar">
-    <a class="brand" href="./"><span class="mark" aria-hidden="true">ع</span> عروض الخليج</a>
-    <nav aria-label="العروض">
-      <a href="menu-qr/">سُفرة للمطاعم</a>
-      <a href="booking/">موعدي للعيادات</a>
-      <a href="excel-hr/">مسير للرواتب</a>
-    </nav>
-  </div>
+<a class="skip" href="#gates">تخطَّ إلى الأنظمة</a>
+<header class="top"><div class="wrap">
+<div class="mark" aria-hidden="true">ع</div>
+<div class="brand"><b>عروض الخليج</b><span>عبد العليم الرفيد — مطوّر عربي مستقل</span></div>
+<nav><a href="menu-qr/">سُفرة</a><a href="booking/">موعدي</a><a href="excel-hr/">مسير</a><a href="#router">أي نظام يناسبني؟</a></nav>
+</div></header>
 
-  <header class="hero">
-    <div>
-    <p class="who" data-reveal="rise">عبد العليم الرفيد — مطوّر عربي مستقل</p>
-    <h1 data-reveal="rise">ثلاثة عروض لنشاطك في الخليج، <span class="u">جرّبها حية<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 60 3, 140 3, 197 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span> قبل أن تكلمني</h1>
-    <p class="lede" data-reveal="rise">كل عرض بسعر إطلاق واحد يُدفع مرة واحدة، وكل واحد بنموذج حي يعمل الآن على جوالك: اطلب من منيو، احجز موعداً، ونظّف ملف رواتب. النموذج الذي تجربه هو مستوى ما سأبنيه لنشاطك.</p>
-    <div class="trust" data-reveal="rise">
-      <span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-wallet"/></svg> دفعة واحدة، والملفات عندك</span>
-      <span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg> نموذج حي لكل عرض</span>
-      <span><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-shield"/></svg> الدفع على مرحلتين</span>
-    </div>
-    </div>
-    <div class="hero-collage" data-reveal="side">
-      <a href="menu-qr/"><img src="assets/img/grill-platter.webp" width="900" height="675" alt="مشويات على الفحم من مطبخ خليجي" fetchpriority="high"><span>سُفرة · 349 ر.س</span></a>
-      <a href="booking/"><img src="assets/img/clinic.webp" width="1280" height="860" alt="عيادة حديثة مضيئة" loading="lazy" decoding="async"><span>موعدي · 449 ر.س</span></a>
-      <a href="excel-hr/"><img src="assets/img/payroll.webp" width="900" height="675" alt="آلة حاسبة وملفات حسابات" loading="lazy" decoding="async"><span>مسير · 399 ر.س</span></a>
-    </div>
-  </header>
-
-  <main id="offers">
-    <article class="offer s-menu">
-      <div class="ph" data-reveal="clip">
-        <img src="assets/img/restaurant-interior.webp" width="1280" height="800" alt="صالة مطعم مضيئة بطاولات مرتبة" loading="lazy" decoding="async">
-        <span class="chip"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-qr"/></svg> يمسح العميل، ويصلك الطلب واتساب</span>
-      </div>
-      <div>
-        <span class="sector"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-utensils"/></svg> للمطاعم والمقاهي</span>
-        <h2><span class="brand-name">سُفرة</span> — منيو QR وطلبات واتساب بلا عمولة</h2>
-        <p>عميلك يمسح الرمز على الطاولة أو يفتح رابطك في إنستغرام، يبني طلبه من منيو بهوية مطعمك، ويصلك الطلب كاملاً على واتساب بالأصناف والكميات والإجمالي.</p>
-        <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg> حتى 60 صنفاً بصورها وأسعارها بالريال</li>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg> استلام وتوصيل وطلب على الطاولة برقمها</li>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg> رمز QR جاهز للطباعة على الطاولات والأكياس</li>
-        </ul>
-        <div class="cta-row">
-          <a class="btn solid" href="menu-qr/">شاهد العرض <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a>
-          <a class="btn ghost" href="menu-qr/demo.html">جرّب المنيو الحي</a>
-          <span class="price-note">349 ر.س<small>مرة واحدة · تسليم 3 أيام</small></span>
-        </div>
-      </div>
-    </article>
-
-    <article class="offer s-book flip">
-      <div class="ph" data-reveal="clip">
-        <img src="assets/img/specialist-f.webp" width="700" height="525" alt="مختصة تستقبل عميلة في منشأة حديثة" loading="lazy" decoding="async">
-        <span class="chip"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-calendar"/></svg> المتاح فقط يظهر قابلاً للحجز</span>
-      </div>
-      <div>
-        <span class="sector"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-heart"/></svg> للعيادات والصالونات ومراكز التجميل</span>
-        <h2><span class="brand-name">موعدي</span> — صفحة حجز مواعيد عبر واتساب</h2>
-        <p>العميل يختار الخدمة والمختص والوقت المتاح فعلياً من ساعات عملك، والمحجوز يظهر مشطوباً. يصلك الحجز مرتباً على واتساب وتؤكده برد واحد.</p>
-        <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg> حتى 12 خدمة بأسعارها ومددها و6 مختصين</li>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg> أيام إغلاقك وإجازاتك مقفلة في الصفحة</li>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg> رابط واحد لبايو إنستغرام وخرائط جوجل</li>
-        </ul>
-        <div class="cta-row">
-          <a class="btn solid" href="booking/">شاهد العرض <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a>
-          <a class="btn ghost" href="booking/demo.html">جرّب الحجز الحي</a>
-          <span class="price-note">449 ر.س<small>مرة واحدة · تسليم 5 أيام</small></span>
-        </div>
-      </div>
-    </article>
-
-    <article class="offer s-excel">
-      <div class="ph" data-reveal="clip">
-        <img src="assets/img/payroll.webp" width="900" height="675" alt="آلة حاسبة وملفات حسابات على مكتب" loading="lazy" decoding="async">
-        <span class="chip"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-shield"/></svg> بياناتك تعمل على جهازك</span>
-      </div>
-      <div>
-        <span class="sector"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-table"/></svg> للمنشآت الصغيرة والموارد البشرية</span>
-        <h2><span class="brand-name">مسير</span> — أتمتة Excel للرواتب والموظفين</h2>
-        <p>تلصق بيانات موظفيك كما هي كل شهر، فينظّفها النظام ويوحّد الهواتف ويحسب صافي كل راتب بقواعد منشأتك، ويجهّز ملف التحويل.</p>
-        <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg> مكررات تُحذف وأرقام عربية تُحوَّل تلقائياً</li>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg> بدلات وخصومات وغياب حسب قواعدك أنت</li>
-          <li><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg> مطابقة مع مسير شهرك السابق قبل التسليم</li>
-        </ul>
-        <div class="cta-row">
-          <a class="btn solid" href="excel-hr/">شاهد العرض <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg></a>
-          <a class="btn ghost" href="excel-hr/demo.html">جرّب الأداة الحية</a>
-          <span class="price-note">399 ر.س<small>مرة واحدة · تسليم 4 أيام</small></span>
-        </div>
-      </div>
-    </article>
-  </main>
-
-  <section class="how">
-    <h2 data-reveal="rise">كيف نبدأ، من أول رسالة إلى التسليم</h2>
-    <p class="sub">أبني أول أعمالي في السوق الخليجي، لذلك أسعار الإطلاق أقل مما ستكون عليه لاحقاً. أفضّل أن يحكم النموذج الحي بدل الوعود.</p>
-    <div class="how-grid">
-      <div data-reveal="rise">
-        <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-play"/></svg>
-        <h3>جرّب النموذج أولاً</h3>
-        <p>افتح النموذج الحي للعرض الذي يناسب نشاطك، واستخدمه كأنك عميلك. هذا هو مستوى نسختك.</p>
-      </div>
-      <div data-reveal="rise">
-        <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-wa"/></svg>
-        <h3>راسلني بما عندك</h3>
-        <p>منيوك الحالي، أو خدماتك ومواعيدك، أو مثال ملف رواتب. أرد بخطة قصيرة وسعر ثابت قبل أي دفع.</p>
-      </div>
-      <div data-reveal="rise">
-        <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-shield"/></svg>
-        <h3>ادفع على مرحلتين</h3>
-        <p>نصف للبدء ونصف عند اعتمادك النتيجة، مع جولتي تعديل ودعم إصلاح 14 يوماً بعد التسليم.</p>
-      </div>
-    </div>
-    <div class="wa-row">
-      <p>عندك نشاط في السعودية أو الإمارات أو عمان أو الكويت أو البحرين؟ أخبرني بنوعه وأقترح عليك العرض المناسب بصراحة، حتى لو كان غير ما جئت من أجله.</p>
-      <a class="btn wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%20%D9%88%D8%B9%D9%86%D8%AF%D9%8A%20%D9%86%D8%B4%D8%A7%D8%B7%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%D9%87" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-wa"/></svg> راسلني على واتساب</a>
-    </div>
-  </section>
-
-  <footer>
-    <span>النماذج المعروضة (دار الزعفران، عيادات نقاء، بيانات الرواتب) تجريبية، والصور توضيحية. نسختك تُبنى باسم نشاطك وبياناتك الحقيقية. الأسعار بالريال السعودي وتُحوَّل لعملة بلدك.</span>
-    <nav aria-label="روابط العروض">
-      <a href="menu-qr/">سُفرة</a><a href="booking/">موعدي</a><a href="excel-hr/">مسير</a>
-    </nav>
-  </footer>
+<div class="hero wrap reveal">
+<h1>ثلاثة أنظمة لنشاطك، <span class="hl">جرّبها حية</span> قبل أن تكلمني</h1>
+<p>كل نظام بسعر إطلاق واحد يُدفع مرة واحدة على مرحلتين، وبنموذج حي يعمل الآن على جوالك. النموذج الذي تجربه هو مستوى ما سأبنيه باسم نشاطك وبياناته.</p>
 </div>
-<script src="assets/gsap.min.js"></script>
-<script src="assets/motion.js"></script>
+
+<main class="wrap" id="gates">
+<div class="gates">
+<article class="gate gate-sufra">
+<div class="art"><img src="assets/img/grill-platter.webp" alt="صورة توضيحية — طبق مشويات">
+<span class="price">349 ر.س مرة واحدة</span>
+<div class="sys"><span>للمطاعم والمقاهي</span><b>سُفرة</b></div></div>
+<div class="bd"><h2>منيو QR وطلبات واتساب بلا عمولة</h2>
+<p class="pain">عميلك يمسح الرمز، يبني طلبه من منيو بهوية مطعمك، ويصلك الطلب كاملاً على واتساب بالأصناف والكميات والإجمالي.</p>
+<ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>حتى 60 صنفاً بصورها وأسعارها بالريال</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>استلام وتوصيل وطلب على الطاولة برقمها</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>رمز QR جاهز للطباعة — تسليم 3 أيام</li></ul>
+<div class="actions"><a class="btn btn-pri" href="menu-qr/demo.html">جرّب المنيو الحي</a>
+<a class="btn btn-ghost" href="menu-qr/">افتح النظام</a><a class="btn btn-about" href="menu-qr/about.html">شرح منفصل</a></div>
+</div></article>
+
+<article class="gate gate-mawidi">
+<div class="art"><img src="assets/img/clinic.webp" alt="صورة توضيحية — عيادة حديثة">
+<span class="price">449 ر.س مرة واحدة</span>
+<div class="sys"><span>للعيادات والصالونات</span><b>موعدي</b></div></div>
+<div class="bd"><h2>صفحة حجز مواعيد عبر واتساب</h2>
+<p class="pain">عميلك يختار الخدمة والمختص والوقت المتاح فعلياً من ساعات عملك، والمحجوز يظهر مشطوباً. يصلك الحجز مرتباً وتؤكده برد واحد.</p>
+<ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>حتى 12 خدمة بأسعارها ومددها و6 مختصين</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>أيام إغلاقك وإجازاتك مقفلة في الصفحة</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>رابط لبايو إنستغرام — تسليم 5 أيام</li></ul>
+<div class="actions"><a class="btn btn-pri" href="booking/demo.html">جرّب الحجز الحي</a>
+<a class="btn btn-ghost" href="booking/">افتح النظام</a><a class="btn btn-about" href="booking/about.html">شرح منفصل</a></div>
+</div></article>
+
+<article class="gate gate-maseer">
+<div class="art"><img src="assets/img/payroll.webp" alt="صورة توضيحية — حساب رواتب">
+<span class="price">399 ر.س مرة واحدة</span>
+<div class="sys"><span>للمنشآت والموارد البشرية</span><b>مسير</b></div></div>
+<div class="bd"><h2>أتمتة Excel للرواتب والموظفين</h2>
+<p class="pain">تلصق بيانات موظفيك كما هي كل شهر، فينظّفها النظام ويوحّد الهواتف ويحسب صافي كل راتب بقواعد منشأتك — على جهازك، لا على خادم.</p>
+<ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>مكررات تُحذف وأرقام عربية تُحوَّل تلقائياً</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>بدلات وخصومات وغياب حسب قواعدك أنت</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>مطابقة مع مسير شهرك السابق — تسليم 4 أيام</li></ul>
+<div class="actions"><a class="btn btn-pri" href="excel-hr/demo.html">جرّب الأداة الحية</a>
+<a class="btn btn-ghost" href="excel-hr/">افتح النظام</a><a class="btn btn-about" href="excel-hr/about.html">شرح منفصل</a></div>
+</div></article>
+</div>
+
+<section id="router"><div class="router">
+<h2>موجّه النشاط: أي نظام يحل ألمك؟</h2>
+<p class="sub">اختر نوع نشاطك وأكثر ما يوجعك اليوم، وسيدلّك الموجّه على النظام المناسب وسببه وسعره — ثم جرّب نموذجه الحي أو راسلني وخلاصة تشخيصك جاهزة في الرسالة.</p>
+<h3>نوع نشاطك</h3>
+<div class="chips" id="biz">
+<button class="chip" data-biz="restaurant" aria-pressed="false">مطعم أو مقهى</button>
+<button class="chip" data-biz="clinic" aria-pressed="false">عيادة أو صالون</button>
+<button class="chip" data-biz="company" aria-pressed="false">منشأة بموظفين</button>
+</div>
+<h3>أكثر ما يوجعك</h3>
+<div class="chips" id="pain"></div>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+</div></section>
+
+<section>
+<div class="sec-head"><h2>كيف نبدأ</h2><p>أبني أول أعمالي في السوق الخليجي، لذلك أسعار الإطلاق أقل مما ستكون عليه لاحقاً. أفضّل أن يحكم النموذج الحي بدل الوعود.</p></div>
+<div class="how">
+<div class="step"><div class="n">1</div><h3>جرّب النموذج أولاً</h3><p>افتح النموذج الحي للنظام الذي يناسبك واستخدمه كأنك عميلك. هذا هو مستوى نسختك.</p></div>
+<div class="step"><div class="n">2</div><h3>راسلني بما عندك</h3><p>منيوك الحالي، أو خدماتك ومواعيدك، أو مثال ملف رواتب. أرد بخطة قصيرة وسعر ثابت قبل أي دفع.</p></div>
+<div class="step"><div class="n">3</div><h3>ادفع على مرحلتين</h3><p>نصف للبدء ونصف عند اعتمادك النتيجة، مع جولتي تعديل ودعم إصلاح 14 يوماً بعد التسليم.</p></div>
+</div>
+<p style="color:var(--mut);font-size:14px;margin-top:20px">النماذج المعروضة (دار الزعفران، عيادات نقاء، بيانات الرواتب) تجريبية والصور توضيحية. نسختك تُبنى باسم نشاطك وبياناته الحقيقية. الأسعار بالريال السعودي وتُحوَّل لعملة بلدك في السعودية والإمارات وعمان والكويت والبحرين.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<div><b style="color:#FBF3E2">عروض الخليج</b> — عبد العليم الرفيد</div>
+<nav><a href="menu-qr/">سُفرة 349 ر.س</a><a href="booking/">موعدي 449 ر.س</a><a href="excel-hr/">مسير 399 ر.س</a>
+<a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%86%D8%B4%D8%A7%D8%B7%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%20%D9%84%D9%87">راسلني واتساب</a></nav>
+</div></footer>
+
+<script>
+const SYSTEMS={
+ restaurant:{name:'سُفرة',price:'349 ر.س مرة واحدة',demo:'menu-qr/demo.html',offer:'menu-qr/',about:'menu-qr/about.html',
+  pains:[['commission','عمولة تطبيقات التوصيل تأكل هامشي','طلباتك المباشرة تصلك واتساب بلا وسيط، وقيمتها كاملة لك.'],
+         ['phone','الطلبات بالهاتف تلخبط المطبخ','الطلب يصل مكتوباً بالأصناف والكميات والإجمالي، بلا سماع خاطئ.'],
+         ['menu','منيوي صورة قديمة في إنستغرام','منيو حي بأسعار محدثة ورمز QR ثابت لا يتغير بتغير الأسعار.']]},
+ clinic:{name:'موعدي',price:'449 ر.س مرة واحدة',demo:'booking/demo.html',offer:'booking/',about:'booking/about.html',
+  pains:[['missed','مكالمات الحجز لا تُرد وقت الذروة','صفحة الحجز تستقبل طلب عميلك في أي ساعة، حتى وأنت مغلق.'],
+         ['double','حجوزات مزدوجة من دفتر ورقي','المتاح فقط يظهر قابلاً للحجز، والمحجوز مشطوب أمام العميل.'],
+         ['noshow','عملاء ينسون مواعيدهم','الحجز موثق برسالة واتساب برقم العميل، فتذكيره قبل الموعد رسالة واحدة.']]},
+ company:{name:'مسير',price:'399 ر.س مرة واحدة',demo:'excel-hr/demo.html',offer:'excel-hr/',about:'excel-hr/about.html',
+  pains:[['messy','ملف الرواتب فوضوي كل شهر','النظام ينظّف المكررات ويوحّد الهواتف والأرقام العربية تلقائياً.'],
+         ['errors','أخطاء حساب تظهر بعد التحويل','الناقص يُنبَّه عليه قبل التسليم، والنتيجة تُطابَق مع مسير شهرك السابق.'],
+         ['privacy','بيانات الرواتب حساسة','الأداة تعمل على جهازك داخل المتصفح، فلا تُرفع الرواتب إلى خادم.']]}
+};
+let biz=null,pain=null;
+const painBox=document.getElementById('pain'),verdict=document.getElementById('verdict');
+document.querySelectorAll('#biz .chip').forEach(c=>c.onclick=()=>{
+ document.querySelectorAll('#biz .chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+ c.setAttribute('aria-pressed','true');biz=c.dataset.biz;pain=null;verdict.className='verdict';
+ painBox.innerHTML=SYSTEMS[biz].pains.map(p=>'<button class="chip" data-pain="'+p[0]+'" aria-pressed="false">'+p[1]+'</button>').join('');
+ painBox.querySelectorAll('.chip').forEach(pc=>pc.onclick=()=>{
+  painBox.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  pc.setAttribute('aria-pressed','true');pain=SYSTEMS[biz].pains.find(p=>p[0]===pc.dataset.pain);showVerdict();});
+});
+function showVerdict(){const s=SYSTEMS[biz];
+ const msg=encodeURIComponent('السلام عليكم، عندي نشاط وأكثر ما يوجعني: '+pain[1]+'. دلّني موجّه عروض الخليج على نظام '+s.name+' بسعر الإطلاق '+s.price+'، وأريد البدء.');
+ verdict.innerHTML='<b class="big">نظامك: '+s.name+' — '+s.price+'</b><p>'+pain[2]+' جرّب النموذج الحي أولاً، وإن ناسبك راسلني وخلاصة تشخيصك مكتوبة في الرسالة.</p>'+
+ '<div class="actions"><a class="btn btn-pri" style="--gate-pri:#221A12" href="'+s.demo+'">جرّب النموذج الحي</a>'+
+ '<a class="btn btn-ghost" style="--gate-pri:#221A12" href="'+s.about+'">الشرح المنفصل</a>'+
+ '<a class="btn" style="background:#0E7A3E;border-color:#0E7A3E;color:#fff" href="https://wa.me/967771796368?text='+msg+'" target="_blank" rel="noopener">راسلني بتشخيصي</a></div>';
+ verdict.className='verdict show';}
+</script>
 </body>
 </html>

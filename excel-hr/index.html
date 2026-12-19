@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مسير — أتمتة Excel للرواتب والموظفين لمنشأتك الخليجية | عبد العليم الرفيد</title>
-<meta name="description" content="نظام Excel عربي مضبوط على قواعد منشأتك: تنظيف بيانات الموظفين، حساب الرواتب الصافية، تقارير حضور وإجازات، وملف تحويل جاهز. بسعر إطلاق 399 ر.س مرة واحدة.">
+<title>مسير — نظام رواتب منشأتك: تنظيف، تدقيق قبل الصرف، ومسودة بنكية</title>
+<meta name="description" content="واجهة نظام مسير كما ستعمل عند شركتك: الصق بيانات الموظفين الفوضوية، فينظّفها ويحسب الصافي، ويدقّق كل خطأ بالعربية قبل الصرف، ويصدّر المسير والمسودة البنكية. 399 ر.س مرة واحدة.">
 <link rel="icon" href="../assets/favicon-excel.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-excel.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
-<meta property="og:title" content="مسير — رواتب موظفيك جاهزة قبل نهاية الشهر">
-<meta property="og:description" content="399 ر.س مرة واحدة، تسليم 4 أيام. جرّب أداة التنظيف والحساب الحية بنفسك.">
+<meta property="og:title" content="مسير — رواتب موظفيك مدقّقة قبل الصرف">
+<meta property="og:description" content="نظام رواتب عربي يعمل في متصفحك: تنظيف، حساب صافي، مدقّق أخطاء يشرح بالعربية، مسودة بنكية. 399 ر.س مرة واحدة.">
 <meta property="og:url" content="https://alrfide.github.io/gulf-offers/excel-hr/">
 <meta property="og:image" content="https://alrfide.github.io/gulf-offers/assets/img/og-excel.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,280 +19,569 @@
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-:root{--ink:#10231a;--green:#14663f;--green-d:#0d4d2e;--paper:#f4f7f2;--line:#cfdfcf;--muted:#4c6653;--red:#a83a28;--amber:#8a5a06}
+:root{
+  --ink:#0c2417; --paper:#f3f6f0; --muted:#3e5747; --line:#cfdfcf;
+  --green:#14663f; --green-d:#0d4d2e; --lime:#b7e4a8;
+  --audit-bg:#fff7e2; --audit-ink:#4a3205;
+  --crit-bg:#fdece7; --crit-ink:#7a1f10; --crit:#9e2b1b;
+  --warn-bg:#fff1cf; --warn-ink:#5c3d00; --warn:#7a4d00;
+  --info-bg:#eaf3ea; --info-ink:#24402e; --info:#2f5d3e;
+  --radius:20px;
+}
 *{margin:0;padding:0}
 body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:
-  linear-gradient(rgba(20,102,63,.055) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(20,102,63,.055) 1px,transparent 1px);
-  background-size:44px 44px;background-color:var(--paper);color:var(--ink);overflow-x:hidden;line-height:1.8}
-.wrap{width:min(1140px,100%);margin:0 auto;padding:0 1.25rem}
+  linear-gradient(rgba(20,102,63,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(20,102,63,.05) 1px,transparent 1px);
+  background-size:44px 44px;background-color:var(--paper);color:var(--ink);line-height:1.75;overflow-x:hidden}
+.wrap{width:min(1240px,100%);margin:0 auto;padding:0 1.1rem}
 a{color:inherit}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
-.logo{font-weight:700;font-size:1.55rem;display:flex;align-items:center;gap:.6rem;text-decoration:none}
-.logo .mark{width:40px;height:40px;border-radius:11px;background:var(--green);color:#fff;display:grid;place-items:center}
-.logo .mark .ic{width:23px;height:23px}
-.topbar nav{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center}
-.topbar nav a{text-decoration:none;font-weight:600;font-size:.92rem;padding:.55rem .85rem;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;color:var(--muted)}
-.topbar nav a:hover{background:#e7f0e7;color:var(--ink)}
-.topbar nav a.here{background:var(--ink);color:#fff}
-.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:54px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.85rem 1.9rem;transition:transform .18s,background .18s;border:1.5px solid var(--ink);font-size:1.02rem}
+button{font-family:inherit;cursor:pointer}
+.num{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+/* ===== شريط النظام ===== */
+.appbar{position:sticky;top:0;z-index:60;background:rgba(243,246,240,.94);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
+.appbar-in{display:flex;align-items:center;gap:1rem;padding:.65rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:700;font-size:1.5rem;line-height:1.2}
+.logo .mark{width:42px;height:42px;border-radius:12px;background:var(--green-d);color:var(--lime);display:grid;place-items:center;transform:rotate(-4deg);box-shadow:0 6px 16px rgba(13,77,46,.35)}
+.logo .mark .ic{width:24px;height:24px}
+.logo small{display:block;font-size:.72rem;font-weight:600;color:var(--muted)}
+.company{display:flex;align-items:center;gap:.5rem;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:.3rem .8rem .3rem .4rem}
+.company label{font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.company input{border:none;font:inherit;font-weight:700;font-size:.98rem;background:transparent;color:var(--ink);width:11.5rem;min-height:40px}
+.company input:focus{outline:2px solid var(--green);border-radius:8px}
+.company select{border:none;font:inherit;font-weight:700;background:#eef6ee;border-radius:10px;padding:.45rem .6rem;min-height:40px;color:var(--green-d)}
+.status{margin-inline-start:auto;display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.92rem;border-radius:999px;padding:.5rem 1.1rem;border:1.5px solid}
+.status.blocked{background:var(--crit-bg);color:var(--crit-ink);border-color:#eec4b8}
+.status.ready{background:#e2f2df;color:var(--green-d);border-color:#a9d3a2}
+.status.draft{background:#fff;color:var(--muted);border-color:var(--line)}
+.about-link{display:inline-flex;align-items:center;gap:.45rem;min-height:46px;padding:.55rem 1.15rem;border-radius:999px;background:var(--ink);color:#e9f4e6;text-decoration:none;font-weight:700;font-size:.95rem;transition:transform .18s}
+.about-link:hover{transform:translateY(-2px)}
+.about-link .price{color:var(--lime)}
+
+/* ===== مؤشرات ===== */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;padding:1.3rem 0 .4rem}
+.kpi{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:.9rem 1.15rem;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:6px;background:var(--green)}
+.kpi.crit::before{background:var(--crit)} .kpi.warnk::before{background:#c98a12}
+.kpi .k-label{font-size:.85rem;font-weight:700;color:var(--muted);display:flex;gap:.4rem;align-items:center}
+.kpi .k-val{font-size:1.75rem;font-weight:700;line-height:1.35;text-align:start;white-space:nowrap}
+.kpi .k-sub{font-size:.82rem;color:var(--muted)}
+.kpi.crit .k-val{color:var(--crit)} .kpi.warnk .k-val{color:var(--warn)}
+
+/* ===== أقسام لكلٍّ جوّه ===== */
+section.zone{border-radius:26px;padding:1.7rem;margin:1.4rem 0;position:relative;scroll-margin-top:104px}
+.zone-head{display:flex;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.zone-badge{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto}
+.zone-badge .ic{width:27px;height:27px}
+.zone h2{font-size:1.55rem;line-height:1.4}
+.zone .zone-sub{max-width:46rem;font-size:.98rem}
+.step-tag{margin-inline-start:auto;font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;border:1.5px dashed currentColor;border-radius:999px;padding:.25rem .9rem;opacity:.85}
+
+/* ١ الإدخال: مكتب ليلي أخضر */
+.zone-input{background:var(--ink);color:#e9f4e6;box-shadow:0 26px 54px rgba(12,36,23,.3)}
+.zone-input .zone-badge{background:var(--lime);color:var(--ink)}
+.zone-input .zone-sub{color:#b9d2bc}
+.zone-input textarea{width:100%;min-height:190px;background:#122e1e;color:#e9f4e6;border:1.5px solid #2c5c40;border-radius:16px;padding:1rem;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:.95rem;line-height:1.9;resize:vertical}
+.zone-input textarea:focus{outline:2.5px solid var(--lime);outline-offset:2px}
+.zone-input .cols-hint{display:flex;flex-wrap:wrap;gap:.45rem;margin:.85rem 0 0}
+.zone-input .cols-hint span{background:#173a27;border:1px solid #2c5c40;color:#cde8d2;border-radius:999px;padding:.22rem .85rem;font-size:.83rem;font-weight:600}
+.zone-input .cols-hint span.opt{border-style:dashed;color:#9dbfa4}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.15rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:52px;border-radius:999px;padding:.8rem 1.7rem;font-weight:700;font-size:1rem;border:1.5px solid transparent;text-decoration:none;transition:transform .18s,background .18s}
 .btn:hover{transform:translateY(-2px)}
-.btn.wa{background:var(--wa);border-color:var(--wa)}
-.btn.wa:hover{background:var(--wa-d)}
-.btn.ghost{background:#fff;color:var(--ink)}
-.btn.ghost:hover{background:#e7f0e7}
-.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:2.8rem;align-items:center;padding:2.8rem 0 3.2rem}
-.sector{display:inline-flex;align-items:center;gap:.5rem;background:#e2efe4;color:var(--green-d);font-weight:700;font-size:.94rem;padding:.32rem 1rem;border-radius:999px}
-h1{font-size:clamp(2.05rem,5.4vw,3.45rem);line-height:1.45;font-weight:700;margin:.85rem 0 1rem}
-h1 .u{position:relative;white-space:nowrap}
-h1 .u svg{position:absolute;inset-inline:0;bottom:-.1em;width:100%;height:.2em;color:var(--green)}
-.lede{font-size:1.12rem;color:#33513f;max-width:35rem}
-.lede b{color:var(--green-d)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.7rem}
-.hero-points{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.45rem;font-size:.95rem;color:var(--muted)}
-.hero-points span{display:inline-flex;gap:.45rem;align-items:center}
-.hero-points .ic{color:var(--green-d)}
-.hero-points b{color:var(--ink)}
-/* product above the fold: live payroll table */
-.sheet{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 64px rgba(16,35,26,.16);overflow:hidden}
-.sheet .bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--ink);color:#dff2e4;padding:.85rem 1.3rem;font-weight:700}
-.sheet .bar small{color:#a9c6b2;font-weight:500}
-.sheet .bar .dots{display:flex;gap:.4rem}
-.sheet .bar .dots i{width:11px;height:11px;border-radius:50%;background:#3d5c48;display:block}
-.sheet .bar .dots i:first-child{background:#8fe3ae}
-.sheet table{width:100%;border-collapse:collapse;font-size:.93rem}
-.sheet th{background:#eef6ee;color:var(--green-d);text-align:right;padding:.65rem 1rem;font-weight:700;border-bottom:1px solid var(--line)}
-.sheet td{padding:.62rem 1rem;border-bottom:1px solid #e6efe6;white-space:nowrap}
-.sheet .num{font-family:"IBM Plex Mono",monospace;direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
-.sheet .net{font-weight:700;color:var(--green-d)}
-.sheet tfoot td{background:#eef6ee;font-weight:700;border-bottom:none}
-.sheet .chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:1rem 1.3rem 1.25rem}
-.sheet .chip{display:inline-flex;gap:.4rem;align-items:center;background:#eef6ee;border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;font-size:.86rem;font-weight:600}
-.sheet .chip .ic{color:var(--green-d)}
-.sheet .chip.warn{background:#fdf3e3;border-color:#ecd9ae;color:#6d4a05}
-.sheet .chip.warn .ic{color:var(--amber)}
-.sheet-cap{text-align:center;color:var(--muted);font-size:.88rem;margin-top:.9rem}
-section{padding:3.3rem 0}
-h2{font-size:clamp(1.72rem,4.4vw,2.5rem);line-height:1.48;font-weight:700;margin-bottom:.55rem}
-.sub{color:var(--muted);max-width:44rem;margin-bottom:2rem;font-size:1.04rem}
-.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:1.2rem;align-items:stretch}
-.ba .pane{border-radius:22px;padding:1.5rem;overflow-x:auto;background:#fff}
-.ba .before{background:#fdf1ec;border:1px solid #f0d5c9}
-.ba .after{background:#eef7ef;border:1px solid var(--line)}
-.ba h3{margin-bottom:.85rem;font-size:1.06rem;display:flex;gap:.55rem;align-items:center}
-.ba .before h3{color:var(--red)}
-.ba .after h3{color:var(--green-d)}
-.ba table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:330px}
-.ba th,.ba td{padding:.48rem .6rem;border-bottom:1px dashed rgba(0,0,0,.14);text-align:right;white-space:nowrap}
-.ba .num{font-family:"IBM Plex Mono",monospace;direction:ltr;text-align:left}
-.ba .arrow{align-self:center;color:var(--green)}
-.ba .arrow .ic{width:34px;height:34px}
-.messy{color:#7c4a34}
-.sys{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
-.sys article{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.7rem;transition:transform .25s,box-shadow .25s}
-.sys article:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(16,35,26,.11)}
-.sys .ic{width:32px;height:32px;color:var(--green-d)}
-.sys h3{font-size:1.2rem;margin:.7rem 0 .4rem}
-.sys p{color:var(--muted);font-size:.98rem}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
-.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.6rem}
-.step .ic{width:30px;height:30px;color:var(--green-d)}
-.step h3{margin:.65rem 0 .3rem;font-size:1.13rem}
-.step p{color:var(--muted);font-size:.97rem}
-.price{background:var(--ink);color:#eaf6ee;border-radius:30px;padding:2.7rem;display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem}
-.price h2{color:#fff}
-.price .sub{color:#c3dccb;margin-bottom:.6rem}
-.price ul{list-style:none;margin-top:1rem}
-.price li{padding:.48rem 0;display:flex;gap:.6rem;align-items:flex-start;color:#d7e9dc}
-.price li .ic{color:#8fe3ae;margin-top:.3em}
-.price .stub{text-align:center;display:flex;flex-direction:column;justify-content:center;gap:.35rem;align-items:center;border-inline-start:1px dashed #3d5c48;padding-inline-start:2.2rem}
-.price .amount{font-size:3.7rem;font-weight:700;color:#8fe3ae;line-height:1.3}
-.price .amount small{font-size:1.15rem}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{font-weight:700;cursor:pointer;font-size:1.06rem;padding:1.05rem 0;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary .ic{color:var(--green-d);transition:transform .25s}
-.faq details[open ] summary .ic{transform:rotate(180deg)}
-.faq p{color:var(--muted);padding:0 0 1.1rem;max-width:46rem}
-.final{background:var(--green);color:#fff;border-radius:30px;padding:2.8rem 2rem;text-align:center}
-.final h2{color:#fff}
-.final p{color:#d9efdf;max-width:38rem;margin:0 auto 1.7rem}
-.final .btn.wa{background:#fff;border-color:#fff;color:#0b6e35}
-.final .btn.wa:hover{background:#e9f6ec}
-footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem 2rem}
-footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
-footer a{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:880px){
-  .hero{grid-template-columns:1fr}
-  .ba{grid-template-columns:1fr}
-  .ba .arrow{transform:rotate(-90deg);justify-self:center}
-  .sys,.steps,.price{grid-template-columns:1fr}
-  .price{padding:2rem 1.4rem}
-  .price .stub{border-inline-start:none;border-top:1px dashed #3d5c48;padding-top:1.7rem;padding-inline-start:0}
-  section{padding:2.5rem 0}
-  .sheet table{font-size:.8rem}
-  .sheet th,.sheet td{padding:.55rem .45rem}.sheet .num{font-size:.78rem}
-}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-outline-dark{background:transparent;color:#e9f4e6;border-color:#3d7050}
+.btn-outline-dark:hover{background:#173a27}
+label.file{display:inline-flex;align-items:center;gap:.5rem;min-height:52px;border:1.5px dashed #5b8a6c;color:#cde8d2;border-radius:999px;padding:.8rem 1.5rem;font-weight:700;cursor:pointer}
+label.file input{display:none}
+.clean-notes{display:none;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.clean-notes.show{display:flex}
+.clean-notes span{background:#173a27;border:1px solid #2c5c40;color:#cde8d2;border-radius:999px;padding:.3rem 1rem;font-size:.88rem}
+.clean-notes b{color:var(--lime);font-family:"IBM Plex Mono",monospace}
+.privacy-line{margin-top:1rem;font-size:.9rem;color:#9dbfa4;display:flex;gap:.5rem;align-items:center}
+
+/* ٢ التدقيق: غرفة إنذار كهرمانية */
+.zone-audit .step-tag{display:none}
+.zone-audit{background:var(--audit-bg);color:var(--audit-ink);border:1.5px solid #ecd9ae}
+.zone-audit .zone-badge{background:#8a5a06;color:#fff}
+.zone-audit .zone-sub{color:#6d4a05}
+.stamp{position:absolute;inset-inline-end:1.6rem;top:1.5rem;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(-9deg);border:3.5px solid currentColor;outline:1.5px solid currentColor;outline-offset:-9px;font-weight:700;line-height:1.35;padding:1rem;pointer-events:none}
+.stamp small{font-size:.68rem;font-weight:600;display:block}
+.stamp.ok{color:var(--green-d);background:rgba(255,255,255,.55)}
+.stamp.no{color:var(--crit);background:rgba(255,255,255,.45)}
+.stamp.pop{animation:stampIn .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampIn{from{transform:rotate(-9deg) scale(1.9);opacity:0}to{transform:rotate(-9deg) scale(1);opacity:1}}
+.issues{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.issue{border-radius:16px;padding:1rem 1.15rem;border:1.5px solid}
+.issue.critical{background:var(--crit-bg);color:var(--crit-ink);border-color:#eec4b8}
+.issue.warn{background:var(--warn-bg);color:var(--warn-ink);border-color:#e8cf8f}
+.issue.info{background:var(--info-bg);color:var(--info-ink);border-color:#bfd8c2}
+.issue .i-top{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.35rem}
+.sev{font-size:.76rem;font-weight:700;color:#fff;border-radius:999px;padding:.14rem .75rem}
+.critical .sev{background:var(--crit)} .warn .sev{background:var(--warn)} .info .sev{background:var(--info)}
+.issue .who{font-weight:700;font-size:.9rem;opacity:.85}
+.issue h3{font-size:1.06rem;line-height:1.55}
+.issue p{font-size:.93rem;line-height:1.8}
+.issue .ack{display:flex;gap:.55rem;align-items:flex-start;margin-top:.7rem;font-size:.88rem;font-weight:700;cursor:pointer;min-height:44px}
+.issue .ack input{width:22px;height:22px;accent-color:var(--crit);flex:0 0 auto;margin-top:.15rem}
+.issue.acked{opacity:.62}
+.audit-clear{background:#e2f2df;border:1.5px solid #a9d3a2;color:var(--green-d);border-radius:16px;padding:1.2rem 1.4rem;font-weight:700;font-size:1.05rem;display:flex;gap:.7rem;align-items:center}
+.audit-clear .ic{width:1.6em;height:1.6em}
+
+/* ٣ المسير: ورقة بيضاء مثقّبة الحافة */
+.zone-sheet{background:#fff;border:1.5px solid var(--line);box-shadow:0 22px 48px rgba(12,36,23,.1)}
+.zone-sheet::before{content:"";position:absolute;inset-inline:26px;top:-7px;height:14px;
+  background:radial-gradient(circle at 7px 7px,var(--paper) 5.5px,transparent 6px);background-size:26px 14px;background-repeat:repeat-x}
+.zone-sheet .zone-badge{background:#e2f2df;color:var(--green-d)}
+.zone-sheet .zone-sub{color:var(--muted)}
+.table-box{overflow-x:auto;border:1.5px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:880px;font-size:.94rem}
+thead th{background:var(--green-d);color:#e9f4e6;text-align:right;padding:.75rem .85rem;font-weight:700;white-space:nowrap}
+thead th small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:#9dc7a8;font-weight:500}
+tbody td{padding:.55rem .85rem;border-top:1px solid #e4eee2;white-space:nowrap;vertical-align:middle}
+tbody tr:nth-child(even){background:#f5f9f3}
+tbody tr.flagged{background:#fdf0ec}
+td .emp-name{font-weight:700}
+td .emp-phone{font-size:.82rem;color:var(--muted);font-family:"IBM Plex Mono",monospace;direction:ltr;text-align:right}
+td input.cell{width:92px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:.35rem .5rem;font-family:"IBM Plex Mono",monospace;font-size:.92rem;text-align:center;background:#fff;color:var(--ink)}
+td input.cell:focus{outline:2px solid var(--green);border-color:var(--green)}
+td input.cell.absent{width:66px}
+td .net{font-weight:700;color:var(--green-d);font-size:1.02rem}
+td .net.neg{color:var(--crit)}
+.row-del{width:44px;height:44px;border-radius:12px;border:1.5px solid #eec4b8;background:#fff;color:var(--crit);display:grid;place-items:center}
+.row-del:hover{background:var(--crit-bg)}
+tfoot td{background:#eef6ee;font-weight:700;border-top:2px solid var(--green);padding:.8rem .85rem;white-space:nowrap}
+.sheet-tools{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem;align-items:center}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--green)}
+.sheet-note{font-size:.88rem;color:var(--muted)}
+
+/* ٤ التصدير: خزنة خضراء */
+.zone-export{background:var(--green-d);color:#fff;box-shadow:0 26px 54px rgba(13,77,46,.32)}
+.zone-export .zone-badge{background:#fff;color:var(--green-d)}
+.zone-export .zone-sub{color:#cde8d2}
+.export-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.export-card{background:#0a3d24;border:1.5px solid #2c6b47;border-radius:18px;padding:1.25rem;display:flex;flex-direction:column;gap:.45rem}
+.export-card h3{font-size:1.12rem;display:flex;gap:.55rem;align-items:center}
+.export-card p{color:#b9dcc2;font-size:.92rem;flex:1}
+.export-card .btn{justify-content:center}
+.btn-white{background:#fff;color:var(--green-d)}
+.btn-wa2{background:#0f7a3e;color:#fff;border-color:#7fc79b}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.gate-msg{margin-top:1.1rem;background:#0a3d24;border:1.5px dashed #c98a12;color:#ffe1a3;border-radius:14px;padding:.9rem 1.2rem;font-weight:700;display:none}
+.gate-msg.show{display:block}
+.bank-excluded{margin-top:1rem;font-size:.92rem;color:#ffe1a3;display:none}
+.bank-excluded.show{display:block}
+
+footer{padding:1rem 0 3.2rem}
+.foot-strip{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:1.2rem 1.5rem}
+.foot-strip .f-title{font-weight:700;font-size:1.08rem}
+.foot-strip .f-sub{color:var(--muted);font-size:.92rem}
+.btn-ink{background:var(--ink);color:#e9f4e6}
+.btn-wa{background:#0f7a3e;color:#fff}
+.toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(140%);background:var(--ink);color:#e9f4e6;border-radius:14px;padding:.85rem 1.5rem;font-weight:700;z-index:99;transition:transform .35s cubic-bezier(.22,1,.36,1);box-shadow:0 18px 40px rgba(12,36,23,.4);max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){.issues,.export-grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}
+  .stamp{width:104px;height:104px;font-size:.85rem;inset-inline-end:1rem;top:1rem}
+  .zone-audit .zone-head{padding-inline-end:118px}}
+@media(max-width:640px){section.zone{padding:1.15rem;border-radius:20px}
+  .company{flex:1 1 100%;min-width:0}.company input{flex:1;min-width:0;width:auto}.company select{min-width:0;flex:0 1 auto}.status{margin-inline-start:0}
+  .kpi .k-val{font-size:1.05rem}.kpi{padding:.85rem .95rem}.company input{font-size:.9rem}.company select{font-size:.9rem}.zone h2{font-size:1.3rem}
+  .zone-audit .zone-head{padding-inline-end:0;padding-top:112px}}
+@media(prefers-reduced-motion:reduce){.stamp.pop{animation:none}.btn,.about-link{transition:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<div class="wrap">
-  <div class="topbar">
-    <a class="logo" href="./"><span class="mark" aria-hidden="true"><svg class="ic"><use href="../assets/icons.svg#i-calc"/></svg></span> مسير</a>
-    <nav aria-label="التنقل">
-      <a href="../">كل العروض</a>
-      <a href="../menu-qr/">سُفرة</a>
-      <a href="../booking/">موعدي</a>
-      <a class="here" href="demo.html">الأداة الحية</a>
-    </nav>
+<a class="skip" href="#input-zone">تخطَّ إلى إدخال البيانات</a>
+
+<header class="appbar">
+  <div class="wrap appbar-in">
+    <a class="logo" href="./" aria-label="مسير — نظام الرواتب">
+      <span class="mark"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-table"/></svg></span>
+      <span>مسير<small>نظام رواتب منشأتك</small></span>
+    </a>
+    <div class="company">
+      <label for="companyName">المنشأة</label>
+      <input id="companyName" value="شركة المثال التجارية" aria-label="اسم المنشأة">
+      <select id="monthSel" aria-label="شهر المسير"></select>
+    </div>
+    <span class="status draft" id="statusPill" role="status">مسودة</span>
+    <a class="about-link" href="about.html">عن النظام <span class="price num">399 ر.س</span>
+      <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-arrow"/></svg></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="kpis" aria-live="polite">
+    <div class="kpi"><div class="k-label"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-users"/></svg> موظفون في المسير</div>
+      <div class="k-val num" id="kCount">0</div><div class="k-sub">بعد التنظيف وإزالة الفراغات</div></div>
+    <div class="kpi"><div class="k-label"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wallet"/></svg> إجمالي الصافي المستحق</div>
+      <div class="k-val"><span class="num" id="kNet">0.00</span> <small>ر.س</small></div><div class="k-sub">يُعاد حسابه مع كل تعديل</div></div>
+    <div class="kpi crit"><div class="k-label"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-shield"/></svg> موانع صرف</div>
+      <div class="k-val num" id="kCrit">0</div><div class="k-sub">أخطاء توقف الاعتماد حتى تُصلح أو تُوثَّق</div></div>
+    <div class="kpi warnk"><div class="k-label"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-bell"/></svg> تنبيهات للمراجعة</div>
+      <div class="k-val num" id="kWarn">0</div><div class="k-sub">لا توقف الصرف، لكنها تستحق نظرة</div></div>
   </div>
 
-  <header class="hero">
-    <div>
-      <span class="sector" data-reveal="rise"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-table"/></svg> لأصحاب المنشآت ومسؤولي الموارد البشرية</span>
-      <h1 data-reveal="rise">رواتب موظفيك جاهزة <span class="u">قبل نهاية الشهر<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 60 3, 140 3, 197 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
-      <p class="lede" data-reveal="rise">كل شهر نفس المعاناة: ملف Excel فوضوي، أرقام عربية وإنجليزية مختلطة، موظف مكرر، وهاتف بصيغة مختلفة. أبني لك نظاماً عربياً مضبوطاً على قواعد منشأتك: تلصق البيانات كما هي، <b>فينظّفها ويحسب الصافي لكل موظف ويجهّز ملف التحويل</b>.</p>
-      <div class="hero-cta" data-reveal="rise">
-        <a class="btn wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D9%86%D8%B4%D8%A3%D8%A9%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%B3%D9%8A%D8%B1%20%D8%B1%D9%88%D8%A7%D8%AA%D8%A8%20%D9%88%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20399%20%D8%B1.%D8%B3" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> اطلب نظامك على واتساب</a>
-        <a class="btn ghost" href="demo.html"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-play"/></svg> جرّب الأداة بنفسك الآن</a>
-      </div>
-      <div class="hero-points" data-reveal="rise">
-        <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-clock"/></svg> <b>4 أيام</b> من استلام قواعدك</span>
-        <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-shield"/></svg> بياناتك تعمل على جهازك</span>
-        <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wallet"/></svg> <b>399 ر.س</b> مرة واحدة</span>
-      </div>
-    </div>
-
-    <div data-reveal="side">
-      <div class="sheet" aria-label="مثال على نتيجة تنظيف وحساب الرواتب">
-        <div class="bar"><span>مسير الرواتب <small>— نتيجة التنظيف والحساب</small></span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <table>
-          <thead><tr><th>الموظف</th><th>الجوال الموحّد</th><th>الصافي</th></tr></thead>
-          <tbody>
-            <tr><td>محمد العتيبي</td><td class="num">+966551234567</td><td class="num net">5,250.00 ر.س</td></tr>
-            <tr><td>سارة القحطاني</td><td class="num">+966559876543</td><td class="num net">7,250.00 ر.س</td></tr>
-            <tr><td>نورة الدوسري</td><td class="num">+966551112233</td><td class="num net">6,100.00 ر.س</td></tr>
-            <tr><td>ريم العنزي</td><td class="num">+966553332211</td><td style="color:var(--red);font-weight:600">تنبيه: أساسي مفقود</td></tr>
-          </tbody>
-          <tfoot><tr><td colspan="2">الإجمالي الشهري</td><td class="num">18,600.00 ر.س</td></tr></tfoot>
-        </table>
-        <div class="chips">
-          <span class="chip"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> مكرر حُذف</span>
-          <span class="chip"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> هواتف وُحّدت</span>
-          <span class="chip"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> أرقام عربية حُوّلت</span>
-          <span class="chip warn"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-bell"/></svg> الناقص يُنبَّه عليه</span>
-        </div>
-      </div>
-      <p class="sheet-cap">هذه نتيجة الأداة الحية نفسها، جرّبها ببياناتك التجريبية في دقيقة</p>
-    </div>
-  </header>
-
-  <main id="main">
-  <section>
-    <h2 data-reveal="rise">قبل وبعد، بنفس البيانات</h2>
-    <p class="sub">هذا ما تفعله الأداة التجريبية الحية أمامك الآن، وما سيُضبط على قواعد منشأتك في نسختك.</p>
-    <div class="ba">
-      <div class="pane before" data-reveal="rise">
-        <h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-file"/></svg> الملف كما يصلك كل شهر</h3>
-        <table>
-          <tr><th>الاسم</th><th>الجوال</th><th>الأساسي</th></tr>
-          <tr><td class="messy">␣␣محمد␣␣العتيبي␣</td><td class="num messy">0551234567</td><td class="messy">٤٥٠٠</td></tr>
-          <tr><td>سارة القحطاني</td><td class="num messy">+966 55 987 6543</td><td class="num">6200</td></tr>
-          <tr><td class="messy">محمد العتيبي (مكرر)</td><td class="num messy">0551234567</td><td class="num">4500</td></tr>
-          <tr><td>نورة الدوسري</td><td class="num messy">00966551112233</td><td class="messy">٥١٠٠</td></tr>
-          <tr><td>ريم العنزي</td><td class="num">0553332211</td><td class="messy">(فارغ)</td></tr>
-        </table>
-      </div>
-      <div class="arrow" aria-hidden="true"><svg class="ic"><use href="../assets/icons.svg#i-arrow"/></svg></div>
-      <div class="pane after" data-reveal="rise">
-        <h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> النتيجة بعد التنظيف والحساب</h3>
-        <table>
-          <tr><th>الموظف</th><th>الجوال الموحّد</th><th>الصافي</th></tr>
-          <tr><td>محمد العتيبي</td><td class="num">+966551234567</td><td class="num"><b>5,250.00 ر.س</b></td></tr>
-          <tr><td>سارة القحطاني</td><td class="num">+966559876543</td><td class="num"><b>7,250.00 ر.س</b></td></tr>
-          <tr><td>نورة الدوسري</td><td class="num">+966551112233</td><td class="num"><b>6,100.00 ر.س</b></td></tr>
-          <tr><td>ريم العنزي</td><td class="num">+966553332211</td><td style="color:var(--red);font-weight:600">تنبيه: أساسي مفقود</td></tr>
-        </table>
-        <p style="color:var(--muted);font-size:.92rem;margin-top:.8rem">المكرر حُذف، الأرقام العربية حُوّلت، الهواتف وُحّدت بصيغة دولية، والناقص نُبّه عليه بدل أن يمر صامتاً.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2 data-reveal="rise">أنظمة أبنيها لمنشأتك</h2>
-    <p class="sub">اختر نظاماً واحداً بسعر الإطلاق، أو اجمع أكثر من نظام باتفاق واحد.</p>
-    <div class="sys">
-      <article data-reveal="rise"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-receipt"/></svg><h3>مسير الرواتب الشهري</h3><p>أساسي وبدلات وخصومات وغياب وتأمينات حسب قواعدك، صافي لكل موظف، إجمالي شهري، وملف تحويل بصيغة بنكك أو قالب ملف الأجور الذي تستخدمه.</p></article>
-      <article data-reveal="rise"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-calendar"/></svg><h3>الحضور والإجازات</h3><p>سجل حضور يومي، رصيد إجازات لكل موظف، تنبيه قبل انتهاء الإقامة أو العقد، وتقرير شهري جاهز للإدارة.</p></article>
-      <article data-reveal="rise"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-sparkle"/></svg><h3>تنظيف ملفات العملاء والموظفين</h3><p>حذف المكررات، توحيد الهواتف والأسماء والأرقام العربية، وتقرير يوضح كل تغيير حدث، وملفك الأصلي يبقى كما هو.</p></article>
-      <article data-reveal="rise"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-table"/></svg><h3>تقارير من ملفاتك الحالية</h3><p>من ملفات Excel أو PDF مبعثرة إلى لوحة مؤشرات عربية: مبيعات حسب الفرع، اتجاه شهري، وأعلى الأصناف، في ملف واحد.</p></article>
-    </div>
-  </section>
-
-  <section>
-    <h2 data-reveal="rise">كيف نعمل معاً</h2>
-    <p class="sub">ثلاث خطوات، والمطابقة مع أرقامك شرط قبل التسليم.</p>
-    <div class="steps">
-      <div class="step" data-reveal="rise"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-file"/></svg><h3>أرسل مثالاً واحداً</h3><p>ملف شهر سابق (يمكنك حذف الأسماء الحقيقية) وقواعدك: البدلات، خصم اليوم، التأمينات، صيغة ملف البنك.</p></div>
-      <div class="step" data-reveal="rise"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-calc"/></svg><h3>أبني وأطابق أرقامك</h3><p>أضبط النظام على قواعدك وأتحقق أن نتيجته تطابق مسير شهرك السابق رقماً برقم قبل التسليم.</p></div>
-      <div class="step" data-reveal="rise"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-download"/></svg><h3>تستلم وتتدرّب</h3><p>النظام جاهزاً مع شرح استخدام قصير بالفيديو أو مكتوباً، ودعم إصلاح أي خطأ 14 يوماً.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="price" data-reveal="rise">
+  <!-- ١ الإدخال -->
+  <section class="zone zone-input" id="input-zone">
+    <div class="zone-head">
+      <span class="zone-badge"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-file"/></svg></span>
       <div>
-        <h2>سعر الإطلاق</h2>
-        <p class="sub">أبني أول أعمالي في السوق الخليجي، فالسعر الآن أقل مما سيكون عليه لاحقاً. جرّب الأداة الحية بنفسك قبل أن تكلمني.</p>
-        <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> نظام واحد كامل مضبوط على قواعد منشأتك (رواتب أو حضور أو تنظيف أو تقارير)</li>
-          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> تسليم خلال 4 أيام من استلام المثال والقواعد</li>
-          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> الدفع على مرحلتين: نصف للبدء، ونصف بعد مطابقة أرقام شهرك السابق</li>
-          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> جولتا تعديل ضمن النطاق، ودعم 14 يوماً بعد التسليم</li>
-          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-x"/></svg> لا يشمل: برنامج محاسبة متكامل أو ربطاً مباشراً بمنصات حكومية، ويُتفق منفصلاً إن احتجته</li>
-        </ul>
+        <h2>إدخال بيانات الموظفين كما هي</h2>
+        <p class="zone-sub">انسخ من Excel والصق هنا مباشرة، حتى لو كانت الأرقام عربية والهواتف بصيغ مختلفة والصفوف مكررة. التنظيف والتوحيد على النظام، لا عليك.</p>
       </div>
-      <div class="stub">
-        <div>نظام واحد كامل</div>
-        <div class="amount">399 <small>ر.س</small></div>
-        <div style="color:#a9c6b2">مرة واحدة، وبلا اشتراك<br>≈ 106 دولارات</div>
-        <a class="btn wa" style="margin-top:.9rem" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%B3%D9%8A%D8%B1%20%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%AA%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20399%20%D8%B1.%D8%B3.%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D9%84%D9%8A%D8%A9%D8%9F" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> ابدأ على واتساب</a>
+      <span class="step-tag">الخطوة 1 من 4</span>
+    </div>
+    <textarea id="input" spellcheck="false" aria-label="بيانات الموظفين للصق"></textarea>
+    <div class="cols-hint" aria-label="الأعمدة المتوقعة">
+      <span>الاسم</span><span>الجوال</span><span>الأساسي</span><span>البدلات</span>
+      <span>الخصومات</span><span>أيام الغياب</span>
+      <span class="opt">الآيبان — اختياري</span><span class="opt">صافي الشهر الماضي — اختياري</span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-lime" id="runBtn"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-calc"/></svg> نظّف واحسب ودقّق</button>
+      <button class="btn btn-outline-dark" id="sampleBtn">بيانات تجريبية فيها أخطاء مقصودة</button>
+      <label class="file"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-download"/></svg> ارفع ملف CSV
+        <input type="file" id="fileInput" accept=".csv,.txt,.tsv"></label>
+      <button class="btn btn-outline-dark" id="clearBtn">مسح الكل</button>
+    </div>
+    <div class="clean-notes" id="cleanNotes" aria-live="polite"></div>
+    <p class="privacy-line"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-shield"/></svg>
+      كل الحساب والتدقيق داخل متصفحك. بيانات موظفيك لا تُرفع ولا تُحفظ عندنا.</p>
+  </section>
+
+  <!-- ٢ التدقيق -->
+  <section class="zone zone-audit" id="audit-zone">
+    <div class="stamp no" id="stamp" aria-hidden="true"><span id="stampText">غير معتمد<small>مدقّق قبل الصرف</small></span></div>
+    <div class="zone-head">
+      <span class="zone-badge"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-shield"/></svg></span>
+      <div>
+        <h2>مدقّق قبل الصرف</h2>
+        <p class="zone-sub">قبل أن يخرج ريال واحد، يفحص النظام المسير كاملاً ويشرح كل خطأ بالعربية: تكرار وتشابه أسماء، آيبان خاطئ المجموع الرقمي، صافي سالب، غياب أكبر من الشهر، وقفزات عن الشهر الماضي. الاعتماد مقفل حتى تُصلح الموانع أو توثّق تجاوزها باسمك.</p>
       </div>
+      <span class="step-tag">الخطوة 2 من 4</span>
+    </div>
+    <div id="issuesBox"></div>
+  </section>
+
+  <!-- ٣ المسير -->
+  <section class="zone zone-sheet" id="sheet-zone">
+    <div class="zone-head">
+      <span class="zone-badge"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-table"/></svg></span>
+      <div>
+        <h2>مسير <span id="sheetMonth"></span> — <span id="sheetCompany"></span></h2>
+        <p class="zone-sub">عدّل أي رقم في الجدول فيُعاد حساب الصافي والتدقيق فوراً. خصم يوم الغياب = الأساسي ÷ 30. الصفوف المظللة بالأحمر فيها مانع صرف.</p>
+      </div>
+      <span class="step-tag">الخطوة 3 من 4</span>
+    </div>
+    <div class="table-box">
+      <table id="resultTable">
+        <thead><tr>
+          <th>#<small>A</small></th><th>الموظف<small>B</small></th><th>الأساسي<small>C</small></th>
+          <th>البدلات<small>D</small></th><th>خصومات ثابتة<small>E</small></th><th>أيام غياب<small>F</small></th>
+          <th>خصم الغياب<small>G</small></th><th>الصافي المستحق<small>H</small></th><th>حذف<small>I</small></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+        <tfoot><tr>
+          <td colspan="2">الإجمالي الشهري</td>
+          <td class="num" id="tBasic"></td><td class="num" id="tAllow"></td><td class="num" id="tDed"></td>
+          <td></td><td class="num" id="tAbsentDed"></td><td class="num" id="tNet"></td><td></td>
+        </tr></tfoot>
+      </table>
+    </div>
+    <div class="sheet-tools">
+      <button class="btn btn-ghost" id="addBtn"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-plus"/></svg> إضافة موظف يدوياً</button>
+      <span class="sheet-note">الأرقام بالريال السعودي، والصافي = الأساسي + البدلات − الخصومات − خصم الغياب.</span>
     </div>
   </section>
 
-  <section class="faq">
-    <h2 data-reveal="rise">أسئلة صاحب المنشأة</h2>
-    <details data-reveal="rise"><summary>بيانات موظفينا حساسة، كيف تحميها؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>الأداة تعمل داخل متصفحك أو على جهازك، فلا تُرفع الرواتب إلى خادم. وللبناء يكفيني ملف مثال بأسماء مستعارة إن فضّلت، ثم تضبط القواعد على بياناتك عندك.</p></details>
-    <details data-reveal="rise"><summary>قواعدنا خاصة: بدلات وتأمينات وخصومات معينة؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>هذا هو جوهر الخدمة: النظام يُضبط على قواعدك أنت، بما فيها الأجر الخاضع لاشتراك التأمينات كما تحسبه منشأتك. أرسل قواعدك ومثال شهر سابق، وأطابق النتيجة مع أرقامك قبل التسليم.</p></details>
-    <details data-reveal="rise"><summary>نرفع ملف أجور شهرياً، هل يجهّزه النظام؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>أضبط لك مخرجات النظام على قالب الملف الذي تستخدمه منشأتك للتحويل أو الرفع، بأعمدته وترتيبها، فتختصر إعادة الكتابة اليدوية كل شهر. الربط المباشر بالمنصات الحكومية خارج نطاق هذا العرض.</p></details>
-    <details data-reveal="rise"><summary>نحن في الإمارات أو عمان أو الكويت أو البحرين، هل يناسبنا؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>نعم، العملة وصيغة الهواتف وقواعد الخصم تُضبط على بلدك ومنشأتك، والواجهة عربية كاملة في كل الحالات.</p></details>
-    <details data-reveal="rise"><summary>ماذا لو تغيّرت قواعدنا لاحقاً؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>التعديلات الصغيرة ضمن فترة الدعم مجاناً، وبعدها بسعر متفق عليه قبل التنفيذ، أو أشرح لك أين تعدّل القاعدة بنفسك إن كان التغيير بسيطاً.</p></details>
-  </section>
-
-  <section>
-    <div class="final" data-reveal="rise">
-      <h2>الشهر القادم، المسير يجهز في دقائق</h2>
-      <p>أرسل لي مثال ملفك الحالي على واتساب، وأرد عليك بما سأبنيه بالضبط ومدته وسعره الثابت، قبل أن تدفع شيئاً.</p>
-      <a class="btn wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%87%D8%B0%D8%A7%20%D9%85%D8%AB%D8%A7%D9%84%20%D9%85%D9%84%D9%81%20%D8%B1%D9%88%D8%A7%D8%AA%D8%A8%20%D9%85%D9%86%D8%B4%D8%A3%D8%AA%D9%8A%D8%8C%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A3%D8%AA%D9%85%D8%AA%D8%AA%D9%87" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> أرسل مثال ملفك</a>
+  <!-- ٤ التصدير -->
+  <section class="zone zone-export" id="export-zone">
+    <div class="zone-head">
+      <span class="zone-badge"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-download"/></svg></span>
+      <div>
+        <h2>الاعتماد والتصدير</h2>
+        <p class="zone-sub">عندما يختفي آخر مانع، يُختم المسير «جاهز للصرف» وتُفتح الملفات. الملفات تفتح في Excel بعربية سليمة، والمسودة البنكية لا تضم إلا آيبانات اجتازت فحص المجموع الرقمي.</p>
+      </div>
+      <span class="step-tag">الخطوة 4 من 4</span>
     </div>
+    <div class="export-grid">
+      <div class="export-card">
+        <h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-table"/></svg> ملف المسير الكامل</h3>
+        <p>كل الموظفين بأرقامهم وصافيهم وإجمالي الشهر، جاهزاً للأرشفة والمحاسبة.</p>
+        <button class="btn btn-white" id="dlPayroll" disabled>تنزيل مسير CSV</button>
+      </div>
+      <div class="export-card">
+        <h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wallet"/></svg> مسودة التحويل البنكي</h3>
+        <p>الاسم والآيبان والمبلغ والوصف فقط، لمن آيبانهم صالح وصافيهم موجب. المستبعدون يُسمَّون لك بسببهم.</p>
+        <button class="btn btn-white" id="dlBank" disabled>تنزيل المسودة البنكية</button>
+      </div>
+      <div class="export-card">
+        <h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-receipt"/></svg> تقرير التدقيق</h3>
+        <p>كل ملاحظة وشرحها وحالتها، بما فيها التجاوزات التي وثّقتها. دليلك إن سألك أحد: لماذا صُرف هذا الرقم؟</p>
+        <button class="btn btn-white" id="dlAudit" disabled>تنزيل تقرير التدقيق</button>
+      </div>
+    </div>
+    <p class="gate-msg" id="gateMsg" role="alert"></p>
+    <p class="bank-excluded" id="bankExcluded"></p>
   </section>
-  </main>
 
   <footer>
-    <span>مسير، من عبد العليم الرفيد، مطوّر عربي مستقل. الأداة التجريبية تعمل في متصفحك، ونسختك تُضبط على قواعد منشأتك.</span>
-    <nav aria-label="عروض أخرى"><a href="../">كل العروض</a><a href="../menu-qr/">سُفرة للمطاعم</a><a href="../booking/">موعدي للعيادات</a></nav>
+    <div class="foot-strip">
+      <div>
+        <div class="f-title">هذه واجهة النظام كما ستعمل عند شركتك — جرّبها ببياناتك الآن</div>
+        <div class="f-sub">النسخة الكاملة مضبوطة على قواعد منشأتك (بدلات، خصومات، تقارير حضور) بـ<span class="num">399</span> ر.س مرة واحدة. الشرح الكامل في صفحة منفصلة.</div>
+      </div>
+      <a class="btn btn-ink" href="about.html">شرح النظام والسعر</a>
+      <a class="btn btn-wa" target="_blank" rel="noopener"
+         href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AC%D8%B1%D9%91%D8%A8%D8%AA%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%B3%D9%8A%D8%B1%20%D9%84%D9%84%D8%B1%D9%88%D8%A7%D8%AA%D8%A8%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%D8%A8%D9%80%20399%20%D8%B1.%D8%B3">
+        <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> اطلب عبر واتساب</a>
+    </div>
   </footer>
-</div>
+</main>
+<div class="toast" id="toast" role="status"></div>
 
-<div class="sticky-cta">
-  <span class="p">399 ر.س<small>مرة واحدة · 4 أيام</small></span>
-  <a class="demo" href="demo.html">الأداة</a>
-  <a class="wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%B3%D9%8A%D8%B1%20%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%AA%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20399%20%D8%B1.%D8%B3" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> اطلب نظامك</a>
-</div>
+<script src="payroll-core.js"></script>
+<script>
+(function(){
+"use strict";
+var C = window.PayrollCore;
+var $ = function(id){ return document.getElementById(id); };
+var employees = [], acked = {}, lastAudit = {issues:[],critical:0,warn:0,info:0}, nextId = 1;
 
-<script src="../assets/gsap.min.js"></script>
-<script src="../assets/motion.js"></script>
+/* أشهر عربية للسنة الحالية والقادمة */
+var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+(function fillMonths(){
+  var now = new Date(), sel = $("monthSel");
+  for (var k = -1; k < 3; k++){
+    var d = new Date(now.getFullYear(), now.getMonth()+k, 1);
+    var label = MONTHS[d.getMonth()] + " " + d.getFullYear();
+    var opt = document.createElement("option");
+    opt.value = label; opt.textContent = "مسير " + label;
+    opt.dataset.days = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+    if (k === 0) opt.selected = true;
+    sel.appendChild(opt);
+  }
+})();
+
+var SAMPLE = [
+"الاسم\tالجوال\tالأساسي\tالبدلات\tالخصومات\tأيام الغياب\tالآيبان\tصافي الشهر الماضي",
+"محمد الشمري\t+966 55 123 4567\t٥٬٠٠٠\t500\t0\t2\tSA03 8000 0000 6080 1016 7519\t5200",
+"محمّد الشمرى\t0551234567\t5000\t500\t0\t0\tSA0380000000608010167519\t",
+"سارة القحطاني\t0559876543\t\t300\t0\t0\t\t",
+"خالد المطيري\t0551112223\t4000\t0\t4500\t35\tSA0380000000608010167518\t3900",
+"نورة الدوسري\t12345\t60000\t0\t0\t0\t\t5800",
+"ريم الحربي\t0553334445\t4500\t450\t100\t1\tSA98 5000 0000 6820 0012 3456\t9000",
+"عبد الله العتيبي\t966555666777\t٦٥٠٠\t650\t200\t0\tSA13 1000 0000 6010 0954 3210\t6950",
+"منى العنزي\t0552223334\t5200\t400\t100\t1\tSA62 2000 0000 6020 1111 2222\t5400"
+].join("\n");
+
+function monthLabel(){ return $("monthSel").value; }
+function daysInMonth(){ return Number($("monthSel").selectedOptions[0].dataset.days) || 30; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},3400); }
+function issueKey(x){ return x.code+"|"+x.empId+"|"+x.title; }
+
+function run(silent){
+  var parsed = C.parseInput($("input").value);
+  employees = parsed.employees;
+  nextId = employees.length + 1;
+  acked = {};
+  var n = parsed.notes, notes = [];
+  if (n.header) notes.push("تعرّف النظام على صف العناوين");
+  if (n.arabicDigits) notes.push("<b>"+n.arabicDigits+"</b> صفاً بأرقام عربية حُوّلت");
+  if (n.phonesFixed) notes.push("<b>"+n.phonesFixed+"</b> جوالاً وُحّدت صيغته");
+  if (n.emptyRows) notes.push("<b>"+n.emptyRows+"</b> صفاً فارغاً حُذف");
+  var box = $("cleanNotes");
+  box.innerHTML = notes.map(function(s){ return "<span>"+s+"</span>"; }).join("");
+  box.classList.toggle("show", notes.length>0);
+  render();
+  if (employees.length && !silent) toast("نُظّف المسير: "+employees.length+" موظفاً، والمدقّق فحصه كاملاً");
+}
+
+function render(){
+  lastAudit = C.audit(employees, {daysInMonth: daysInMonth()});
+  var t = C.totals(employees);
+  $("kCount").textContent = t.count;
+  $("kNet").textContent = C.fmt(t.net);
+  var openCrit = lastAudit.issues.filter(function(x){
+    return x.severity==="critical" && !acked[issueKey(x)]; }).length;
+  $("kCrit").textContent = openCrit;
+  $("kWarn").textContent = lastAudit.warn;
+  $("sheetMonth").textContent = monthLabel();
+  $("sheetCompany").textContent = $("companyName").value || "منشأتك";
+
+  var pill = $("statusPill"), stamp = $("stamp"), stampText = $("stampText");
+  var ready = employees.length>0 && openCrit===0;
+  var ackedCrit = lastAudit.critical - openCrit;
+  if (!employees.length){ pill.className="status draft"; pill.textContent="مسودة فارغة";
+    stamp.className="stamp no"; stampText.innerHTML="غير معتمد<small>مدقّق قبل الصرف</small>"; }
+  else if (ready){ pill.className="status ready";
+    pill.textContent = ackedCrit ? "جاهز للصرف — مع "+ackedCrit+" تجاوز موثّق" : "جاهز للصرف";
+    if (!stamp.classList.contains("ok")){ stamp.classList.remove("pop"); void stamp.offsetWidth; stamp.classList.add("pop"); }
+    stamp.className="stamp ok"+(stamp.classList.contains("pop")?" pop":"");
+    stampText.innerHTML="جاهز للصرف<small>"+esc(monthLabel())+"</small>"; }
+  else { pill.className="status blocked"; pill.textContent="موقوف: "+openCrit+" مانع صرف";
+    stamp.className="stamp no"; stampText.innerHTML="موقوف عن الصرف<small>"+openCrit+" مانعاً مفتوحاً</small>"; }
+
+  renderIssues(); renderTable(t);
+  ["dlPayroll","dlBank","dlAudit"].forEach(function(id){ $(id).disabled = !ready; });
+  var gate = $("gateMsg");
+  if (employees.length && !ready){
+    gate.textContent = "التصدير مقفل: أصلح موانع الصرف الـ"+openCrit+" أعلاه، أو وثّق تجاوز كل مانع بمسؤوليتك، فيُفتح الاعتماد.";
+    gate.classList.add("show");
+  } else gate.classList.remove("show");
+  updateBankNote(ready);
+}
+
+function renderIssues(){
+  var box = $("issuesBox");
+  if (!employees.length){
+    box.innerHTML = '<div class="audit-clear">الصق بيانات موظفيك في الخطوة الأولى، وسيبدأ المدقّق فحصه هنا.</div>';
+    return;
+  }
+  if (!lastAudit.issues.length){
+    box.innerHTML = '<div class="audit-clear"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg>'+
+      'اجتاز المسير الفحص كاملاً: لا تكرار، لا آيبان خاطئ، لا صافي سالب، لا قفزات بلا سبب. اختم وصدّر.</div>';
+    return;
+  }
+  var sevLabel = {critical:"يوقف الصرف", warn:"تنبيه", info:"للعلم"};
+  box.innerHTML = '<div class="issues">' + lastAudit.issues.map(function(x){
+    var key = issueKey(x), isAcked = !!acked[key];
+    return '<article class="issue '+x.severity+(isAcked?" acked":"")+'">'+
+      '<div class="i-top"><span class="sev">'+sevLabel[x.severity]+'</span>'+
+      '<span class="who">'+esc(x.empName)+'</span></div>'+
+      '<h3>'+esc(x.title)+'</h3><p>'+esc(x.explain)+'</p>'+
+      (x.severity==="critical"
+        ? '<label class="ack"><input type="checkbox" data-ack="'+esc(key)+'"'+(isAcked?" checked":"")+'>'+
+          '<span>أعرف هذا المانع وأتحمل مسؤولية تجاوزه هذا الشهر، وسيُوثَّق في تقرير التدقيق</span></label>'
+        : '')+
+      '</article>';
+  }).join("") + '</div>';
+  box.querySelectorAll("[data-ack]").forEach(function(cb){
+    cb.addEventListener("change", function(){
+      if (cb.checked) acked[cb.dataset.ack] = true; else delete acked[cb.dataset.ack];
+      render();
+    });
+  });
+}
+
+function flaggedIds(){
+  var s = {};
+  lastAudit.issues.forEach(function(x){
+    if (x.severity==="critical" && !acked[issueKey(x)]) s[x.empId] = true; });
+  return s;
+}
+
+function renderTable(t){
+  var flagged = flaggedIds();
+  $("tbody").innerHTML = employees.map(function(e, i){
+    var c = C.compute(e);
+    function cell(field, val, cls){
+      return '<input class="cell '+(cls||"")+'" type="number" step="any" min="0" value="'+
+        (val==null?"":val)+'" data-id="'+e.id+'" data-field="'+field+'" aria-label="'+field+' '+esc(e.name)+'">';
+    }
+    return '<tr'+(flagged[e.id]?' class="flagged"':"")+'>'+
+      '<td class="num">'+(i+1)+'</td>'+
+      '<td><div class="emp-name">'+esc(e.name||"— بلا اسم —")+'</div>'+
+      '<div class="emp-phone">'+esc(e.phone||"بلا جوال")+(e.iban?" · "+esc(e.iban.slice(0,4)+"…"+e.iban.slice(-4)):"")+'</div></td>'+
+      '<td>'+cell("basic", e.basic)+'</td>'+
+      '<td>'+cell("allow", e.allow)+'</td>'+
+      '<td>'+cell("ded", e.ded)+'</td>'+
+      '<td>'+cell("absent", e.absent, "absent")+'</td>'+
+      '<td class="num">'+C.fmt(c.absentDed)+'</td>'+
+      '<td><span class="net num'+(c.net<0?" neg":"")+'">'+C.fmt(c.net)+'</span></td>'+
+      '<td><button class="row-del" data-del="'+e.id+'" aria-label="حذف '+esc(e.name)+'">'+
+      '<svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-x"/></svg></button></td></tr>';
+  }).join("") || '<tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--muted)">لا موظفون بعد — الصق بياناتك في الخطوة الأولى</td></tr>';
+  $("tBasic").textContent = C.fmt(t.basic);
+  $("tAllow").textContent = C.fmt(t.allow);
+  $("tDed").textContent = C.fmt(t.ded);
+  $("tAbsentDed").textContent = C.fmt(t.absentDed);
+  $("tNet").textContent = C.fmt(t.net);
+
+  $("tbody").querySelectorAll("input.cell").forEach(function(inp){
+    inp.addEventListener("change", function(){
+      var e = employees.filter(function(x){ return x.id === Number(inp.dataset.id); })[0];
+      if (!e) return;
+      var v = inp.value === "" ? null : Number(inp.value);
+      e[inp.dataset.field] = inp.dataset.field === "basic" ? v : (v || 0);
+      render();
+      toast("حُدّث "+(e.name||"الصف")+" وأُعيد التدقيق");
+    });
+  });
+  $("tbody").querySelectorAll("[data-del]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = Number(btn.dataset.del);
+      var gone = employees.filter(function(x){ return x.id===id; })[0];
+      employees = employees.filter(function(x){ return x.id!==id; });
+      render();
+      toast("حُذف "+(gone?gone.name:"الصف")+" من المسير");
+    });
+  });
+}
+
+function updateBankNote(ready){
+  var el = $("bankExcluded");
+  if (!ready || !employees.length){ el.classList.remove("show"); return; }
+  var bd = C.bankDraft(employees, monthLabel());
+  if (bd.excluded.length){
+    el.textContent = "المسودة البنكية ستضم "+bd.included+" موظفاً، وتستبعد "+
+      bd.excluded.map(function(x){ return x.name+" ("+x.reason+")"; }).join("، ")+".";
+    el.classList.add("show");
+  } else {
+    el.textContent = "المسودة البنكية ستضم كل الموظفين الـ"+bd.included+" — آيباناتهم كلها صالحة.";
+    el.classList.add("show");
+  }
+}
+
+function download(name, content){
+  var blob = new Blob([content], {type:"text/csv;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast("نُزّل "+name);
+}
+
+$("runBtn").addEventListener("click", run);
+$("sampleBtn").addEventListener("click", function(){
+  $("input").value = SAMPLE; run();
+  document.getElementById("audit-zone").scrollIntoView({behavior:"smooth", block:"start"});
+});
+$("clearBtn").addEventListener("click", function(){
+  $("input").value = ""; employees = []; acked = {}; render();
+  $("cleanNotes").classList.remove("show");
+});
+$("fileInput").addEventListener("change", function(ev){
+  var f = ev.target.files[0]; if (!f) return;
+  var reader = new FileReader();
+  reader.onload = function(){ $("input").value = String(reader.result||""); run(); };
+  reader.readAsText(f, "UTF-8");
+});
+$("addBtn").addEventListener("click", function(){
+  employees.push({id: nextId++, name:"موظف جديد", phone:"", rawPhone:"",
+    basic:null, allow:0, ded:0, absent:0, iban:"", prevNet:null});
+  render();
+  document.getElementById("sheet-zone").scrollIntoView({behavior:"smooth"});
+});
+$("companyName").addEventListener("input", render);
+$("monthSel").addEventListener("change", render);
+$("dlPayroll").addEventListener("click", function(){
+  download("مسير-رواتب-"+monthLabel()+".csv", C.payrollCsv(employees, monthLabel())); });
+$("dlBank").addEventListener("click", function(){
+  download("مسودة-بنكية-"+monthLabel()+".csv", C.bankDraft(employees, monthLabel()).csv); });
+$("dlAudit").addEventListener("click", function(){
+  var ackArr = lastAudit.issues.map(function(x){ return !!acked[issueKey(x)]; });
+  download("تقرير-تدقيق-"+monthLabel()+".csv", C.auditCsv(lastAudit, ackArr)); });
+
+/* النظام يفتح حياً ببيانات تجريبية موسومة، ليرى الزائر المدقّق يعمل فوراً */
+$("input").value = SAMPLE;
+run(true);
+})();
+</script>
 </body>
 </html>

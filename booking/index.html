@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>موعدي — صفحة حجز عربية لعيادتك أو صالونك عبر واتساب | عبد العليم الرفيد</title>
-<meta name="description" content="صفحة حجز عربية بهوية منشأتك: العميل يختار الخدمة والمختص والموعد المتاح فعلياً، ويصلك الحجز على واتساب. إعداد كامل خلال 5 أيام بسعر إطلاق 449 ر.س مرة واحدة.">
+<title>عيادات نقاء — احجز موعدك | موعدي</title>
+<meta name="description" content="احجز موعدك في عيادات نقاء: اختر الخدمة والمختص والوقت المتاح فعلياً، وإن كان وقتك المفضل محجوزاً ادخل قائمة الانتظار الذكية فيصلك أول إلغاء يناسبك. التأكيد عبر واتساب.">
 <link rel="icon" href="../assets/favicon-booking.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-booking.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
-<meta property="og:title" content="موعدي — عميلك يحجز موعده وأنت تستلم الحجز واتساب">
-<meta property="og:description" content="449 ر.س مرة واحدة، تسليم 5 أيام. جرّب نموذج الحجز الحي بنفسك قبل أن تكلمني.">
+<meta property="og:title" content="موعدي — حجز مواعيد العيادات والصالونات عبر واتساب، مع قائمة انتظار ذكية تملأ الإلغاءات">
+<meta property="og:description" content="هذه واجهة النظام كما ستكون عند عميلك. يُبنى لمنشأتك بـ449 ر.س مرة واحدة. جرّب الحجز وقائمة الانتظار بنفسك.">
 <meta property="og:url" content="https://alrfide.github.io/gulf-offers/booking/">
 <meta property="og:image" content="https://alrfide.github.io/gulf-offers/assets/img/og-booking.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,300 +19,852 @@
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-:root{--navy:#0d2b3e;--teal:#0e7c7b;--teal-d:#0a5f5e;--mint:#e7f3f1;--paper:#f7faf9;--line:#d3e4e0;--muted:#47635e;--rose:#f7e8ec;--rose-d:#8c3a54}
-*{margin:0;padding:0}
-body{font-family:"Readex Pro",system-ui,sans-serif;background:var(--paper);color:var(--navy);overflow-x:hidden;line-height:1.8}
-.wrap{width:min(1140px,100%);margin:0 auto;padding:0 1.25rem}
-a{color:inherit}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
-.logo{font-weight:700;font-size:1.55rem;display:flex;align-items:center;gap:.6rem;text-decoration:none}
-.logo .mark{width:40px;height:40px;border-radius:13px;background:var(--teal);color:#fff;display:grid;place-items:center}
-.logo .mark .ic{width:23px;height:23px}
-.topbar nav{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center}
-.topbar nav a{text-decoration:none;font-weight:600;font-size:.92rem;padding:.55rem .85rem;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;color:var(--muted)}
-.topbar nav a:hover{background:var(--mint);color:var(--navy)}
-.topbar nav a.here{background:var(--navy);color:#fff}
-.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:54px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.85rem 1.9rem;transition:transform .18s,background .18s;border:1.5px solid var(--navy);font-size:1.02rem}
-.btn:hover{transform:translateY(-2px)}
-.btn.wa{background:var(--wa);border-color:var(--wa)}
-.btn.wa:hover{background:var(--wa-d)}
-.btn.ghost{background:transparent;color:var(--navy)}
-.btn.ghost:hover{background:var(--mint)}
-.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:2.8rem;align-items:center;padding:2.8rem 0 3.2rem}
-.sector{display:inline-flex;align-items:center;gap:.5rem;background:var(--mint);color:var(--teal-d);font-weight:700;font-size:.94rem;padding:.32rem 1rem;border-radius:999px}
-h1{font-size:clamp(2.05rem,5.4vw,3.45rem);line-height:1.45;font-weight:700;margin:.85rem 0 1rem}
-h1 .u{position:relative;white-space:nowrap}
-h1 .u svg{position:absolute;inset-inline:0;bottom:-.1em;width:100%;height:.2em;color:var(--teal)}
-.lede{font-size:1.13rem;color:#334f4b;max-width:35rem}
-.lede b{color:var(--teal-d)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.7rem}
-.hero-points{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.45rem;font-size:.95rem;color:var(--muted)}
-.hero-points span{display:inline-flex;gap:.45rem;align-items:center}
-.hero-points .ic{color:var(--teal-d)}
-.hero-points b{color:var(--navy)}
-/* product card above the fold */
-.book-card{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 30px 64px rgba(13,43,62,.17)}
-.book-card .ph{position:relative}
-.book-card .ph img{width:100%;height:252px;object-fit:cover;display:block}
-.book-card .ph .tag{position:absolute;bottom:.85rem;inset-inline-start:.85rem;background:rgba(255,255,255,.95);color:var(--teal-d);font-weight:700;font-size:.86rem;border-radius:999px;padding:.3rem .95rem;display:inline-flex;gap:.45rem;align-items:center}
-.book-card .bd{padding:1.35rem 1.5rem 1.5rem}
-.book-card h3{font-size:1.14rem;margin-bottom:.75rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
-.book-card h3 small{color:var(--muted);font-weight:500;font-size:.85rem}
-.svc-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
-.svc-chips button{font-family:inherit;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.5rem 1.05rem;font-weight:600;font-size:.93rem;cursor:pointer;min-height:44px;transition:.18s;color:var(--navy)}
-.svc-chips button.sel{background:var(--mint);border-color:var(--teal);color:var(--teal-d)}
-.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
-.slots button{font-family:inherit;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:.62rem .2rem;font-weight:600;cursor:pointer;min-height:48px;transition:.18s;color:var(--navy);font-size:.95rem}
-.slots button:hover:not(:disabled){border-color:var(--teal)}
-.slots button.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
-.slots button:disabled{background:#edf2f1;color:#7d938e;text-decoration:line-through;cursor:default}
-.book-card .foot{margin-top:1.1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.book-card .sel-txt{font-size:.94rem;color:var(--muted)}
-.book-card .sel-txt b{color:var(--navy)}
-.book-card a.go{display:inline-flex;align-items:center;gap:.45rem;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.7rem 1.4rem;min-height:50px}
-section{padding:3.3rem 0}
-h2{font-size:clamp(1.72rem,4.4vw,2.5rem);line-height:1.48;font-weight:700;margin-bottom:.55rem}
-.sub{color:var(--muted);max-width:44rem;margin-bottom:2rem;font-size:1.04rem}
-.pain{background:var(--navy);color:#e8f2f0;border-radius:30px;padding:2.6rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem}
-.pain .ic{width:30px;height:30px;color:#7fd1c8}
-.pain h3{color:#a8e0d9;margin:.65rem 0 .35rem;font-size:1.13rem}
-.pain p{color:#c2d9d6;font-size:.97rem}
-.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
-.j-step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.5rem}
-.j-step .ic{width:30px;height:30px;color:var(--teal-d)}
-.j-step h3{font-size:1.08rem;margin:.65rem 0 .3rem}
-.j-step p{color:var(--muted);font-size:.94rem}
-.rows{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:.85fr 1.65fr;gap:1.8rem;padding:1.3rem 0;border-bottom:1px solid var(--line);align-items:baseline}
-.row h3{font-size:1.13rem;color:var(--teal-d);display:flex;gap:.55rem;align-items:center}
-.row p{color:#334f4b}
-/* salon band */
-.salon{display:grid;grid-template-columns:1fr 1fr;border-radius:30px;overflow:hidden;background:var(--rose)}
-.salon .ph img{width:100%;height:100%;min-height:320px;object-fit:cover;display:block}
-.salon .bd{padding:2.6rem;display:flex;flex-direction:column;justify-content:center}
-.salon .sector{background:#fff;color:var(--rose-d);align-self:flex-start}
-.salon h2{margin-top:.9rem}
-.salon p{color:#5d4049;font-size:1.04rem}
-.salon ul{list-style:none;margin-top:1rem;display:grid;gap:.45rem}
-.salon li{display:flex;gap:.55rem;align-items:flex-start}
-.salon li .ic{color:var(--rose-d);margin-top:.32em}
-.price-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.4rem;align-items:stretch}
-.price-card{background:#fff;border:2px solid var(--teal);border-radius:28px;padding:2.3rem}
-.price-card .amount{font-size:3.5rem;font-weight:700;color:var(--teal-d);line-height:1.3}
-.price-card .amount small{font-size:1.15rem}
-.price-card ul{list-style:none;margin-top:1rem}
-.price-card li{padding:.45rem 0;display:flex;gap:.6rem;align-items:flex-start}
-.price-card li .ic{color:var(--teal-d);margin-top:.3em}
-.side-card{background:var(--mint);border-radius:28px;padding:2.3rem;display:flex;flex-direction:column;justify-content:center;gap:.7rem}
-.side-card h3{color:var(--teal-d);font-size:1.2rem;display:flex;gap:.55rem;align-items:center}
-.side-card p{color:#334f4b;font-size:.99rem}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{font-weight:700;cursor:pointer;font-size:1.06rem;padding:1.05rem 0;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary .ic{color:var(--teal-d);transition:transform .25s}
-.faq details[open ] summary .ic{transform:rotate(180deg)}
-.faq p{color:var(--muted);padding:0 0 1.1rem;max-width:46rem}
-.final{background:var(--teal-d);color:#fff;border-radius:30px;padding:2.8rem 2rem;text-align:center}
-.final h2{color:#fff}
-.final p{color:#d7efec;max-width:37rem;margin:0 auto 1.7rem}
-.final .btn.wa{background:#fff;border-color:#fff;color:#0b6e35}
-.final .btn.wa:hover{background:#e9f6ec}
-footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem 2rem}
-footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
-footer a{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:880px){
-  .hero,.price-grid,.salon{grid-template-columns:1fr}
-  .pain{grid-template-columns:1fr;padding:2rem 1.4rem}
-  .journey{grid-template-columns:1fr 1fr}
-  .row{grid-template-columns:1fr;gap:.3rem}
-  .salon .bd{padding:1.9rem 1.4rem}
-  section{padding:2.5rem 0}
-  .slots{grid-template-columns:repeat(3,1fr)}
+/* ===== موعدي — هوية «خط النبض وتذكرة الموعد» =====
+   عائلة واحدة: كحلي عميق + فيروزي (عيادة) / وردي عميق (صالون) + ذهبي النبض.
+   كل قسم له جوه داخل العائلة: خدمة=نعناعي، مختص=رملي، مواعيد=كحلي ليلي،
+   انتظار=عسلي، تحضير=خزامي، تأكيد=أخضر واتساب. التباين محسوب ≥5.4:1. */
+:root{
+  --ink:#0b2a33; --paper:#f4faf8; --muted:#3d5a57;
+  --navy:#0b2a33; --navy2:#0e3442; --mint:#e2f2ee; --mint-line:#bcdcd4;
+  --teal:#0b6b6a; --teal-d:#075e5d; --mint-txt:#bfe3dc;
+  --sand:#f7eedc; --sand-ink:#5c4322; --sand-line:#e3d2ae;
+  --honey:#fdf0d5; --honey-ink:#6b3d05; --honey-d:#8a5208; --honey-btn:#9a5b06; --honey-line:#ecd3a0;
+  --lav:#ece7f7; --lav-ink:#3d2c6b; --lav-line:#cfc3ec;
+  --sky:#e1f0f7; --sky-ink:#144e6e;
+  --rose:#fbe9ef; --rose-ink:#6e243e; --rose-d:#9c3555; --rose-muted:#7a4557;
+  --green-bg:#e4f4e9; --green-ink:#0b5a2e;
+  --gold:#e8b84b; --line:#d3e4e0;
+  --accent:var(--teal); --accent-d:var(--teal-d); --accent-soft:var(--mint);
 }
-@media(max-width:480px){.journey{grid-template-columns:1fr}.book-card .ph img{height:200px}}
+body[data-mode="salon"]{--accent:var(--rose-d);--accent-d:var(--rose-ink);--accent-soft:var(--rose)}
+*{margin:0;padding:0}
+body{font-family:"Readex Pro",system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;line-height:1.75}
+button{font-family:inherit;cursor:pointer;color:inherit}
+img{display:block;max-width:100%}
+.num{font-variant-numeric:tabular-nums}
+.wrap{width:min(1160px,100%);margin:0 auto;padding:0 1.15rem}
+
+/* شريط الشرح المنفصل — مدخل صغير أنيق فقط */
+.about-strip{background:#fff;border-bottom:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+.about-strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;padding-top:.35rem;padding-bottom:.35rem}
+.about-strip b{color:var(--teal-d)}
+.about-strip a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-weight:700;color:var(--teal-d);text-decoration:none}
+.about-strip a:hover{text-decoration:underline}
+
+/* الترويسة الكحلية + خط النبض */
+header.top{background:linear-gradient(160deg,var(--navy) 55%,var(--navy2));color:#fff;position:relative;overflow:hidden}
+header.top .wrap{padding-top:1.15rem;padding-bottom:1.3rem;position:relative;z-index:2}
+.brand-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand .mark{width:48px;height:48px;border-radius:15px;background:var(--accent);display:grid;place-items:center;transition:background .3s}
+.brand .mark .ic{width:27px;height:27px;color:#fff}
+.brand h1{font-size:1.5rem;line-height:1.35;font-weight:700}
+.brand small{display:block;font-size:.84rem;color:var(--mint-txt);font-weight:500}
+.mode-switch{display:flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.3rem;gap:.3rem}
+.mode-switch button{border:0;background:transparent;color:var(--mint-txt);font-weight:700;font-size:.95rem;border-radius:999px;padding:.55rem 1.25rem;min-height:44px;display:inline-flex;align-items:center;gap:.45rem;transition:.2s}
+.mode-switch button.sel{background:#fff;color:var(--navy)}
+.pulse-line{margin-top:1rem;height:26px;width:100%}
+.pulse-line path{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:340;stroke-dashoffset:340;animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%{stroke-dashoffset:340;opacity:.25}45%{opacity:1}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.25}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;padding:1.2rem 0 .4rem}
+.hero h2{font-size:clamp(1.85rem,4.6vw,2.9rem);line-height:1.45;font-weight:700}
+.hero h2 .hl{color:var(--gold)}
+.hero p{color:var(--mint-txt);font-size:1.05rem;margin-top:.55rem;max-width:33rem}
+.live-facts{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.15rem}
+.live-facts span{display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  border-radius:999px;padding:.42rem .95rem;font-size:.92rem;font-weight:600;min-height:44px}
+.live-facts .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.hero-photo{border-radius:24px;overflow:hidden;position:relative;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.hero-photo img{height:290px;width:100%;object-fit:cover}
+.hero-photo figcaption{position:absolute;inset-inline:.9rem;bottom:.9rem;background:rgba(255,255,255,.96);color:var(--ink);
+  border-radius:14px;padding:.6rem 1rem;font-size:.9rem;font-weight:600}
+.hero-photo figcaption b{color:var(--teal-d)}
+body[data-mode="salon"] .hero-photo figcaption b{color:var(--rose-ink)}
+
+/* التخطيط: أقسام + تذكرة لاصقة */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:1.6rem;align-items:start;padding:1.8rem 0 3rem}
+.layout>*{min-width:0}.panels{min-width:0}
+.panel{min-width:0;border-radius:26px;padding:1.6rem;margin-bottom:1.3rem;border:1px solid transparent}
+.panel-head{display:flex;align-items:center;gap:.8rem;margin-bottom:.35rem}
+.panel-head .step{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:700;flex:0 0 auto}
+.panel-head h3{font-size:1.32rem;line-height:1.45}
+.panel .sub{font-size:.97rem;margin-bottom:1.15rem}
+.p-svc{background:var(--mint);border-color:var(--mint-line)}
+.p-svc .step{background:var(--teal);color:#fff}.p-svc .sub{color:#35635e}
+body[data-mode="salon"] .p-svc{background:var(--rose);border-color:#efc9d6}
+body[data-mode="salon"] .p-svc .step{background:var(--rose-d)}
+body[data-mode="salon"] .p-svc .sub{color:var(--rose-muted)}
+.p-doc{background:var(--sand);border-color:var(--sand-line)}
+.p-doc .step{background:#8a5a12;color:#fff}.p-doc .sub{color:var(--sand-ink)}
+.p-time{background:linear-gradient(165deg,var(--navy),var(--navy2));color:#fff}
+.p-time .step{background:var(--gold);color:var(--navy)}.p-time .sub{color:var(--mint-txt)}
+.p-wait{background:var(--honey);border-color:var(--honey-line);color:var(--honey-ink)}
+.p-wait .step{background:var(--honey-btn);color:#fff}.p-wait .sub{color:var(--honey-ink)}
+.p-prep{background:var(--lav);border-color:var(--lav-line);color:var(--lav-ink)}
+.p-prep .step{background:#5b439e;color:#fff}.p-prep .sub{color:var(--lav-ink)}
+.p-you{background:#fff;border-color:var(--line)}
+.p-you .step{background:var(--green-ink);color:#fff}.p-you .sub{color:var(--muted)}
+
+/* الخدمات */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(212px,100%),1fr));gap:.8rem}
+.svc{border:2px solid #fff;border-radius:18px;padding:1rem;text-align:right;background:#fff;transition:.18s;width:100%;position:relative}
+.svc:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,42,51,.12)}
+.svc.sel{border-color:var(--accent);box-shadow:0 10px 24px rgba(11,42,51,.14)}
+.svc.sel::after{content:"";position:absolute;top:.7rem;inset-inline-end:.7rem;width:22px;height:22px;border-radius:50%;
+  background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.svc .dept{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:.12rem .7rem;margin-bottom:.5rem}
+.dept-teal{background:var(--mint);color:var(--teal-d)}.dept-sky{background:var(--sky);color:var(--sky-ink)}
+.dept-rose{background:var(--rose);color:var(--rose-ink)}.dept-sand{background:var(--sand);color:var(--sand-ink)}
+.dept-lav{background:var(--lav);color:var(--lav-ink)}
+.svc h4{font-size:1.03rem;line-height:1.55}
+.svc p{color:var(--muted);font-size:.87rem}
+.svc .meta{display:flex;justify-content:space-between;margin-top:.65rem;font-weight:700;color:var(--accent-d)}
+.svc .meta span:last-child{color:var(--muted);font-weight:500;font-size:.86rem}
+
+/* المختصون */
+.doc-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(212px,100%),1fr));gap:.8rem}
+.doc{border:2px solid #fff;border-radius:18px;padding:.85rem;display:flex;gap:.8rem;align-items:center;background:#fff;text-align:right;transition:.18s;width:100%}
+.doc:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(92,67,34,.15)}
+.doc.sel{border-color:#8a5a12;box-shadow:0 10px 24px rgba(92,67,34,.16)}
+.doc img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.doc h4{font-size:.99rem;line-height:1.5}
+.doc p{color:var(--muted);font-size:.84rem}
+.doc .next{font-size:.8rem;font-weight:700;color:var(--sand-ink)}
+
+/* الأيام والأوقات على الكحلي */
+.days{display:flex;gap:.55rem;overflow-x:auto;max-width:100%;padding-bottom:.45rem;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{min-height:66px;flex:0 0 auto;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);color:#fff;
+  border-radius:16px;padding:.55rem .95rem;text-align:center;min-width:82px;transition:.18s}
+.day small{display:block;color:var(--mint-txt);font-size:.8rem}
+.day b{font-size:1.02rem}
+.day.sel{background:#fff;color:var(--navy);border-color:#fff}
+.day.sel small{color:var(--teal-d)}
+.day:disabled{opacity:.42;cursor:default}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:.55rem;margin-top:.9rem}
+.slot{border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);color:#fff;border-radius:13px;
+  padding:.55rem .25rem;min-height:56px;font-weight:700;transition:.16s;font-size:.98rem}
+.slot small{display:block;font-size:.74rem;font-weight:600;color:var(--mint-txt)}
+.slot:hover{border-color:var(--gold)}
+.slot.sel{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.slot.sel small{color:#5c4305}
+.slot.booked{color:#9fb8b2;border-style:dashed}
+.slot.booked .t{text-decoration:line-through}
+.slot.booked small{color:#e8b84b}
+.slot.held{background:#fff;color:var(--honey-ink);border-color:var(--gold);border-width:2.5px}
+.slot.held small{color:var(--honey-d)}
+.time-legend{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:1rem;font-size:.86rem;color:var(--mint-txt)}
+.time-legend span{display:inline-flex;gap:.4rem;align-items:center}
+.time-legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.lg-free{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.5)}
+.lg-booked{background:transparent;border:1.5px dashed #9fb8b2}
+.lg-sel{background:var(--gold)}
+
+/* قائمة الانتظار الذكية */
+.wait-badge{display:inline-flex;align-items:center;gap:.45rem;background:#fff;color:var(--honey-d);font-weight:700;
+  font-size:.84rem;border-radius:999px;padding:.28rem .9rem;margin-bottom:.8rem;border:1px solid var(--honey-line)}
+.wait-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.field label{display:block;font-weight:700;font-size:.93rem;margin-bottom:.3rem}
+.field input{width:100%;border:1.5px solid var(--honey-line);border-radius:13px;padding:.72rem .95rem;
+  font-family:inherit;font-size:1rem;background:#fff;color:var(--ink);min-height:52px}
+.p-you .field input{border-color:var(--line)}
+.field input:focus{outline:2.5px solid var(--accent);border-color:var(--accent)}
+.wait-target{background:#fff;border:1.5px dashed var(--honey-d);border-radius:14px;padding:.7rem 1rem;font-weight:600;margin-bottom:.9rem}
+.wait-target b{color:var(--honey-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:54px;border-radius:14px;
+  font-weight:700;font-size:1rem;padding:.8rem 1.6rem;border:1.5px solid transparent;text-decoration:none;transition:.18s;width:100%}
+.btn:active{transform:scale(.985)}
+.btn-honey{background:var(--honey-btn);color:#fff}
+.btn-honey:hover{background:#7e4c05}
+.btn-honey:disabled{background:#c9b48a;cursor:default}
+.btn-sim{background:#fff;color:var(--honey-ink);border-color:var(--honey-d);margin-top:.7rem}
+.btn-sim:hover{background:#fff8ea}
+.queue{list-style:none;margin-top:1rem;display:grid;gap:.5rem}
+.queue li{background:#fff;border:1px solid var(--honey-line);border-radius:13px;padding:.6rem .95rem;
+  display:flex;justify-content:space-between;align-items:center;gap:.8rem;font-size:.93rem;flex-wrap:wrap}
+.queue .pos{width:30px;height:30px;border-radius:50%;background:var(--honey);color:var(--honey-ink);
+  display:inline-grid;place-items:center;font-weight:700;flex:0 0 auto}
+.queue .who{display:flex;align-items:center;gap:.6rem}
+.queue button{background:none;border:0;color:var(--honey-d);font-weight:700;min-height:44px;padding:.3rem .6rem}
+.match-log{margin-top:1rem;background:rgba(255,255,255,.65);border:1px solid var(--honey-line);border-radius:14px;padding:.85rem 1.05rem;font-size:.92rem}
+.match-log h4{font-size:.95rem;margin-bottom:.35rem;display:flex;gap:.45rem;align-items:center;color:var(--honey-ink)}
+.match-log ul{list-style:none;display:grid;gap:.3rem}
+.match-log li{display:flex;gap:.5rem;align-items:flex-start}
+.match-log .ic{margin-top:.28em;color:var(--honey-d)}
+.offer{margin-top:1rem;background:var(--navy);color:#fff;border-radius:18px;padding:1.25rem;position:relative;overflow:hidden}
+.offer::before{content:"";position:absolute;inset-inline:0;top:0;height:5px;background:var(--gold)}
+.offer h4{font-size:1.18rem;display:flex;gap:.55rem;align-items:center}
+.offer h4 .ic{color:var(--gold)}
+.offer p{color:var(--mint-txt);font-size:.96rem;margin:.35rem 0 .9rem}
+.offer p b{color:#fff}
+.countdown{font-size:1.5rem;font-weight:700;color:var(--gold)}
+.offer-actions{display:grid;grid-template-columns:1.4fr 1fr;gap:.7rem;margin-top:.9rem}
+.btn-accept{background:var(--gold);color:var(--navy)}
+.btn-accept:hover{background:#f2c96a}
+.btn-decline{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.hidden{display:none!important}
+
+/* التحضير والتذكير */
+.prep-list{list-style:none;display:grid;gap:.5rem}
+.prep-list li{display:flex;gap:.6rem;align-items:flex-start;background:rgba(255,255,255,.72);
+  border:1px solid var(--lav-line);border-radius:13px;padding:.65rem 1rem;font-size:.96rem}
+.prep-list .ic{color:#5b439e;margin-top:.3em}
+.remind{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem}
+.remind button{border:1.5px solid var(--lav-line);background:#fff;color:var(--lav-ink);border-radius:999px;
+  padding:.55rem 1.15rem;font-weight:700;min-height:48px;display:inline-flex;gap:.45rem;align-items:center;transition:.16s}
+.remind button.sel{background:#5b439e;color:#fff;border-color:#5b439e}
+
+/* بياناتك */
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+
+/* تذكرة الموعد — اللمسة التي لا تُنسى */
+.ticket-wrap{position:sticky;top:1.2rem}
+.ticket{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 26px 55px rgba(11,42,51,.18);position:relative}
+.ticket-head{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;padding:1.2rem 1.4rem 1rem;position:relative}
+.ticket-head .t-brand{display:flex;justify-content:space-between;align-items:center;gap:.8rem}
+.ticket-head b{font-size:1.12rem}
+.ticket-head small{color:var(--mint-txt)}
+.ticket-head .code{font-size:.8rem;color:var(--gold);font-weight:700;letter-spacing:.04em}
+.ticket-body{padding:1.15rem 1.4rem .4rem;position:relative}
+.t-row{display:flex;justify-content:space-between;gap:1rem;padding:.52rem 0;border-bottom:1px dashed var(--line);font-size:.97rem}
+.t-row span{color:var(--muted)}
+.t-row b{text-align:left}
+.t-row b.empty{color:#8aa39d;font-weight:500}
+.t-total{display:flex;justify-content:space-between;align-items:center;padding:.85rem 0 .3rem}
+.t-total span{color:var(--muted);font-weight:600}
+.t-total b{font-size:1.55rem;color:var(--accent-d)}
+.perf{position:relative;height:22px;margin:.4rem 0}
+.perf::before{content:"";position:absolute;inset-inline:1.2rem;top:50%;border-top:2px dashed var(--mint-line)}
+.perf i{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:var(--paper);transform:translateY(-50%)}
+.perf i:first-child{inset-inline-start:-13px}.perf i:last-child{inset-inline-end:-13px}
+.stamp{width:fit-content;margin:0 auto .7rem;transform:rotate(-4deg) scale(1.5);opacity:0;
+  border:3px solid var(--green-ink);color:var(--green-ink);border-radius:10px;padding:.18rem .85rem;
+  font-weight:700;font-size:1.02rem;background:rgba(228,244,233,.85);pointer-events:none;transition:.28s cubic-bezier(.2,1.6,.4,1)}
+.stamp.on{opacity:1;transform:rotate(-4deg) scale(1)}
+.ticket-foot{padding:.4rem 1.4rem 1.35rem}
+.btn-confirm{background:#0f7a3e;color:#fff;min-height:58px;font-size:1.06rem}
+.btn-confirm:hover:not(:disabled){background:#0b6e35}
+.btn-confirm:disabled{background:#93a8a2;cursor:default}
+.ticket-note{font-size:.83rem;color:var(--muted);text-align:center;margin-top:.6rem}
+.barcode{height:34px;margin:.8rem 1.4rem 0;opacity:.75;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 8px,transparent 8px 11px,var(--ink) 11px 12px,transparent 12px 16px)}
+
+footer{background:var(--navy);color:var(--mint-txt);padding:1.8rem 0 2.2rem;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;align-items:center}
+footer nav{display:flex;gap:.4rem;flex-wrap:wrap}
+footer a{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:.3rem .7rem}
+footer a:hover{text-decoration:underline}
+
+/* شريط جوال لاصق */
+.sticky-bar{display:none}
+@media(max-width:640px){
+  .brand{min-width:0}.brand small{font-size:.78rem;line-height:1.6}
+  .brand h1{font-size:1.32rem}.mode-switch{margin-inline-start:auto}
+  .hero-photo img{height:175px}
+  .sticky-bar .sum small{white-space:normal;line-height:1.35}
+}
+@media(max-width:960px){
+  .layout{grid-template-columns:1fr}
+  .ticket-wrap{position:static;order:2}
+  .hero{grid-template-columns:1fr;gap:1.2rem}
+  .hero-photo img{height:210px}
+  .wait-grid,.fields{grid-template-columns:1fr}
+  .panel{padding:1.25rem 1.1rem}
+  body{padding-bottom:86px}
+  .sticky-bar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:90;gap:.7rem;align-items:center;
+    padding:.65rem .9rem calc(.65rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);
+    border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(11,42,51,.14)}
+  .sticky-bar .sum{font-weight:700;line-height:1.3;font-size:.92rem;flex:1;min-width:0}
+  .sticky-bar .sum small{display:block;color:var(--muted);font-weight:500;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sticky-bar button{background:#0f7a3e;color:#fff;border:0;border-radius:13px;min-height:52px;
+    padding:.6rem 1.25rem;font-weight:700;font-size:.98rem;display:inline-flex;gap:.45rem;align-items:center}
+  .sticky-bar button:disabled{background:#93a8a2}
+}
+@media(max-width:640px){
+  header.top .brand{white-space:normal;min-width:0;flex:1 1 100%}
+  .brand>div{min-width:0}
+  .brand small{overflow-wrap:break-word}
+  .sticky-bar .sum small{white-space:normal;line-height:1.4}
+}
+@media(prefers-reduced-motion:reduce){
+  .pulse-line path{animation:none;stroke-dashoffset:0;opacity:1}
+  .live-facts .dot{animation:none}
+}
 </style>
 </head>
-<body>
-<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<div class="wrap">
-  <div class="topbar">
-    <a class="logo" href="./"><span class="mark" aria-hidden="true"><svg class="ic"><use href="../assets/icons.svg#i-calendar"/></svg></span> موعدي</a>
-    <nav aria-label="التنقل">
+<body data-mode="clinic">
+<a class="skip" href="#book">تخطَّ إلى الحجز</a>
+
+<div class="about-strip">
+  <div class="wrap">
+    <span>نموذج حي لنظام <b>«موعدي»</b> كما سيكون عند عميلك — يُبنى لمنشأتك بـ<b>449 ر.س</b> مرة واحدة</span>
+    <a href="about.html"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-sparkle"/></svg> ما هذا النظام؟ الشرح والسعر</a>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"><svg class="ic"><use href="../assets/icons.svg#i-heart"/></svg></span>
+        <div>
+          <h1 id="brandName">عيادات نقاء</h1>
+          <small id="brandSub">جدة · حي الروضة — السبت إلى الخميس، 10 صباحاً إلى 10 مساءً</small>
+        </div>
+      </div>
+      <div class="mode-switch" role="group" aria-label="نوع المنشأة في النموذج">
+        <button type="button" id="modeClinic" class="sel"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-heart"/></svg> عيادة</button>
+        <button type="button" id="modeSalon"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-scissors"/></svg> صالون</button>
+      </div>
+    </div>
+    <svg class="pulse-line" viewBox="0 0 600 26" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 13 H150 L168 13 L182 3 L198 23 L210 13 H330 L348 13 L362 3 L378 23 L390 13 H600"/>
+    </svg>
+    <div class="hero">
+      <div>
+        <h2 id="heroTitle">موعدك القادم <span class="hl">محجوز</span> في دقيقة من جوالك</h2>
+        <p id="heroText">اختر الخدمة والمختص والوقت المتاح فعلياً. وإن كان وقتك المفضل محجوزاً، ادخل قائمة الانتظار الذكية: أول إلغاء يناسبك يصلك قبل غيرك.</p>
+        <div class="live-facts">
+          <span><i class="dot" aria-hidden="true"></i> <span id="liveCount">جارٍ حساب مواعيد اليوم…</span></span>
+          <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-bell"/></svg> تذكير واتساب قبل موعدك</span>
+          <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-shield"/></svg> حجزك مؤكد برسالة موثقة</span>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img id="heroImg" src="../assets/img/clinic.webp" width="1280" height="860" alt="عيادة حديثة مضيئة جاهزة لاستقبال العملاء" fetchpriority="high">
+        <figcaption id="heroCap"><b>المواعيد المعروضة محدّثة:</b> المتاح متاح فعلاً، والمحجوز يفتح لك باب الانتظار الذكي.</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="book">
+  <div class="layout">
+    <div class="panels">
+
+      <section class="panel p-svc" aria-labelledby="hSvc">
+        <div class="panel-head"><span class="step">1</span><h3 id="hSvc">اختر خدمتك</h3></div>
+        <p class="sub">السعر والمدة أمامك قبل أي خطوة، وتعليمات التحضير تظهر لك فور اختيارك.</p>
+        <div class="svc-grid" id="services"></div>
+      </section>
+
+      <section class="panel p-doc" aria-labelledby="hDoc">
+        <div class="panel-head"><span class="step">2</span><h3 id="hDoc">اختر مختصك</h3></div>
+        <p class="sub" id="docSub">مختصك المفضل، أو «أقرب موعد متاح» إن كان وقتك أهم من الاسم.</p>
+        <div class="doc-row" id="doctors"></div>
+      </section>
+
+      <section class="panel p-time" aria-labelledby="hTime">
+        <div class="panel-head"><span class="step">3</span><h3 id="hTime">اختر يومك ووقتك</h3></div>
+        <p class="sub">المتاح يلمع، والمحجوز مشطوب — اضغط المحجوز لتدخل قائمة الانتظار الذكية لذلك الوقت.</p>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+        <div class="time-legend">
+          <span><i class="lg-free"></i> متاح للحجز</span>
+          <span><i class="lg-booked"></i> محجوز — اضغطه للانتظار الذكي</span>
+          <span><i class="lg-sel"></i> اختيارك</span>
+        </div>
+      </section>
+
+      <section class="panel p-wait" id="waitPanel" aria-labelledby="hWait">
+        <span class="wait-badge"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-sparkle"/></svg> الميزة النادرة في موعدي</span>
+        <div class="panel-head"><span class="step"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-bell"/></svg></span><h3 id="hWait">قائمة الانتظار الذكية — صيد الإلغاءات</h3></div>
+        <p class="sub">إلغاء اللحظة الأخيرة لا يضيع بعد اليوم: النظام يطابق الفراغ الجديد مع أول منتظر تناسبه المدة والمختص واليوم، ويحجز له المقعد مؤقتاً حتى يؤكد. لا مكالمات، ولا ساعة مختص فارغة.</p>
+        <div class="wait-target" id="waitTarget">اضغط أي وقت <b>محجوز</b> في الأعلى، أو ادخل الانتظار لليوم المختار كاملاً.</div>
+        <div class="wait-grid">
+          <div class="field"><label for="wlName">اسمك لقائمة الانتظار</label><input id="wlName" placeholder="مثال: سارة العتيبي" autocomplete="name"></div>
+          <div class="field"><label for="wlPhone">جوالك (واتساب)</label><input id="wlPhone" inputmode="tel" placeholder="05xxxxxxxx" autocomplete="tel"></div>
+        </div>
+        <button class="btn btn-honey" id="joinWl" type="button" style="margin-top:.9rem">
+          <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-bell"/></svg> ادخل قائمة الانتظار الذكية
+        </button>
+        <button class="btn btn-sim" id="simulateCancel" type="button">
+          <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-play"/></svg> جرّبها الآن: محاكاة إلغاء عميل لموعد محجوز
+        </button>
+        <ul class="queue" id="queueList" aria-live="polite"></ul>
+        <div class="offer hidden" id="offerCard" role="alert">
+          <h4><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-sparkle"/></svg> <span id="offerTitle">وجدنا لك مقعداً!</span></h4>
+          <p id="offerText"></p>
+          <div>المقعد محجوز لك مؤقتاً: <span class="countdown num" id="offerCountdown">2:00</span></div>
+          <div class="offer-actions">
+            <button class="btn btn-accept" id="acceptOffer" type="button"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> أقبل هذا الموعد</button>
+            <button class="btn btn-decline" id="declineOffer" type="button">لا يناسبني</button>
+          </div>
+        </div>
+        <div class="match-log hidden" id="matchLogBox">
+          <h4><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-calc"/></svg> سجل المطابقة الذكية — هكذا قرر النظام</h4>
+          <ul id="matchLog"></ul>
+        </div>
+      </section>
+
+      <section class="panel p-prep" aria-labelledby="hPrep">
+        <div class="panel-head"><span class="step"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-file"/></svg></span><h3 id="hPrep">تحضيرك قبل الموعد</h3></div>
+        <p class="sub" id="prepSub">اختر خدمة في الخطوة الأولى لتظهر تعليمات تحضيرها هنا، وتصلك مع رسالة التأكيد.</p>
+        <ul class="prep-list" id="prepList"></ul>
+        <div class="remind" role="group" aria-label="موعد التذكير">
+          <button type="button" data-remind="قبل الموعد بيوم" class="sel"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-bell"/></svg> ذكّرني قبل الموعد بيوم</button>
+          <button type="button" data-remind="قبل الموعد بساعتين"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-clock"/></svg> قبل الموعد بساعتين</button>
+          <button type="button" data-remind="قبل الموعد بيوم وبساعتين">الاثنان معاً</button>
+        </div>
+      </section>
+
+      <section class="panel p-you" aria-labelledby="hYou">
+        <div class="panel-head"><span class="step">4</span><h3 id="hYou">بياناتك للتأكيد</h3></div>
+        <p class="sub">اسمك وجوالك فقط — بلا حساب وبلا كلمة مرور.</p>
+        <div class="fields">
+          <div class="field"><label for="pName">الاسم الكريم</label><input id="pName" placeholder="مثال: سارة العتيبي" autocomplete="name"></div>
+          <div class="field"><label for="pPhone">رقم الجوال (واتساب)</label><input id="pPhone" inputmode="tel" placeholder="05xxxxxxxx" autocomplete="tel"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="ticket-wrap" aria-label="تذكرة موعدك">
+      <div class="ticket" id="ticket">
+        <div class="ticket-head">
+          <div class="t-brand"><b id="ticketBrand">عيادات نقاء</b><span class="code num" id="ticketCode">NQ-0000</span></div>
+          <small>تذكرة موعدك — تُبنى أمامك خطوة بخطوة</small>
+        </div>
+        <div class="ticket-body">
+          <div class="t-row"><span>الخدمة</span><b id="tSvc" class="empty">لم تُختر بعد</b></div>
+          <div class="t-row"><span>المختص</span><b id="tDoc">أقرب موعد متاح</b></div>
+          <div class="t-row"><span>اليوم</span><b id="tDay" class="empty">—</b></div>
+          <div class="t-row"><span>الوقت</span><b id="tTime" class="empty">—</b></div>
+          <div class="t-row"><span>التذكير</span><b id="tRemind">قبل الموعد بيوم</b></div>
+          <div class="t-row" id="tViaRow" style="display:none"><span>طريق الحجز</span><b style="color:var(--honey-d)">من قائمة الانتظار الذكية</b></div>
+          <div class="t-total"><span>الإجمالي عند الحضور</span><b class="num" id="tPrice">—</b></div>
+        </div>
+        <div class="perf" aria-hidden="true"><i></i><i></i></div>
+        <div class="barcode" aria-hidden="true"></div>
+        <div class="ticket-foot">
+          <div class="stamp" id="stamp">جاهز للتأكيد</div>
+          <button class="btn btn-confirm" id="confirmBtn" type="button" disabled>
+            <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> تأكيد الحجز عبر واتساب
+          </button>
+          <p class="ticket-note" id="confirmNote">أكمل الخطوات الأربع فيُفعَّل التأكيد. في النموذج تصل الرسالة موسومة «تجربة حجز» إلى مطوّر النظام، وفي نسختك تصل إلى رقم منشأتك.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="footNote">عيادات نقاء نموذج تجريبي لا يمثل منشأة حقيقية، والصور توضيحية. نظام «موعدي» يُبنى باسم منشأتك وخدماتك ومواعيدك.</span>
+    <nav aria-label="روابط">
+      <a href="about.html">شرح النظام والسعر</a>
       <a href="../">كل العروض</a>
-      <a href="../menu-qr/">سُفرة</a>
-      <a href="../excel-hr/">مسير</a>
-      <a class="here" href="demo.html">النموذج الحي</a>
+      <a href="../menu-qr/">سُفرة للمطاعم</a>
+      <a href="../excel-hr/">مسير للرواتب</a>
     </nav>
   </div>
+</footer>
 
-  <header class="hero">
-    <div>
-      <span class="sector" data-reveal="rise"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-heart"/></svg> للعيادات والصالونات ومراكز التجميل في الخليج</span>
-      <h1 data-reveal="rise">عميلك يحجز موعده بنفسه، وأنت تستلم الحجز <span class="u">واتساب<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 60 3, 140 3, 197 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
-      <p class="lede" data-reveal="rise">صفحة حجز عربية بهوية منشأتك: يختار العميل الخدمة والمختص واليوم والوقت من <b>المواعيد المتاحة فعلياً</b>، والمحجوز يظهر مشطوباً. يصلك الحجز كاملاً على واتساب لتؤكده بضغطة، حتى خارج ساعات عملك.</p>
-      <div class="hero-cta" data-reveal="rise">
-        <a class="btn wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%2F%20%D8%B5%D8%A7%D9%84%D9%88%D9%86%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20(%D9%85%D9%88%D8%B9%D8%AF%D9%8A)%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20449%20%D8%B1.%D8%B3" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> اطلب صفحة حجزك على واتساب</a>
-        <a class="btn ghost" href="demo.html"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-play"/></svg> جرّب الحجز بنفسك</a>
-      </div>
-      <div class="hero-points" data-reveal="rise">
-        <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-clock"/></svg> <b>5 أيام</b> من استلام خدماتك</span>
-        <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wallet"/></svg> <b>449 ر.س</b> مرة واحدة</span>
-        <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-globe"/></svg> رابط لبايو إنستغرام وخرائط جوجل</span>
-      </div>
-    </div>
-
-    <div class="book-card" data-reveal="side" aria-label="معاينة تفاعلية لصفحة الحجز">
-      <div class="ph">
-        <img src="../assets/img/clinic.webp" width="1280" height="860" alt="عيادة حديثة مضيئة جاهزة لاستقبال العملاء" fetchpriority="high">
-        <span class="tag"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> المواعيد المعروضة محدّثة</span>
-      </div>
-      <div class="bd">
-        <h3>احجز موعدك <small>عيادات نقاء — نموذج تجريبي</small></h3>
-        <div class="svc-chips" id="miniSvc" role="group" aria-label="اختر خدمة">
-          <button type="button" class="sel" data-svc="تنظيف وتلميع أسنان">تنظيف أسنان · 199 ر.س</button>
-          <button type="button" data-svc="استشارة جلدية">استشارة جلدية · 250 ر.س</button>
-          <button type="button" data-svc="تنظيف بشرة عميق">هيدرافيشل · 449 ر.س</button>
-        </div>
-        <div class="slots" id="miniSlots" role="group" aria-label="اختر وقتاً متاحاً"></div>
-        <div class="foot">
-          <span class="sel-txt" id="miniSel">اختر وقتاً متاحاً، والمشطوب محجوز</span>
-          <a class="go" href="demo.html">أكمل في النموذج <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-arrow"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-  <section>
-    <div class="pain" data-reveal="rise">
-      <div><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-phone-off"/></svg><h3>المكالمة التي لا تُرد</h3><p>العميل يتصل وقت الذروة فلا يجد رداً، فيحجز عند غيرك. صفحة الحجز تستقبل طلبه في أي ساعة، حتى وأنت مغلق.</p></div>
-      <div><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-calendar"/></svg><h3>الحجز المزدوج</h3><p>دفتر ورقي أو ذاكرة موظف تعني موعدين في وقت واحد وعميلاً غاضباً في الانتظار. هنا المتاح فقط يظهر قابلاً للحجز.</p></div>
-      <div><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-bell"/></svg><h3>الموعد المنسي</h3><p>ساعة مختص فارغة لأن العميل نسي. الحجز الموثق برسالة واتساب يسهّل التذكير قبل الموعد بيوم، فيقلّ النسيان.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2 data-reveal="rise">رحلة عميلك في أربع خطوات قصيرة</h2>
-    <p class="sub">من رابط في حسابك إلى موعد مؤكد، والعميل يرى السعر والمدة قبل أن يختار.</p>
-    <div class="journey">
-      <div class="j-step" data-reveal="rise"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-globe"/></svg><h3>يفتح الرابط</h3><p>من بايو إنستغرام أو خرائط جوجل أو رمز QR عند الاستقبال.</p></div>
-      <div class="j-step" data-reveal="rise"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-users"/></svg><h3>يختار الخدمة والمختص</h3><p>خدماتك بأسعارها ومددها، وأطباؤك أو مختصاتك بصورهم وتخصصاتهم.</p></div>
-      <div class="j-step" data-reveal="rise"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-clock"/></svg><h3>يختار وقتاً متاحاً</h3><p>أيام وساعات عملك الفعلية، والمحجوز مشطوب، وأيام الإغلاق مقفلة.</p></div>
-      <div class="j-step" data-reveal="rise"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg><h3>يصلك واتساب</h3><p>حجز مكتوب كامل بالاسم والجوال، تؤكده برد واحد وتذكّره قبل الموعد.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2 data-reveal="rise">ماذا تستلم بالضبط</h2>
-    <p class="sub">نطاق مكتوب وواضح، بلا مفاجآت.</p>
-    <div class="rows">
-      <div class="row" data-reveal="rise"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-sparkle"/></svg> صفحة حجز بهويتك</h3><p>اسم منشأتك وألوانها وصورها، عربية كاملة مصممة للجوال أولاً، برابط خاص تشاركه أينما تريد.</p></div>
-      <div class="row" data-reveal="rise"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-users"/></svg> خدماتك ومختصوك</h3><p>حتى 12 خدمة بأسعارها ومددها، وحتى 6 أطباء أو مختصات بصورهم وتخصصاتهم، وخيار «أقرب موعد متاح».</p></div>
-      <div class="row" data-reveal="rise"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-clock"/></svg> مواعيدك الحقيقية</h3><p>ساعات عملك وأيام إغلاقك وإجازاتك مضبوطة في الصفحة، فلا يصل إليك حجز في وقت لا تعمل فيه.</p></div>
-      <div class="row" data-reveal="rise"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> حجز يصل واتساب</h3><p>كل حجز رسالة مرتبة إلى رقم منشأتك: الخدمة، المختص، اليوم والوقت، اسم العميل وجواله.</p></div>
-      <div class="row" data-reveal="rise"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-shield"/></svg> تعديل ودعم</h3><p>جولتا تعديل ضمن النطاق، ودعم إصلاح أي خطأ لمدة 14 يوماً، وشرح كيف تطلب تغيير الأسعار أو المواعيد لاحقاً.</p></div>
-      <div class="row" data-reveal="rise"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-x"/></svg> ما لا يشمله السعر</h3><p>الدفع الإلكتروني المسبق، وملفات المرضى الطبية، ونظام إدارة عيادة متكامل. تُتفق منفصلة إن احتجتها، ولا أبيعك ما لا تحتاجه.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="salon" data-reveal="rise">
-      <div class="ph"><img src="../assets/img/salon.webp" width="900" height="675" alt="صالون تجميل حديث بمرايا ومقاعد مرتبة" loading="lazy" decoding="async"></div>
-      <div class="bd">
-        <span class="sector"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-scissors"/></svg> صالون أو مركز تجميل؟</span>
-        <h2>نفس النظام، بروح تناسب عميلاتك</h2>
-        <p>يُبنى لهويتك وألوانك: خدمات الشعر والبشرة والأظافر، مختصاتك بأسمائهن، وباقات العرائس بأسعارها ومددها.</p>
-        <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> حجز خدمة واحدة أو باقة كاملة في موعد واحد</li>
-          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> اختيار المختصة المفضلة أو أقرب موعد متاح</li>
-          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> رابط في بايو إنستغرام يحوّل المتابعات إلى حجوزات</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2 data-reveal="rise">سعر الإطلاق</h2>
-    <p class="sub">أبني أول أعمالي في السوق الخليجي، فالسعر الآن أقل مما سيكون عليه لاحقاً والجودة كاملة كما في النموذج. جرّب النموذج واحكم بنفسك.</p>
-    <div class="price-grid">
-      <div class="price-card" data-reveal="rise">
-        <div>صفحة حجز كاملة لمنشأة واحدة</div>
-        <div class="amount">449 <small>ر.س</small></div>
-        <div style="color:var(--muted)">مرة واحدة، وبلا اشتراك شهري · ≈ 120 دولاراً</div>
-        <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> تسليم خلال 5 أيام من استلام الخدمات والمواعيد والصور</li>
-          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> الدفع على مرحلتين: نصف للبدء، ونصف عند اعتمادك النتيجة</li>
-          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> فرع إضافي بنفس الهوية: 199 ر.س</li>
-        </ul>
-        <a class="btn wa" style="margin-top:1.3rem" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%D9%8A%20%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%AA%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20449%20%D8%B1.%D8%B3.%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D9%84%D9%8A%D8%A9%D8%9F" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> ابدأ على واتساب</a>
-      </div>
-      <div class="side-card" data-reveal="side">
-        <h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-globe"/></svg> خارج السعودية؟</h3>
-        <p>يُبنى بعملة بلدك في الإمارات وعمان والكويت والبحرين، وساعات عملك وأيام إغلاقك كما هي عندك.</p>
-        <h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-bell"/></svg> تذكير قبل الموعد</h3>
-        <p>لأن الحجز يصلك موثقاً على واتساب برقم العميل، يصبح تذكيره قبل الموعد بيوم رسالة واحدة منك.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="faq">
-    <h2 data-reveal="rise">أسئلة صاحب المنشأة</h2>
-    <details data-reveal="rise"><summary>ماذا تحتاج مني للبدء؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>قائمة خدماتك وأسعارها ومددها، أسماء الأطباء أو المختصات وتخصصاتهم وصورهم إن رغبت، ساعات العمل وأيام الإغلاق، ورقم الواتساب الذي تستقبل عليه الحجوزات. أبني النموذج الأول بهويتك لتعتمده قبل الإكمال.</p></details>
-    <details data-reveal="rise"><summary>كيف تُمنع الحجوزات المزدوجة؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>الصفحة تعرض الأوقات المتاحة فقط وتشطب المحجوز ضمن جدولك المضبوط. وعند وصول حجز على واتساب تؤكده أنت، فتبقى الكلمة الأخيرة لك قبل تثبيت أي موعد.</p></details>
-    <details data-reveal="rise"><summary>هل يحتاج العميل إنشاء حساب؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>يختار الخدمة والوقت ويكتب اسمه ورقم جواله فقط، فيصل الحجز إلى واتسابك. كل خطوة إضافية تقلل إتمام الحجز، لذلك أبقيناها أربع خطوات قصيرة.</p></details>
-    <details data-reveal="rise"><summary>أريد دفعاً مسبقاً لتقليل عدم الحضور، هل يمكن؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>ممكن كمرحلة ثانية باتفاق منفصل وبوابة دفع بحساب منشأتك. أبدأ معك بالحجز عبر واتساب لأنه الأسرع إطلاقاً، ثم نضيف الدفع إن أثبتت الحجوزات حاجتك إليه.</p></details>
-  </section>
-
-  <section>
-    <div class="final" data-reveal="rise">
-      <h2>مواعيدك تُحجز في أي ساعة، وتستيقظ على حجوزات مرتبة</h2>
-      <p>أرسل لي خدماتك ومواعيد عملك على واتساب، وأرد بخطة قصيرة وسعر ثابت قبل أن تدفع شيئاً.</p>
-      <a class="btn wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%87%D8%B0%D9%87%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%85%D9%86%D8%B4%D8%A3%D8%AA%D9%8A%20%D9%88%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%B9%D9%85%D9%84%D9%8A%D8%8C%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> أرسل خدماتك الآن</a>
-    </div>
-  </section>
-  </main>
-
-  <footer>
-    <span>موعدي، من عبد العليم الرفيد، مطوّر عربي مستقل. النموذج «عيادات نقاء» تجريبي والصور توضيحية، ونسختك تُبنى باسم منشأتك وخدماتك الحقيقية.</span>
-    <nav aria-label="عروض أخرى"><a href="../">كل العروض</a><a href="../menu-qr/">سُفرة للمطاعم</a><a href="../excel-hr/">مسير للرواتب</a></nav>
-  </footer>
+<div class="sticky-bar">
+  <div class="sum"><span id="stickySum">اختر خدمتك ووقتك</span><small id="stickySub">تذكرة موعدك تُبنى خطوة بخطوة</small></div>
+  <button id="stickyConfirm" type="button" disabled><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> تأكيد واتساب</button>
 </div>
 
-<div class="sticky-cta">
-  <span class="p">449 ر.س<small>مرة واحدة · 5 أيام</small></span>
-  <a class="demo" href="demo.html">النموذج</a>
-  <a class="wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%D9%8A%20%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%AA%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20449%20%D8%B1.%D8%B3" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> اطلب صفحة حجزك</a>
-</div>
-
-<script src="../assets/gsap.min.js"></script>
 <script>
-(function(){
-  var times=["10:00 ص","10:45 ص","11:30 ص","12:15 م","4:00 م","4:45 م","5:30 م","6:15 م"];
-  var booked={1:true,4:true,6:true};
-  var svc="تنظيف وتلميع أسنان", time=null;
-  var slotsEl=document.getElementById("miniSlots"), selEl=document.getElementById("miniSel");
-  function render(){
-    slotsEl.innerHTML="";
-    times.forEach(function(t,i){
-      var b=document.createElement("button"); b.type="button"; b.textContent=t;
-      b.disabled=!!booked[i]; if(booked[i]) b.title="محجوز";
-      if(time===t) b.className="sel";
-      b.onclick=function(){ time=t; render(); };
-      slotsEl.appendChild(b);
-    });
-    selEl.innerHTML = time
-      ? "اخترت <b>"+svc+"</b> الساعة <b>"+time+"</b>"
-      : "اختر وقتاً متاحاً، والمشطوب محجوز";
+"use strict";
+const OWNER_WA = "967771796368";
+const DATA = {
+  clinic: {
+    brand:"عيادات نقاء", sub:"جدة · حي الروضة — السبت إلى الخميس، 10 صباحاً إلى 10 مساءً",
+    hero:"موعدك القادم <span class='hl'>محجوز</span> في دقيقة من جوالك",
+    img:"../assets/img/clinic.webp", alt:"عيادة حديثة مضيئة جاهزة لاستقبال العملاء",
+    cap:"<b>المواعيد المعروضة محدّثة:</b> المتاح متاح فعلاً، والمحجوز يفتح لك باب الانتظار الذكي.",
+    docSub:"مختصك المفضل، أو «أقرب موعد متاح» إن كان وقتك أهم من الاسم.",
+    services:[
+      {id:"clean",name:"تنظيف وتلميع أسنان",desc:"إزالة الجير والتصبغات السطحية",price:199,mins:45,dept:"أسنان",cls:"dept-teal",
+       prep:["فرّش أسنانك قبل الحضور بساعة، وتجنب القهوة والشاي قبل الموعد مباشرة.","أحضر قائمة أدويتك إن كنت تتناول مميعات دم."]},
+      {id:"white",name:"تبييض أسنان بالليزر",desc:"جلسة واحدة مع فحص قبل التبييض",price:899,mins:60,dept:"أسنان",cls:"dept-teal",
+       prep:["تنظيف الأسنان قبل التبييض بأسبوع يعطي نتيجة أفضل.","تجنب الأطعمة الملونة 48 ساعة بعد الجلسة."]},
+      {id:"derm",name:"استشارة جلدية",desc:"تشخيص وخطة علاج مكتوبة",price:250,mins:30,dept:"جلدية",cls:"dept-sky",
+       prep:["احضر بلا مكياج على منطقة الفحص إن أمكن.","صوّر أي منتجات تستخدمها حالياً وأحضر الصور معك."]},
+      {id:"hydra",name:"تنظيف بشرة عميق (هيدرافيشل)",desc:"تنظيف وترطيب ونضارة فورية",price:449,mins:60,dept:"تجميل",cls:"dept-rose",
+       prep:["أوقف المقشرات وأحماض الفواكه قبل الجلسة بثلاثة أيام.","اشرب ماءً كافياً يوم الجلسة لنتيجة ترطيب أوضح."]},
+      {id:"laser",name:"ليزر إزالة شعر — جلسة",desc:"منطقة واحدة، جهاز تبريد مدمج",price:349,mins:40,dept:"تجميل",cls:"dept-rose",
+       prep:["احلقي المنطقة قبل الجلسة بيوم واحد، وتجنبي الشمع والنتف.","تجنبي التعرض للشمس والتسمير قبل الجلسة بأسبوع."]}
+    ],
+    docs:[
+      {id:"any",name:"أقرب موعد متاح",spec:"أي مختص متفرغ",img:"../assets/img/doctor-any.webp"},
+      {id:"d1",name:"د. خالد الشمري",spec:"طب وتجميل الأسنان",img:"../assets/img/doctor-m.webp"},
+      {id:"d2",name:"د. ريم القحطاني",spec:"جلدية وتجميل",img:"../assets/img/doctor-f.webp"},
+      {id:"d3",name:"أ. نورة الدوسري",spec:"أخصائية بشرة وليزر",img:"../assets/img/specialist-f.webp"}
+    ]
+  },
+  salon: {
+    brand:"صالون لؤلؤة", sub:"الرياض · حي الياسمين — السبت إلى الخميس، 10 صباحاً إلى 10 مساءً",
+    hero:"موعد جمالك <span class='hl'>محجوز</span> في دقيقة من جوالك",
+    img:"../assets/img/salon.webp", alt:"صالون تجميل حديث بمرايا ومقاعد مرتبة",
+    cap:"<b>خصوصيتك أولاً:</b> حجزك باسمك وجوالك فقط، والتذكير يصلك واتساب بهدوء.",
+    docSub:"مختصتك المفضلة، أو «أقرب موعد متاح» إن كان وقتك أهم من الاسم.",
+    services:[
+      {id:"cut",name:"قص وتصفيف شعر",desc:"غسيل وقص وتصفيف نهائي",price:180,mins:45,dept:"شعر",cls:"dept-rose",
+       prep:["احضري بشعر جاف إن أمكن لتقييم طوله الحقيقي.","صورة للإطلالة التي تريدينها تختصر وقت الشرح."]},
+      {id:"color",name:"صبغة شعر كاملة",desc:"لون واحد مع علاج ترطيب",price:350,mins:90,dept:"شعر",cls:"dept-rose",
+       prep:["لا تغسلي شعرك قبل الصبغة بيومين لثبات أفضل للون.","أخبرينا بأي صبغة أو حناء سابقة عند التأكيد."]},
+      {id:"nails",name:"مانيكير وباديكير",desc:"عناية كاملة مع طلاء من اختيارك",price:160,mins:60,dept:"أظافر",cls:"dept-sand",
+       prep:["أزيلي الطلاء القديم قبل الحضور إن أمكن.","أخبرينا بأي حساسية من منتجات الأظافر."]},
+      {id:"makeup",name:"مكياج سهرة",desc:"مكياج كامل مع رموش",price:400,mins:60,dept:"مكياج",cls:"dept-lav",
+       prep:["احضري ببشرة نظيفة مرطبة بلا مكياج.","أحضري صورة فستانك لتنسيق الألوان."]},
+      {id:"protein",name:"بروتين معالج للشعر",desc:"تنعيم وعلاج للشعر التالف",price:650,mins:120,dept:"شعر",cls:"dept-rose",
+       prep:["اغسلي شعرك بشامبو منقٍّ قبل الجلسة بيوم.","تجنبي أي زيوت أو كريمات يوم الجلسة."]}
+    ],
+    docs:[
+      {id:"any",name:"أقرب موعد متاح",spec:"أي مختصة متفرغة",img:"../assets/img/doctor-any.webp"},
+      {id:"s1",name:"أ. سارة العنزي",spec:"شعر وصبغات",img:"../assets/img/specialist-f.webp"},
+      {id:"s2",name:"أ. لمى الحربي",spec:"مكياج وبشرة",img:"../assets/img/doctor-f.webp"},
+      {id:"s3",name:"أ. جود المطيري",spec:"أظافر وعناية",img:"../assets/img/nails.webp"}
+    ]
   }
-  document.querySelectorAll("#miniSvc button").forEach(function(b){
-    b.onclick=function(){
-      document.querySelectorAll("#miniSvc button").forEach(function(x){x.classList.remove("sel")});
-      b.classList.add("sel"); svc=b.dataset.svc; render();
-    };
+};
+/* أوقات اليوم وطول نافذة كل موعد بالدقائق — أساس مطابقة الانتظار الذكي */
+const TIMES = [
+  {t:"10:00 ص",win:45},{t:"10:45 ص",win:45},{t:"11:30 ص",win:30},{t:"12:15 م",win:45},
+  {t:"1:00 م",win:60},{t:"4:00 م",win:45},{t:"4:45 م",win:30},{t:"5:30 م",win:60},
+  {t:"6:15 م",win:45},{t:"7:00 م",win:45},{t:"7:45 م",win:30},{t:"8:30 م",win:60}
+];
+const $ = id => document.getElementById(id);
+const dayFmt = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn",{weekday:"long"});
+const dateFmt = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn",{day:"numeric",month:"long"});
+const days = [];
+for (let i=0; days.length<7 && i<12; i++){
+  const d = new Date(); d.setDate(d.getDate()+i);
+  days.push({date:d, closed:d.getDay()===5,
+    label:i===0?"اليوم":i===1?"غداً":dayFmt.format(d),
+    key:d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()});
+}
+const state = {mode:"clinic", svc:null, doc:null, day:null, time:null,
+               remind:"قبل الموعد بيوم", viaWaitlist:false, waitTargetTime:null};
+let queue = [];
+try { queue = JSON.parse(localStorage.getItem("mawidi-waitlist-v1")||"[]"); } catch(e){ queue=[]; }
+let freed = {};   /* dayKey|time -> true : مواعيد حررها إلغاء */
+let held = null;  /* عرض قائم: {entry, dayKey, time, win, timer, left} */
+let offerSeq = 0;
+
+function saveQueue(){ try{ localStorage.setItem("mawidi-waitlist-v1", JSON.stringify(queue)); }catch(e){} }
+function hash(s){ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
+function isBooked(day, idx){
+  const key = day.key+"|"+TIMES[idx].t;
+  if (freed[key]) return false;
+  if (held && held.dayKey===day.key && held.time===TIMES[idx].t) return true;
+  const seed = hash(state.mode+"|"+day.key+"|"+state.doc.id+"|"+idx) % 9;
+  return seed < 3;
+}
+function mark(parent, btn){ parent.querySelectorAll("button").forEach(x=>x.classList.remove("sel")); if(btn) btn.classList.add("sel"); }
+function logMatch(txt){
+  $("matchLogBox").classList.remove("hidden");
+  const li=document.createElement("li");
+  li.innerHTML = '<svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg><span></span>';
+  li.querySelector("span").textContent = txt;
+  $("matchLog").appendChild(li);
+}
+
+/* ===== بناء الواجهة ===== */
+function renderServices(){
+  const el=$("services"); el.innerHTML="";
+  DATA[state.mode].services.forEach(s=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="svc"+(state.svc&&state.svc.id===s.id?" sel":""); b.dataset.id=s.id;
+    b.innerHTML='<span class="dept '+s.cls+'">'+s.dept+'</span><h4></h4><p></p>'+
+      '<div class="meta"><span class="num">'+s.price+' ر.س</span><span class="num">'+s.mins+' دقيقة</span></div>';
+    b.querySelector("h4").textContent=s.name; b.querySelector("p").textContent=s.desc;
+    b.onclick=()=>{ state.svc=s; mark(el,b); renderPrep(); update(); };
+    el.appendChild(b);
   });
-  render();
-})();
+}
+function renderDocs(){
+  const el=$("doctors"); el.innerHTML="";
+  DATA[state.mode].docs.forEach(d=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="doc"+(state.doc.id===d.id?" sel":""); b.dataset.id=d.id;
+    b.innerHTML='<img src="'+d.img+'" width="116" height="116" loading="lazy" decoding="async" alt="">'+
+      '<span><h4></h4><p></p><span class="next"></span></span>';
+    b.querySelector("img").alt=d.name;
+    b.querySelector("h4").textContent=d.name; b.querySelector("p").textContent=d.spec;
+    b.querySelector(".next").textContent = d.id==="any" ? "أسرع طريق لموعدك" : "";
+    b.onclick=()=>{ state.doc=d; mark(el,b); renderSlots(); update(); };
+    el.appendChild(b);
+  });
+}
+function renderDays(){
+  const el=$("days"); el.innerHTML="";
+  days.forEach(d=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="day"+(state.day&&state.day.key===d.key?" sel":"");
+    b.disabled=d.closed; b.dataset.key=d.key;
+    b.innerHTML="<small>"+(d.closed?"الجمعة · مغلق":d.label)+"</small><b>"+dateFmt.format(d.date)+"</b>";
+    b.onclick=()=>{ state.day=d; state.time=null; state.viaWaitlist=false; mark(el,b); renderSlots(); renderWaitTarget(); update(); };
+    el.appendChild(b);
+  });
+}
+function renderSlots(){
+  const el=$("slots"); el.innerHTML="";
+  if(!state.day) return;
+  let freeCount=0;
+  TIMES.forEach((slot,i)=>{
+    const booked=isBooked(state.day,i);
+    const isHeld = held && held.dayKey===state.day.key && held.time===slot.t;
+    if(!booked) freeCount++;
+    const b=document.createElement("button");
+    b.type="button"; b.dataset.time=slot.t; b.dataset.booked=booked?"1":"0"; b.dataset.win=slot.win;
+    b.className="slot"+(state.time===slot.t?" sel":"")+(booked&&!isHeld?" booked":"")+(isHeld?" held":"");
+    b.innerHTML='<span class="t num">'+slot.t+'</span><small>'+
+      (isHeld?"محجوز مؤقتاً لمنتظر":booked?"محجوز · انتظر ذكياً":"متاح · "+slot.win+" دقيقة")+"</small>";
+    b.onclick=()=>{
+      if(booked && !isHeld){
+        state.waitTargetTime=slot.t; renderWaitTarget();
+        $("waitPanel").scrollIntoView({behavior:"smooth",block:"start"});
+        $("wlName").focus({preventScroll:true});
+      } else if(!booked){
+        state.time=slot.t; state.viaWaitlist=false; renderSlots(); update();
+      }
+    };
+    el.appendChild(b);
+  });
+  const today = days[0].closed ? null : days[0];
+  if(today){
+    let c=0; TIMES.forEach((s,i)=>{ if(!isBooked(today,i)) c++; });
+    $("liveCount").textContent = "اليوم: "+c+" موعداً متاحاً للحجز الآن";
+  } else {
+    $("liveCount").textContent = "اليوم الجمعة: مغلق، والحجز مفتوح لبقية الأيام";
+  }
+  return freeCount;
+}
+function renderPrep(){
+  const list=$("prepList"); list.innerHTML="";
+  if(!state.svc){ $("prepSub").textContent="اختر خدمة في الخطوة الأولى لتظهر تعليمات تحضيرها هنا، وتصلك مع رسالة التأكيد."; return; }
+  $("prepSub").textContent="تحضير «"+state.svc.name+"» — يصلك مع التأكيد والتذكير، فتصل جاهزاً ولا يضيع وقت جلستك:";
+  state.svc.prep.forEach(p=>{
+    const li=document.createElement("li");
+    li.innerHTML='<svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg><span></span>';
+    li.querySelector("span").textContent=p; list.appendChild(li);
+  });
+}
+function renderWaitTarget(){
+  const el=$("waitTarget");
+  const dayTxt = state.day ? state.day.label+" "+dateFmt.format(state.day.date) : "اليوم المختار";
+  if(state.waitTargetTime){
+    el.innerHTML="هدف انتظارك: <b>"+dayTxt+" — "+state.waitTargetTime+"</b> (محجوز حالياً). "+
+      "إن أُلغي أو تحرر فراغ يناسب خدمتك في اليوم نفسه، يصلك العرض أولاً.";
+  } else {
+    el.innerHTML="هدف انتظارك: <b>"+dayTxt+" كاملاً</b>. أي إلغاء يناسب مدة خدمتك ومختصك يصلك عرضه قبل غيرك. "+
+      "أو اضغط وقتاً محجوزاً بعينه في الأعلى.";
+  }
+}
+function renderQueue(){
+  const el=$("queueList"); el.innerHTML="";
+  queue.forEach((e,i)=>{
+    const li=document.createElement("li");
+    li.innerHTML='<span class="who"><span class="pos num">'+(i+1)+'</span><span><b></b><br><small></small></span></span>'+
+      '<button type="button">انسحاب</button>';
+    li.querySelector("b").textContent=e.name;
+    li.querySelector("small").textContent=e.svcName+" ("+e.mins+" دقيقة) · "+e.dayLabel+
+      (e.prefTime?" · يفضل "+e.prefTime:" · أي وقت")+" · "+e.docName;
+    li.querySelector("button").onclick=()=>{
+      queue=queue.filter(x=>x.id!==e.id); saveQueue(); renderQueue();
+      logMatch("انسحب "+e.name+" من قائمة الانتظار، وتقدّم من خلفه تلقائياً.");
+    };
+    el.appendChild(li);
+  });
+}
+
+/* ===== قائمة الانتظار الذكية ===== */
+$("joinWl").onclick=()=>{
+  const name=$("wlName").value.trim(), phone=$("wlPhone").value.trim();
+  if(!state.svc){
+    logMatch("اختر خدمتك أولاً في الخطوة 1 — مدتها هي مفتاح المطابقة الذكية.");
+    document.querySelector(".p-svc").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  if(name.length<2 || phone.replace(/\D/g,"").length<9){
+    logMatch("أكمل اسمك وجوالك لتدخل قائمة الانتظار — العرض يصلك واتساب.");
+    ($("wlName").value.trim().length<2 ? $("wlName") : $("wlPhone")).focus();
+    return;
+  }
+  const entry={id:"w"+Date.now()+"-"+Math.floor(Math.random()*999), name, phone,
+    svcId:state.svc.id, svcName:state.svc.name, mins:state.svc.mins, price:state.svc.price,
+    docId:state.doc.id, docName:state.doc.name, mode:state.mode,
+    dayKey:state.day.key, dayLabel:state.day.label+" "+dateFmt.format(state.day.date),
+    prefTime:state.waitTargetTime};
+  queue.push(entry); saveQueue(); renderQueue();
+  logMatch("دخل "+name+" قائمة الانتظار في المركز "+queue.length+" — "+entry.svcName+
+    " ("+entry.mins+" دقيقة) يوم "+entry.dayLabel+".");
+  $("wlName").value=""; $("wlPhone").value="";
+};
+
+/* محاكاة إلغاء: يحرر أول موعد محجوز في اليوم المختار (أو الوقت المستهدف) ثم يشغّل المطابقة */
+$("simulateCancel").onclick=()=>{
+  if(held){ logMatch("هناك عرض قائم الآن — انتظر قرار صاحبه أو انتهاء مهلته قبل إلغاء جديد."); return; }
+  let idx=-1;
+  if(state.waitTargetTime){
+    const i=TIMES.findIndex(s=>s.t===state.waitTargetTime);
+    if(i>=0 && isBooked(state.day,i)) idx=i;
+  }
+  if(idx<0) idx=TIMES.findIndex((s,i)=>isBooked(state.day,i));
+  if(idx<0){ logMatch("لا مواعيد محجوزة في هذا اليوم لمحاكاة إلغائها — كلها متاحة أصلاً."); return; }
+  const slot=TIMES[idx];
+  freed[state.day.key+"|"+slot.t]=true;
+  logMatch("ألغى عميل موعده "+state.day.label+" "+dateFmt.format(state.day.date)+" الساعة "+slot.t+
+    " — تحررت نافذة "+slot.win+" دقيقة. النظام يبحث في قائمة الانتظار…");
+  runMatching(state.day, slot);
+  renderSlots(); update();
+};
+
+function runMatching(day, slot){
+  const candidates=queue.filter(e=>e.mode===state.mode);
+  if(!candidates.length){
+    logMatch("لا أحد في قائمة الانتظار، فعاد الموعد "+slot.t+" متاحاً للجميع في الأعلى.");
+    return;
+  }
+  for(const e of candidates){
+    if(e.dayKey!==day.key){
+      logMatch("تخطّي "+e.name+": ينتظر يوم "+e.dayLabel+"، والفراغ في يوم آخر.");
+      continue;
+    }
+    if(e.mins>slot.win){
+      logMatch("تخطّي "+e.name+": الخدمة "+e.mins+" دقيقة والفراغ "+slot.win+" دقيقة فقط — لا تُضغط الجلسة ولا يتأخر من بعدها.");
+      continue;
+    }
+    if(e.docId!=="any" && state.doc.id!=="any" && e.docId!==state.doc.id){
+      logMatch("تخطّي "+e.name+": يريد مختصاً بعينه ("+e.docName+")، والفراغ عند مختص آخر.");
+      continue;
+    }
+    makeOffer(e, day, slot);
+    return;
+  }
+  logMatch("لم يناسب الفراغ "+slot.t+" ("+slot.win+" دقيقة) أي منتظر حالياً، فعاد متاحاً للجميع وبقي المنتظرون في أماكنهم.");
+}
+
+function makeOffer(entry, day, slot){
+  offerSeq++;
+  held={entry, dayKey:day.key, dayLabel:day.label+" "+dateFmt.format(day.date),
+        time:slot.t, win:slot.win, left:120, seq:offerSeq};
+  logMatch("طابق النظام "+entry.name+": نفس اليوم، والخدمة "+entry.mins+" دقيقة تناسب فراغ "+slot.win+
+    " دقيقة، والمختص يوافق الاختيار. حُجز المقعد مؤقتاً قبل أن يراه غيره.");
+  $("offerTitle").textContent="وجدنا لك مقعداً يا "+entry.name+"!";
+  $("offerText").innerHTML="أُلغي موعد <b>"+held.dayLabel+" الساعة "+slot.t+"</b>، وخدمتك <b>"+
+    entry.svcName+"</b> ("+entry.mins+" دقيقة) تناسب الفراغ تماماً. اقبل الآن فيثبت الموعد في تذكرتك.";
+  $("offerCard").classList.remove("hidden");
+  $("offerCard").scrollIntoView({behavior:"smooth",block:"center"});
+  tickOffer();
+  held.timer=setInterval(tickOffer,1000);
+  renderSlots();
+}
+function tickOffer(){
+  if(!held) return;
+  const m=Math.floor(held.left/60), s=held.left%60;
+  $("offerCountdown").textContent=m+":"+(s<10?"0":"")+s;
+  if(held.left<=0){ expireOffer("انتهت مهلة العرض"); return; }
+  held.left--;
+}
+function clearOffer(){
+  if(held && held.timer) clearInterval(held.timer);
+  held=null; $("offerCard").classList.add("hidden");
+}
+function expireOffer(reason){
+  const old=held; if(!old) return;
+  logMatch(reason+" لـ"+old.entry.name+"، فانتقل النظام للمنتظر التالي المناسب إن وجد.");
+  clearOffer();
+  const day=days.find(d=>d.key===old.dayKey);
+  const slot=TIMES.find(s=>s.t===old.time);
+  /* لا نعيد عرض الفراغ على من رفضه/فاتته المهلة في هذه الجولة */
+  const rest=queue.filter(e=>e.id!==old.entry.id);
+  const saved=queue; queue=rest;
+  runMatching(day, slot);
+  queue=saved; saveQueue(); renderQueue(); renderSlots(); update();
+}
+$("declineOffer").onclick=()=>expireOffer("رفض العرض");
+$("acceptOffer").onclick=()=>{
+  if(!held) return;
+  const e=held.entry;
+  queue=queue.filter(x=>x.id!==e.id); saveQueue(); renderQueue();
+  state.day=days.find(d=>d.key===held.dayKey) || state.day;
+  const svc=DATA[state.mode].services.find(s=>s.id===e.svcId);
+  if(svc) state.svc=svc;
+  state.time=held.time; state.viaWaitlist=true; state.waitTargetTime=null;
+  $("pName").value=e.name; $("pPhone").value=e.phone;
+  logMatch("قبل "+e.name+" المقعد "+held.time+" — ثبت في تذكرته، وخرج من قائمة الانتظار، وتقدّم من خلفه.");
+  clearOffer();
+  renderServices(); renderDays(); renderSlots(); renderPrep(); renderWaitTarget(); update();
+  $("ticket").scrollIntoView({behavior:"smooth",block:"center"});
+};
+
+/* ===== التذكرة والتأكيد ===== */
+function update(){
+  const name=$("pName").value.trim(), phone=$("pPhone").value.trim();
+  const ready=!!(state.svc && state.day && state.time && name.length>=2 && phone.replace(/\D/g,"").length>=9);
+  $("confirmBtn").disabled=!ready; $("stickyConfirm").disabled=!ready;
+  $("tSvc").textContent=state.svc?state.svc.name+" · "+state.svc.mins+" دقيقة":"لم تُختر بعد";
+  $("tSvc").className=state.svc?"":"empty";
+  $("tDoc").textContent=state.doc.name;
+  $("tDay").textContent=state.day?state.day.label+" "+dateFmt.format(state.day.date):"—";
+  $("tDay").className=state.day?"":"empty";
+  $("tTime").textContent=state.time||"—"; $("tTime").className=state.time?"num":"empty";
+  $("tRemind").textContent=state.remind;
+  $("tPrice").textContent=state.svc?state.svc.price+" ر.س":"—";
+  $("tViaRow").style.display=state.viaWaitlist?"flex":"none";
+  $("stamp").classList.toggle("on",ready);
+  $("ticketCode").textContent=(state.mode==="clinic"?"NQ-":"LL-")+
+    String(1000+hash((state.svc?state.svc.id:"")+(state.day?state.day.key:"")+(state.time||""))%9000);
+  $("stickySum").textContent=state.svc?state.svc.name+" · "+state.svc.price+" ر.س":"اختر خدمتك ووقتك";
+  $("stickySub").textContent=(state.day?state.day.label+" "+dateFmt.format(state.day.date):"")+
+    (state.time?" — "+state.time:" — الوقت لم يُختر بعد");
+  $("confirmNote").textContent=ready
+    ? "اضغط التأكيد فيفتح واتساب برسالة حجزك كاملة مع تعليمات التحضير وموعد التذكير."
+    : "أكمل الخطوات الأربع فيُفعَّل التأكيد. في النموذج تصل الرسالة موسومة «تجربة حجز» إلى مطوّر النظام، وفي نسختك تصل إلى رقم منشأتك.";
+}
+function confirmBooking(){
+  if($("confirmBtn").disabled) return;
+  const lines=[
+    "[تجربة حجز] حجز جديد — "+DATA[state.mode].brand+" (نموذج تجريبي)",
+    "الخدمة: "+state.svc.name+" ("+state.svc.price+" ر.س · "+state.svc.mins+" دقيقة)",
+    "المختص: "+state.doc.name,
+    "الموعد: "+state.day.label+" "+dateFmt.format(state.day.date)+" — "+state.time,
+    "الاسم: "+$("pName").value.trim(),
+    "الجوال: "+$("pPhone").value.trim(),
+    "التذكير المطلوب: "+state.remind+" عبر واتساب",
+    "تعليمات التحضير التي وصلتني: "+state.svc.prep.join(" ")
+  ];
+  if(state.viaWaitlist) lines.splice(1,0,"طريق الحجز: من قائمة الانتظار الذكية (صيد إلغاء)");
+  window.open("https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
+}
+$("confirmBtn").onclick=confirmBooking;
+$("stickyConfirm").onclick=confirmBooking;
+$("pName").addEventListener("input",update);
+$("pPhone").addEventListener("input",update);
+document.querySelectorAll(".remind button").forEach(b=>{
+  b.onclick=()=>{ document.querySelectorAll(".remind button").forEach(x=>x.classList.remove("sel"));
+    b.classList.add("sel"); state.remind=b.dataset.remind; update(); };
+});
+
+/* ===== تبديل عيادة/صالون ===== */
+function setMode(mode){
+  state.mode=mode; document.body.dataset.mode=mode;
+  state.svc=null; state.time=null; state.viaWaitlist=false; state.waitTargetTime=null;
+  state.doc=DATA[mode].docs[0];
+  const d=DATA[mode];
+  $("brandName").textContent=d.brand; $("brandSub").textContent=d.sub;
+  $("heroTitle").innerHTML=d.hero; $("docSub").textContent=d.docSub;
+  $("heroImg").src=d.img; $("heroImg").alt=d.alt; $("heroCap").innerHTML=d.cap;
+  $("ticketBrand").textContent=d.brand;
+  $("footNote").textContent=d.brand+" نموذج تجريبي لا يمثل منشأة حقيقية، والصور توضيحية. نظام «موعدي» يُبنى باسم منشأتك وخدماتك ومواعيدك.";
+  $("modeClinic").classList.toggle("sel",mode==="clinic");
+  $("modeSalon").classList.toggle("sel",mode==="salon");
+  renderServices(); renderDocs(); renderDays(); renderSlots(); renderPrep(); renderWaitTarget(); renderQueue(); update();
+}
+$("modeClinic").onclick=()=>setMode("clinic");
+$("modeSalon").onclick=()=>setMode("salon");
+
+/* إقلاع */
+state.doc=DATA.clinic.docs[0];
+state.day=days.find(d=>!d.closed)||days[0];
+setMode("clinic");
+window.__mawidi={state, get queue(){return queue}, get held(){return held}, TIMES, days};
 </script>
-<script src="../assets/motion.js"></script>
 </body>
 </html>

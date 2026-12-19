@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح نظام مسير — رواتب مدقّقة قبل الصرف بـ399 ر.س | عبد العليم الرفيد</title>
+<meta name="description" content="ما هو نظام مسير للرواتب، والمشكلة التي يحلها، وميزة مدقّق قبل الصرف التي تشرح كل خطأ بالعربية، وكيف يعمل، والسعر 399 ر.س مرة واحدة.">
+<link rel="icon" href="../assets/favicon-excel.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-excel.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="شرح نظام مسير — رواتب مدقّقة قبل الصرف">
+<meta property="og:description" content="مدقّق يشرح كل خطأ راتب بالعربية قبل أن يخرج ريال واحد. 399 ر.س مرة واحدة، وجرّب النظام حياً.">
+<meta property="og:url" content="https://alrfide.github.io/gulf-offers/excel-hr/about.html">
+<meta property="og:image" content="https://alrfide.github.io/gulf-offers/assets/img/og-excel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/IBMPlexSansArabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ReadexPro-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+:root{--ink:#0c2417;--paper:#f3f6f0;--muted:#3e5747;--line:#cfdfcf;--green:#14663f;--green-d:#0d4d2e;--lime:#b7e4a8}
+*{margin:0;padding:0}
+body{font-family:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;overflow-x:hidden}
+.wrap{width:min(920px,100%);margin:0 auto;padding:0 1.2rem}
+a{color:inherit}
+.num{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"IBM Plex Sans Arabic",sans-serif;line-height:1.45}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:700;font-size:1.5rem;font-family:"IBM Plex Sans Arabic",sans-serif}
+.logo .mark{width:42px;height:42px;border-radius:12px;background:var(--green-d);color:var(--lime);display:grid;place-items:center;transform:rotate(-4deg)}
+.logo .mark .ic{width:24px;height:24px}
+.logo small{display:block;font-size:.72rem;font-weight:600;color:var(--muted)}
+.back-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:50px;padding:.7rem 1.5rem;border-radius:999px;background:var(--green-d);color:#e9f4e6;text-decoration:none;font-weight:700;transition:transform .18s}
+.back-btn:hover{transform:translateY(-2px)}
+
+.hero{padding:3rem 0 2.2rem;text-align:center}
+.hero .sector{display:inline-flex;gap:.5rem;align-items:center;background:#e2f2df;color:var(--green-d);font-weight:700;border-radius:999px;padding:.35rem 1.1rem;font-size:.92rem}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);margin:1rem auto .9rem;max-width:44rem}
+h1 .u{position:relative;white-space:nowrap}
+h1 .u svg{position:absolute;inset-inline:0;bottom:-.08em;width:100%;height:.2em;color:var(--green)}
+.lede{font-size:1.13rem;color:#2c4636;max-width:42rem;margin:0 auto}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:54px;border-radius:999px;padding:.85rem 1.9rem;font-weight:700;font-size:1.02rem;text-decoration:none;border:1.5px solid transparent;transition:transform .18s;font-family:"IBM Plex Sans Arabic",sans-serif}
+.btn:hover{transform:translateY(-2px)}
+.btn-ink{background:var(--ink);color:#e9f4e6}
+.btn-wa{background:#0f7a3e;color:#fff}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+
+/* كل قسم بجوه داخل عائلة الأخضر */
+section.zone{border-radius:26px;padding:2rem;margin:1.5rem 0}
+.zone h2{font-size:1.65rem;margin-bottom:.8rem;display:flex;gap:.7rem;align-items:center}
+.zone h2 .ic{width:1.25em;height:1.25em;flex:0 0 auto}
+.zone p{max-width:46rem}
+.zone p+p{margin-top:.7rem}
+
+.zone-problem{background:#fff7e2;color:#4a3205;border:1.5px solid #ecd9ae}
+.zone-problem h2{color:#7a4d00}
+.scene{background:#fff;border:1.5px dashed #d9b96a;border-radius:16px;padding:1.1rem 1.3rem;margin-top:1.1rem;font-size:.98rem}
+.scene b{color:#7a1f10}
+
+.zone-feature{background:var(--ink);color:#e9f4e6;box-shadow:0 26px 54px rgba(12,36,23,.3)}
+.zone-feature h2{color:var(--lime)}
+.zone-feature p{color:#cde8d2}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.3rem}
+.check{background:#122e1e;border:1.5px solid #2c5c40;border-radius:16px;padding:1.05rem 1.2rem}
+.check h3{font-size:1.05rem;color:#fff;margin-bottom:.3rem;display:flex;gap:.5rem;align-items:center}
+.check h3 .ic{color:var(--lime)}
+.check p{font-size:.93rem;color:#b9d2bc}
+.gate-line{margin-top:1.3rem;background:#0a3d24;border:1.5px dashed #5b8a6c;border-radius:14px;padding:1rem 1.25rem;font-weight:700;color:#e9f4e6}
+
+.zone-how{background:#fff;border:1.5px solid var(--line);box-shadow:0 18px 40px rgba(12,36,23,.08)}
+.zone-how h2{color:var(--green-d)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-top:1.2rem}
+.step{background:#f5f9f3;border:1.5px solid #dcead9;border-radius:16px;padding:1.1rem}
+.step .n{width:38px;height:38px;border-radius:50%;background:var(--green-d);color:var(--lime);display:grid;place-items:center;font-weight:700;font-family:"IBM Plex Mono",monospace;margin-bottom:.6rem}
+.step h3{font-size:1.02rem;margin-bottom:.3rem}
+.step p{font-size:.9rem;color:var(--muted)}
+
+.zone-scope{background:#eaf3ea;color:#24402e;border:1.5px solid #bfd8c2}
+.zone-scope h2{color:var(--green-d)}
+.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1rem}
+.scope-grid h3{font-size:1.05rem;margin-bottom:.5rem}
+.scope-grid ul{list-style:none}
+.scope-grid li{display:flex;gap:.55rem;align-items:flex-start;padding:.32rem 0;font-size:.97rem}
+.scope-grid li .ic{margin-top:.35em;color:var(--green-d)}
+.scope-grid .no li .ic{color:#9e2b1b}
+
+.zone-price{background:var(--green-d);color:#fff;box-shadow:0 26px 54px rgba(13,77,46,.32);text-align:center}
+.zone-price h2{justify-content:center;color:var(--lime)}
+.price-big{font-size:3.4rem;font-weight:700;font-family:"IBM Plex Sans Arabic",sans-serif;line-height:1.3}
+.price-big small{font-size:1.2rem;color:#cde8d2}
+.zone-price p{color:#cde8d2;margin:0 auto}
+.price-points{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:center;margin:1.2rem 0 1.6rem;font-weight:600}
+.price-points span{display:inline-flex;gap:.45rem;align-items:center}
+.price-points .ic{color:var(--lime)}
+.btn-white{background:#fff;color:var(--green-d)}
+
+.zone-faq{background:#fff;border:1.5px solid var(--line)}
+.zone-faq h2{color:var(--green-d)}
+details{border-top:1.5px solid #e4eee2;padding:1rem 0}
+details:first-of-type{border-top:none}
+summary{font-weight:700;font-size:1.05rem;cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:"IBM Plex Sans Arabic",sans-serif}
+details p{color:#2c4636;font-size:.98rem;margin-top:.4rem}
+
+footer{padding:1.2rem 0 3.2rem;text-align:center;color:var(--muted);font-size:.93rem}
+footer nav{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin-bottom:.8rem}
+footer nav a{text-decoration:none;font-weight:600;padding:.6rem .9rem;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+footer nav a:hover{background:#e7f0e7;color:var(--ink)}
+@media(max-width:760px){.checks,.scope-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
+  section.zone{padding:1.35rem;border-radius:20px}.price-big{font-size:2.7rem}}
+@media(max-width:440px){.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.btn,.back-btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="logo" href="./"><span class="mark"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-table"/></svg></span>
+      <span>مسير<small>شرح النظام</small></span></a>
+    <a class="back-btn" href="./"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-calc"/></svg> افتح النظام وجرّبه حياً</a>
+  </header>
+
+  <div class="hero">
+    <span class="sector"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-users"/></svg> للمنشآت الصغيرة ومسؤولي الموارد البشرية في الخليج</span>
+    <h1>رواتب موظفيك تخرج
+      <span class="u">مدقّقة قبل الصرف<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 Q 60 2 110 7 T 198 5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>
+      لا مكتشفة بعده</h1>
+    <p class="lede">مسير نظام رواتب عربي يعمل في متصفحك: تلصق بيانات الموظفين كما هي من Excel، فينظّفها، ويحسب صافي كل راتب، ويفحص المسير كاملاً ويشرح كل خطأ بالعربية قبل أن تعتمد الصرف.</p>
+    <div class="hero-cta">
+      <a class="btn btn-ink" href="./"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-play"/></svg> جرّب النظام الآن ببيانات تجريبية</a>
+      <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%B3%D9%8A%D8%B1%20%D9%84%D9%84%D8%B1%D9%88%D8%A7%D8%AA%D8%A8%20%D8%A8%D9%80%20399%20%D8%B1.%D8%B3%D8%8C%20%D9%88%D8%B9%D8%AF%D8%AF%20%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86%D8%A7%20%D9%87%D9%88%3A">
+        <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> اطلب عبر واتساب</a>
+    </div>
+  </div>
+
+  <section class="zone zone-problem">
+    <h2><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-bell"/></svg> المشكلة التي تعرفها كل نهاية شهر</h2>
+    <p>ملف Excel واحد يجمع كل شيء: أسماء مكتوبة بصيغتين، أرقام عربية وإنجليزية في نفس العمود، هواتف تبدأ بـ966 وأخرى بـ05، وصف مكرر تسلل من الشهر الماضي. تحسب الرواتب بسرعة، وتعتمد التحويل، ثم تبدأ المكالمات.</p>
+    <div class="scene">
+      موظف استلم راتبه مرتين لأن اسمه كان مكتوباً «محمد الشمري» في صف و«محمّد الشمرى» في صف آخر.
+      وآخر لم يصله شيء لأن رقماً واحداً في آيبانه كان خاطئاً فرفض البنك التحويل.
+      وثالث صُرف له صافي أقل بـ<b>2,000 ر.س</b> لأن خصوماته تجاوزت مستحقه ولم ينتبه أحد.
+      كل خطأ من هذه يُكتشف عادة بعد الصرف، حين يكون الإصلاح محرجاً ومكلفاً.
+    </div>
+    <p>المشكلة ليست في الحساب نفسه؛ Excel يحسب جيداً. المشكلة أن لا أحد يراجع المسير كاملاً بعين مدقق قبل الاعتماد، لأن المراجعة اليدوية صفاً صفاً تأخذ ساعات وتفوتها الأخطاء الصغيرة بالذات.</p>
+  </section>
+
+  <section class="zone zone-feature">
+    <h2><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-shield"/></svg> الميزة النادرة: مدقّق قبل الصرف يشرح بالعربية</h2>
+    <p>قبل أن تُفتح ملفات التصدير، يفحص مسير كل صف ويقارنه ببقية الصفوف، ويكتب لك كل ملاحظة بجملة عربية واضحة: ما الخطأ، ولماذا يهم، وما الذي تفعله. لا رموز أخطاء، لا تظليل أحمر بلا تفسير.</p>
+    <div class="checks">
+      <div class="check"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-users"/></svg> تكرار وتشابه أسماء عربي</h3>
+        <p>يوحّد الهمزات وة/ه وى/ي والتشكيل و«عبد ال»، فيكشف الموظف المدخل مرتين بصيغتين، والاسمين المتشابهين اللذين قد يذهب راتب أحدهما للآخر.</p></div>
+      <div class="check"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wallet"/></svg> آيبان يُفحص بمجموعه الرقمي</h3>
+        <p>يتحقق من آيبان كل موظف بفحص mod-97 الحقيقي الذي تستخدمه البنوك، ويكشف الآيبان الواحد المسجل لموظفين مختلفين قبل أن يصل راتبان لحساب واحد.</p></div>
+      <div class="check"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-calc"/></svg> أرقام لا تستقيم</h3>
+        <p>أساسي مفقود أو صفر، صافي سالب، غياب أكبر من أيام الشهر، خصومات تتجاوز نصف المستحق، أو أساسي بعيد جداً عن وسيط الفريق كأنه صفر زائد.</p></div>
+      <div class="check"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-calendar"/></svg> قفزات عن الشهر الماضي</h3>
+        <p>إن أضفت عمود صافي الشهر الماضي، ينبّهك لكل موظف تغيّر صافيه 20٪ أو أكثر وبمبلغ مؤثر، ويطلب سبباً مكتوباً: ترقية، غياب، انتهاء سلفة… أو خطأ إدخال.</p></div>
+    </div>
+    <p class="gate-line">الاعتماد مقفل ما دام في المسير مانع صرف مفتوح. تصلح الخطأ في الجدول فيُعاد التدقيق فوراً، أو توثّق تجاوزك بمسؤوليتك فيظهر في تقرير التدقيق. وعندما يختفي آخر مانع، يُختم المسير «جاهز للصرف».</p>
+  </section>
+
+  <section class="zone zone-how">
+    <h2><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-arrow"/></svg> كيف يعمل، في أربع خطوات</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>الصق كما هو</h3>
+        <p>انسخ من Excel أو ارفع CSV. أرقام عربية، مسافات زائدة، هواتف بصيغ مختلفة — كلها تُنظَّف وتُوحَّد تلقائياً.</p></div>
+      <div class="step"><div class="n">2</div><h3>اقرأ التدقيق</h3>
+        <p>كل خطأ مشروح بالعربية ومصنّف: يوقف الصرف، أو تنبيه، أو للعلم. أصلح في الجدول مباشرة.</p></div>
+      <div class="step"><div class="n">3</div><h3>راجع المسير</h3>
+        <p>صافي كل موظف بعد البدلات والخصومات وخصم الغياب (الأساسي ÷ 30)، وإجمالي الشهر أمامك.</p></div>
+      <div class="step"><div class="n">4</div><h3>صدّر واصرف</h3>
+        <p>ملف مسير كامل، ومسودة تحويل بنكي بالآيبانات الصالحة فقط، وتقرير تدقيق يوثّق كل قرار.</p></div>
+    </div>
+    <p style="margin-top:1.1rem;color:var(--muted)">كل الحساب والتدقيق داخل متصفحك؛ بيانات موظفيك لا تُرفع إلى أي خادم ولا تُحفظ عندنا. جرّب بنفسك: النظام مفتوح الآن ببيانات تجريبية فيها أخطاء مقصودة لترى المدقّق يعمل.</p>
+  </section>
+
+  <section class="zone zone-scope">
+    <h2><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-file"/></svg> ماذا تستلم، وما الذي لا يشمله العرض</h2>
+    <div class="scope-grid">
+      <div>
+        <h3>تستلم</h3>
+        <ul>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> نظام مسير مضبوطاً على قواعد منشأتك: بدلاتك وخصوماتك وطريقة حساب الغياب عندك</li>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> مدقّق قبل الصرف كاملاً كما جرّبته، بفحوصه العربية وشرحها</li>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> قوالب إدخال جاهزة وملفات تصدير تفتح في Excel بعربية سليمة</li>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> شرح تشغيل مختصر، وتعديلات ضبط بعد التسليم حتى يعمل على بياناتك الفعلية</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>لا يشمله هذا العرض</h3>
+        <ul>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-x"/></svg> ربط مباشر بمنصات حكومية (مدد، قوى، التأمينات) أو رفع ملف أجور نيابة عنك</li>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-x"/></svg> تنفيذ التحويلات البنكية نفسها؛ النظام يجهّز المسودة وأنت تعتمدها في بنكك</li>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-x"/></svg> استشارات محاسبية أو قانونية عن عقود موظفيك</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="zone zone-price">
+    <h2><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-receipt"/></svg> السعر، بلا اشتراك شهري</h2>
+    <div class="price-big"><span class="num">399</span> <small>ر.س مرة واحدة</small></div>
+    <p>سعر إطلاق معلن. تدفع مرة واحدة ويبقى النظام عندك، بدل اشتراك شهري في منصة رواتب كاملة قد لا تحتاج إلا ربع مزاياها.</p>
+    <div class="price-points">
+      <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-clock"/></svg> تسليم خلال 4 أيام</span>
+      <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wallet"/></svg> الدفع على مرحلتين</span>
+      <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-shield"/></svg> بياناتك تبقى في متصفحك</span>
+    </div>
+    <a class="btn btn-white" target="_blank" rel="noopener" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%B3%D9%8A%D8%B1%20%D9%84%D9%84%D8%B1%D9%88%D8%A7%D8%AA%D8%A8%20%D8%A8%D9%80%20399%20%D8%B1.%D8%B3%D8%8C%20%D9%88%D8%B9%D8%AF%D8%AF%20%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86%D8%A7%20%D9%87%D9%88%3A">
+      <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> اطلب عبر واتساب</a>
+  </section>
+
+  <section class="zone zone-faq">
+    <h2><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-bell"/></svg> أسئلة تصلنا عادة</h2>
+    <details>
+      <summary>بياناتنا في Excel بصيغة مختلفة، هل يعمل النظام معها؟</summary>
+      <p>غالباً نعم. النظام يتعرّف على عناوين الأعمدة العربية والإنجليزية الشائعة، ويقبل اللصق المباشر من Excel أو ملف CSV. وفي النسخة الكاملة نضبطه على أعمدة ملفك أنت بالضبط، فلا تغيّر طريقتك.</p>
+    </details>
+    <details>
+      <summary>هل تُرفع بيانات موظفينا إلى خادم؟</summary>
+      <p>لا. التنظيف والحساب والتدقيق والتصدير كلها داخل متصفحك، كما يمكنك التحقق بنفسك في التجربة الحية. لا حسابات، لا تسجيل دخول، لا نسخة عندنا من رواتب فريقك.</p>
+    </details>
+    <details>
+      <summary>عندنا بدلات وخصومات خاصة، هل تُضبط؟</summary>
+      <p>نعم، هذا جوهر النسخة الكاملة: نضبط قواعد منشأتك (أنواع البدلات، طريقة خصم الغياب، السلف والأقساط) داخل النظام قبل التسليم، ونتحقق منها على شهر سابق من بياناتك.</p>
+    </details>
+    <details>
+      <summary>هل يرفع النظام ملف الأجور إلى مدد أو البنك؟</summary>
+      <p>لا، وهذا خارج نطاق العرض صراحة. النظام يجهّز لك مسيراً مدققاً ومسودة تحويل بنكي نظيفة، والرفع والاعتماد النهائي يبقيان بيدك في منصاتك وبنكك.</p>
+    </details>
+    <details>
+      <summary>ماذا لو وجد المدقّق خطأً ونحن نعرف سببه؟</summary>
+      <p>توثّق تجاوزك بضغطة واحدة بجانب الملاحظة، فيُفتح الاعتماد ويظهر قرارك في تقرير التدقيق بتاريخه. النظام لا يمنعك من الصرف، لكنه لا يدعك تصرف على خطأ لم تره.</p>
+    </details>
+  </section>
+
+  <footer>
+    <nav aria-label="عروض أخرى">
+      <a href="../">كل العروض</a>
+      <a href="../menu-qr/">سُفرة — منيو QR</a>
+      <a href="../booking/">موعدي — حجز مواعيد</a>
+      <a href="./">نظام مسير الحي</a>
+    </nav>
+    <p>مسير من عبد العليم الرفيد — نظام رواتب عربي بمدقّق قبل الصرف. البيانات في التجربة الحية وهمية وموسومة.</p>
+  </footer>
+</div>
+</body>
+</html>

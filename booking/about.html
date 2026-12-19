@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موعدي — شرح النظام والسعر | حجز واتساب للعيادات والصالونات</title>
+<meta name="description" content="موعدي: صفحة حجز عربية بهوية منشأتك تصل حجوزاتها إلى واتساب، مع قائمة انتظار ذكية تملأ إلغاءات اللحظة الأخيرة تلقائياً. 449 ر.س مرة واحدة، تسليم 5 أيام.">
+<link rel="icon" href="../assets/favicon-booking.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-booking.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="موعدي — عميلك يحجز، والإلغاء يمتلئ وحده، وأنت تستلم واتساب">
+<meta property="og:description" content="449 ر.س مرة واحدة، تسليم 5 أيام. جرّب نظام الحجز الحي وقائمة الانتظار الذكية بنفسك قبل أن تكلمني.">
+<meta property="og:url" content="https://alrfide.github.io/gulf-offers/booking/about.html">
+<meta property="og:image" content="https://alrfide.github.io/gulf-offers/assets/img/og-booking.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/ReadexPro-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ReadexPro-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+/* شرح موعدي — نفس عائلة الهوية: كحلي/فيروزي/ذهبي النبض، وكل قسم بجوه */
+:root{
+  --ink:#0b2a33;--paper:#f4faf8;--muted:#3d5a57;--navy:#0b2a33;--navy2:#0e3442;
+  --mint:#e2f2ee;--mint-line:#bcdcd4;--teal:#0b6b6a;--teal-d:#075e5d;--mint-txt:#bfe3dc;
+  --sand:#f7eedc;--sand-ink:#5c4322;--sand-line:#e3d2ae;
+  --honey:#fdf0d5;--honey-ink:#6b3d05;--honey-d:#8a5208;--honey-btn:#9a5b06;--honey-line:#ecd3a0;
+  --lav:#ece7f7;--lav-ink:#3d2c6b;--lav-line:#cfc3ec;
+  --rose:#fbe9ef;--rose-ink:#6e243e;--rose-d:#9c3555;--rose-muted:#7a4557;
+  --green-bg:#e4f4e9;--green-ink:#0b5a2e;--gold:#e8b84b;--line:#d3e4e0;
+}
+*{margin:0;padding:0}
+body{font-family:"Readex Pro",system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;line-height:1.8}
+.wrap{width:min(1080px,100%);margin:0 auto;padding:0 1.2rem}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{min-height:44px;font-weight:700;font-size:1.55rem;display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.logo .mark{width:42px;height:42px;border-radius:13px;background:var(--teal);color:#fff;display:grid;place-items:center}
+.logo .mark .ic{width:24px;height:24px}
+.topbar nav{display:flex;gap:.3rem;flex-wrap:wrap}
+.topbar nav a{text-decoration:none;font-weight:600;font-size:.93rem;padding:.55rem .9rem;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;color:var(--muted)}
+.topbar nav a:hover{background:var(--mint);color:var(--ink)}
+.topbar nav a.here{background:var(--navy);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:56px;border-radius:999px;
+  font-weight:700;font-size:1.02rem;padding:.85rem 2rem;text-decoration:none;border:1.5px solid var(--navy);
+  background:var(--navy);color:#fff;transition:.18s}
+.btn:hover{transform:translateY(-2px)}
+.btn.wa{background:#0f7a3e;border-color:#0f7a3e}.btn.wa:hover{background:#0b6e35}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--mint)}
+
+/* البطل الكحلي بخط النبض */
+.hero{background:linear-gradient(160deg,var(--navy) 55%,var(--navy2));color:#fff;border-radius:30px;
+  padding:2.6rem 2.4rem 2.2rem;margin-top:1.4rem;position:relative;overflow:hidden}
+.hero .sector{display:inline-flex;gap:.5rem;align-items:center;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.35rem 1.05rem;font-weight:700;font-size:.92rem}
+h1{font-size:clamp(1.72rem,5vw,3.2rem);line-height:1.5;font-weight:700;margin:1rem 0 .7rem;max-width:22em}
+h1 .hl{color:var(--gold)}
+.lede{color:var(--mint-txt);font-size:1.12rem;max-width:40rem}
+.lede b{color:#fff}
+.pulse-line{margin:1.4rem 0 .4rem;height:26px;width:100%}
+.pulse-line path{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:340;stroke-dashoffset:340;animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%{stroke-dashoffset:340;opacity:.25}45%{opacity:1}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.25}}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.hero-points{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:1.4rem;color:var(--mint-txt);font-size:.96rem}
+.hero-points span{display:inline-flex;gap:.45rem;align-items:center}
+.hero-points b{color:#fff}
+
+section{padding:2.9rem 0 0}
+h2{font-size:clamp(1.65rem,4.2vw,2.35rem);line-height:1.5;font-weight:700;margin-bottom:.5rem}
+.sub{color:var(--muted);max-width:45rem;margin-bottom:1.8rem;font-size:1.04rem}
+.panel{border-radius:28px;padding:2.2rem;border:1px solid transparent}
+.panel h2{margin-bottom:.6rem}
+
+/* المشكلة — رملي */
+.p-pain{background:var(--sand);border-color:var(--sand-line)}
+.p-pain .sub{color:var(--sand-ink)}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.pain-grid .ic{width:30px;height:30px;color:#8a5a12}
+.pain-grid h3{margin:.6rem 0 .3rem;font-size:1.12rem}
+.pain-grid p{color:#4d3d24;font-size:.97rem}
+
+/* الميزة النادرة — عسلي */
+.p-rare{background:var(--honey);border-color:var(--honey-line);color:var(--honey-ink)}
+.p-rare .sub{color:var(--honey-ink)}
+.rare-badge{display:inline-flex;gap:.45rem;align-items:center;background:#fff;color:var(--honey-d);
+  border:1px solid var(--honey-line);border-radius:999px;padding:.3rem 1rem;font-weight:700;font-size:.87rem;margin-bottom:.9rem}
+.scenario{background:#fff;border:1.5px dashed var(--honey-d);border-radius:18px;padding:1.3rem 1.5rem;margin:1.2rem 0}
+.scenario h3{font-size:1.08rem;margin-bottom:.6rem;display:flex;gap:.5rem;align-items:center}
+.scenario ol{margin-inline-start:1.3rem;display:grid;gap:.45rem;font-size:.99rem}
+.scenario b{color:var(--honey-d)}
+.rare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.3rem}
+.rare-grid div{background:rgba(255,255,255,.7);border:1px solid var(--honey-line);border-radius:16px;padding:1.1rem}
+.rare-grid .ic{width:26px;height:26px;color:var(--honey-d)}
+.rare-grid h3{font-size:1.02rem;margin:.45rem 0 .25rem}
+.rare-grid p{font-size:.93rem}
+
+/* كيف يعمل — نعناعي */
+.p-how{background:var(--mint);border-color:var(--mint-line)}
+.p-how .sub{color:#35635e}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.step{background:#fff;border-radius:20px;padding:1.4rem}
+.step .n{width:36px;height:36px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700}
+.step h3{font-size:1.05rem;margin:.7rem 0 .3rem}
+.step p{color:var(--muted);font-size:.93rem}
+.extra-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.1rem}
+.extra{background:#fff;border-radius:20px;padding:1.4rem;display:flex;gap:1rem;align-items:flex-start}
+.extra .ic{width:28px;height:28px;flex:0 0 auto}
+.extra.prep .ic{color:#5b439e}.extra.remind .ic{color:var(--green-ink)}
+.extra h3{font-size:1.05rem;margin-bottom:.25rem}
+.extra p{color:var(--muted);font-size:.94rem}
+
+/* صالون — وردي */
+.salon{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden;background:var(--rose)}
+.salon .ph img{width:100%;height:100%;min-height:330px;object-fit:cover;display:block}
+.salon .bd{padding:2.4rem;display:flex;flex-direction:column;justify-content:center}
+.salon .sector{display:inline-flex;gap:.5rem;align-items:center;background:#fff;color:var(--rose-ink);
+  border-radius:999px;padding:.3rem 1rem;font-weight:700;font-size:.9rem;align-self:flex-start}
+.salon h2{margin-top:.9rem}
+.salon p{color:#5d2c3d;font-size:1.03rem}
+.salon ul{list-style:none;margin-top:1rem;display:grid;gap:.5rem}
+.salon li{display:flex;gap:.55rem;align-items:flex-start}
+.salon li .ic{color:var(--rose-d);margin-top:.32em}
+
+/* النطاق — صفوف */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:.85fr 1.65fr;gap:1.8rem;padding:1.25rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row h3{font-size:1.12rem;color:var(--teal-d);display:flex;gap:.55rem;align-items:center}
+.row p{color:#334f4b}
+
+/* السعر — أخضر فاتح + بطاقة بيضاء */
+.price-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.4rem;align-items:stretch}
+.price-card{background:#fff;border:2.5px solid var(--teal);border-radius:28px;padding:2.3rem}
+.price-card .amount{font-size:3.6rem;font-weight:700;color:var(--teal-d);line-height:1.3}
+.price-card .amount small{font-size:1.15rem}
+.price-card ul{list-style:none;margin-top:1rem}
+.price-card li{padding:.45rem 0;display:flex;gap:.6rem;align-items:flex-start}
+.price-card li .ic{color:var(--teal-d);margin-top:.3em}
+.side-card{background:var(--green-bg);border-radius:28px;padding:2.3rem;display:flex;flex-direction:column;justify-content:center;gap:.7rem}
+.side-card h3{color:var(--green-ink);font-size:1.18rem;display:flex;gap:.55rem;align-items:center}
+.side-card p{color:#234434;font-size:.99rem}
+
+/* أسئلة */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{font-weight:700;cursor:pointer;font-size:1.06rem;padding:1.05rem 0;min-height:52px;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{color:var(--teal-d);transition:transform .25s}
+.faq details[open ] summary .ic{transform:rotate(180deg)}
+.faq p{color:var(--muted);padding:0 0 1.1rem;max-width:46rem}
+
+/* ختام كحلي */
+.final{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:30px;
+  padding:2.8rem 2rem;text-align:center;margin:2.9rem 0 0}
+.final h2{color:#fff}
+.final p{color:var(--mint-txt);max-width:38rem;margin:0 auto 1.7rem}
+.final .btn.wa{background:#fff;border-color:#fff;color:#0b6e35}
+.final .btn.wa:hover{background:#e9f6ec}
+footer{padding:2.2rem 0 3rem;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem 2rem}
+footer nav{display:flex;gap:.4rem;flex-wrap:wrap}
+footer a{min-height:44px;display:inline-flex;align-items:center;padding:.3rem .6rem}
+@media(max-width:880px){
+  .pain-grid,.rare-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .extra-row,.price-grid,.salon{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:.3rem}
+  .panel{padding:1.6rem 1.25rem}
+  .hero{padding:2rem 1.4rem 1.8rem}
+  .salon .bd{padding:1.8rem 1.4rem}
+}
+@media(max-width:640px){
+  .topbar nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .topbar nav::-webkit-scrollbar{display:none}
+  .topbar nav a{white-space:nowrap}
+  section{padding-top:2.1rem}
+}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pulse-line path{animation:none;stroke-dashoffset:0;opacity:1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="./"><span class="mark" aria-hidden="true"><svg class="ic"><use href="../assets/icons.svg#i-calendar"/></svg></span> موعدي</a>
+    <nav aria-label="التنقل">
+      <a href="./">النظام الحي</a>
+      <a class="here" href="about.html">شرح النظام</a>
+      <a href="../">كل العروض</a>
+      <a href="../menu-qr/">سُفرة</a>
+      <a href="../excel-hr/">مسير</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <span class="sector"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-heart"/></svg> للعيادات والصالونات ومراكز التجميل في الخليج</span>
+    <h1>عميلك يحجز بنفسه، والإلغاء <span class="hl">يمتلئ وحده</span>، وأنت تستلم واتساب</h1>
+    <p class="lede">«موعدي» صفحة حجز عربية بهوية منشأتك: يختار العميل الخدمة والمختص واليوم والوقت من <b>المواعيد المتاحة فعلياً</b>، ويصلك الحجز كاملاً على واتساب. وإن كان وقته المفضل محجوزاً، لا يضيع: يدخل <b>قائمة انتظار ذكية</b> تصيد له أول إلغاء يناسبه.</p>
+    <svg class="pulse-line" viewBox="0 0 600 26" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 13 H150 L168 13 L182 3 L198 23 L210 13 H330 L348 13 L362 3 L378 23 L390 13 H600"/>
+    </svg>
+    <div class="hero-cta">
+      <a class="btn" href="./"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-play"/></svg> جرّب النظام الحي بنفسك</a>
+      <a class="btn wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%2F%20%D8%B5%D8%A7%D9%84%D9%88%D9%86%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20449%20%D8%B1.%D8%B3" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> اطلب نظامك على واتساب</a>
+    </div>
+    <div class="hero-points">
+      <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wallet"/></svg> <b>449 ر.س</b> مرة واحدة</span>
+      <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-clock"/></svg> تسليم <b>5 أيام</b></span>
+      <span><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-globe"/></svg> رابط لبايو إنستغرام وخرائط جوجل</span>
+    </div>
+  </header>
+
+  <main id="main">
+  <section>
+    <div class="panel p-pain">
+      <h2>ثلاث خسائر صامتة في يوم منشأتك</h2>
+      <p class="sub">لا تظهر في حساباتك، لكنها تخرج من جيبك كل أسبوع.</p>
+      <div class="pain-grid">
+        <div><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-phone-off"/></svg><h3>المكالمة التي لا تُرد</h3><p>العميل يتصل وقت الذروة فلا يجد رداً، فيحجز عند غيرك. صفحة الحجز تستقبل طلبه في أي ساعة، حتى وأنت مغلق.</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-calendar"/></svg><h3>الحجز المزدوج</h3><p>دفتر ورقي أو ذاكرة موظف تعني موعدين في وقت واحد وعميلاً غاضباً في الانتظار. هنا المتاح فقط يظهر قابلاً للحجز، والمحجوز مشطوب.</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-bell"/></svg><h3>إلغاء اللحظة الأخيرة</h3><p>عميل يلغي قبل ساعتين، فتبقى ساعة مختصك فارغة مدفوعة الأجر. هذه الخسارة بالذات صُممت الميزة النادرة أدناه لتمحوها.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel p-rare">
+      <span class="rare-badge"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-sparkle"/></svg> الميزة النادرة — جرّبها حية في النظام</span>
+      <h2>قائمة الانتظار الذكية: الإلغاء يمتلئ وحده</h2>
+      <p class="sub">صفحات الحجز المعتادة تعرض «محجوز» وتنتهي مهمتها. موعدي يحوّل المحجوز إلى باب: العميل يدخل الانتظار، والنظام يراقب الإلغاءات ويطابقها بذكاء، فيصل الفراغ إلى من يناسبه قبل أن يراه غيره.</p>
+      <div class="scenario">
+        <h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-calc"/></svg> هكذا تعمل، بمثال من النظام الحي نفسه</h3>
+        <ol>
+          <li>سارة تريد تنظيف أسنان (<b>45 دقيقة</b>) ووقتها المفضل محجوز، فتدخل قائمة الانتظار بضغطة.</li>
+          <li>عميل آخر يلغي موعده، فيتحرر فراغ <b>45 دقيقة</b> في اليوم نفسه.</li>
+          <li>النظام يفحص المنتظرين بالترتيب: من خدمته أطول من الفراغ يُتخطى بهدوء ويبقى في مكانه، ومن يناسبه الفراغ والمختص واليوم يصله العرض أولاً.</li>
+          <li>المقعد يُحجز لسارة مؤقتاً بمهلة تأكيد، فتقبل بضغطة ويثبت الموعد في تذكرتها ويصلك الحجز واتساب موسوماً «من قائمة الانتظار الذكية».</li>
+        </ol>
+      </div>
+      <div class="rare-grid">
+        <div><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-clock"/></svg><h3>مطابقة بالمدة لا بالحظ</h3><p>جلسة 90 دقيقة لا تُحشر في فراغ 45 دقيقة، فلا تتأخر مواعيد من بعدها ولا تُضغط جلستها.</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-users"/></svg><h3>احترام المختص المفضل</h3><p>من ينتظر مختصاً بعينه لا يصله فراغ عند غيره، ومن اختار «أقرب موعد» يصله أول فراغ يناسبه.</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-shield"/></svg><h3>مهلة عادلة وشفافة</h3><p>العرض بمهلة تأكيد واضحة، وإن رُفض أو فاتت انتقل للمنتظر التالي المناسب تلقائياً، وسجل المطابقة يشرح كل قرار.</p></div>
+      </div>
+      <a class="btn" href="./#waitPanel" style="margin-top:1.5rem;background:var(--honey-btn);border-color:var(--honey-btn)"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-play"/></svg> جرّب صيد الإلغاء بنفسك في النظام الحي</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel p-how">
+      <h2>كيف يعمل من رابطك إلى موعد مؤكد</h2>
+      <p class="sub">أربع خطوات قصيرة لعميلك، وتذكرة موعد تُبنى أمامه خطوة بخطوة حتى يضغط التأكيد.</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>يختار الخدمة</h3><p>خدماتك بأسعارها ومددها وأقسامها، وتعليمات تحضير كل خدمة تظهر فور اختيارها.</p></div>
+        <div class="step"><span class="n">2</span><h3>يختار المختص</h3><p>أطباؤك أو مختصاتك بصورهم وتخصصاتهم، أو «أقرب موعد متاح» لمن يستعجل.</p></div>
+        <div class="step"><span class="n">3</span><h3>يختار اليوم والوقت</h3><p>أيام وساعات عملك الفعلية، المحجوز مشطوب ويفتح الانتظار الذكي، وأيام الإغلاق مقفلة.</p></div>
+        <div class="step"><span class="n">4</span><h3>يصلك واتساب</h3><p>حجز مكتوب كامل: الخدمة والمختص والموعد والاسم والجوال وموعد التذكير المطلوب.</p></div>
+      </div>
+      <div class="extra-row">
+        <div class="extra prep"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-file"/></svg>
+          <div><h3>تعليمات تحضير بحسب الخدمة</h3><p>«أوقف المقشرات قبل الهيدرافيشل بثلاثة أيام»، «احلقي قبل الليزر بيوم» — تظهر لعميلك عند الحجز وتصله مع التأكيد، فيصل جاهزاً ولا يضيع وقت الجلسة.</p></div></div>
+        <div class="extra remind"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-bell"/></svg>
+          <div><h3>تذكير يقلل عدم الحضور</h3><p>عميلك يختار تذكيره: قبل الموعد بيوم، أو بساعتين، أو الاثنين. يصلك اختياره مع الحجز، فتذكيره رسالة واحدة منك في وقتها.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="salon">
+      <div class="ph"><img src="../assets/img/salon.webp" width="900" height="675" alt="صالون تجميل حديث بمرايا ومقاعد مرتبة — صورة توضيحية" loading="lazy" decoding="async"></div>
+      <div class="bd">
+        <span class="sector"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-scissors"/></svg> صالون أو مركز تجميل؟</span>
+        <h2>نفس النظام، بروح تناسب عميلاتك</h2>
+        <p>بدّل في النظام الحي إلى وضع «صالون» لتراه بنفسك: هوية وردية، خدمات شعر وبشرة وأظافر بمددها الحقيقية، وخصوصية كاملة — الحجز بالاسم والجوال فقط.</p>
+        <ul>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> باقات وبروتين وصبغات بمدد طويلة تُطابقها قائمة الانتظار بدقة</li>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> اختيار المختصة المفضلة أو أقرب موعد متاح</li>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> رابط في بايو إنستغرام يحوّل المتابعات إلى حجوزات</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ماذا تستلم بالضبط</h2>
+    <p class="sub">نطاق مكتوب وواضح، بلا مفاجآت.</p>
+    <div class="rows">
+      <div class="row"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-sparkle"/></svg> نظام حجز بهويتك</h3><p>اسم منشأتك وألوانها وصورها، عربي كامل مصمم للجوال أولاً، برابط خاص تشاركه في بايو إنستغرام وخرائط جوجل وعند الاستقبال.</p></div>
+      <div class="row"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-users"/></svg> خدماتك ومختصوك</h3><p>حتى 12 خدمة بأسعارها ومددها وتعليمات تحضيرها، وحتى 6 أطباء أو مختصات بصورهم وتخصصاتهم.</p></div>
+      <div class="row"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-bell"/></svg> قائمة الانتظار الذكية</h3><p>مطابقة الإلغاءات بالمدة والمختص واليوم، عرض بمهلة تأكيد، وانتقال تلقائي للمنتظر التالي عند الرفض.</p></div>
+      <div class="row"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-clock"/></svg> مواعيدك الحقيقية</h3><p>ساعات عملك وأيام إغلاقك وإجازاتك مضبوطة في النظام، فلا يصلك حجز في وقت لا تعمل فيه.</p></div>
+      <div class="row"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> حجز يصل واتساب</h3><p>كل حجز رسالة مرتبة إلى رقم منشأتك، ومعه موعد التذكير الذي اختاره العميل وتعليمات التحضير التي وصلته.</p></div>
+      <div class="row"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-shield"/></svg> تعديل ودعم</h3><p>جولتا تعديل ضمن النطاق، ودعم إصلاح أي خطأ لمدة 14 يوماً، وشرح كيف تطلب تغيير الأسعار أو المواعيد لاحقاً.</p></div>
+      <div class="row"><h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-x"/></svg> ما لا يشمله السعر</h3><p>الدفع الإلكتروني المسبق، وملفات المرضى الطبية، ونظام إدارة عيادة متكامل. تُتفق منفصلة إن احتجتها، ولا أبيعك ما لا تحتاجه.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>سعر الإطلاق</h2>
+    <p class="sub">أبني أول أعمالي في السوق الخليجي، فالسعر الآن أقل مما سيكون عليه لاحقاً والجودة كاملة كما في النظام الحي. جرّبه واحكم بنفسك.</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <div>نظام حجز كامل لمنشأة واحدة</div>
+        <div class="amount num">449 <small>ر.س</small></div>
+        <div style="color:var(--muted)">مرة واحدة، وبلا اشتراك شهري · ≈ 120 دولاراً</div>
+        <ul>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> تسليم خلال 5 أيام من استلام الخدمات والمواعيد والصور</li>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> الدفع على مرحلتين: نصف للبدء، ونصف عند اعتمادك النتيجة</li>
+          <li><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-check"/></svg> فرع إضافي بنفس الهوية: 199 ر.س</li>
+        </ul>
+        <a class="btn wa" style="margin-top:1.3rem" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%D9%8A%20%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%AA%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B7%D9%84%D8%A7%D9%82%20449%20%D8%B1.%D8%B3.%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A7%D9%84%D9%8A%D8%A9%D8%9F" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> ابدأ على واتساب</a>
+      </div>
+      <div class="side-card">
+        <h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-globe"/></svg> خارج السعودية؟</h3>
+        <p>يُبنى بعملة بلدك في الإمارات وعمان والكويت والبحرين، وساعات عملك وأيام إغلاقك كما هي عندك.</p>
+        <h3><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-heart"/></svg> لماذا تثق بالتجربة؟</h3>
+        <p>لأنك لا تشتري وصفاً: النظام الحي أمامك يعمل بكامل خطواته وقائمة انتظاره، ونسختك تُبنى بنفس الأسلوب لخدماتك الحقيقية.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>أسئلة صاحب المنشأة</h2>
+    <details><summary>ماذا تحتاج مني للبدء؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>قائمة خدماتك وأسعارها ومددها، أسماء الأطباء أو المختصات وتخصصاتهم وصورهم إن رغبت، ساعات العمل وأيام الإغلاق، ورقم الواتساب الذي تستقبل عليه الحجوزات. أبني النموذج الأول بهويتك لتعتمده قبل الإكمال.</p></details>
+    <details><summary>كيف تعمل قائمة الانتظار الذكية عندي فعلياً؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>عميلك الذي لم يجد وقته يدخل الانتظار باسمه وجوال وخدمته. عند إلغاء موعد، يطابق النظام الفراغ مع المنتظرين بالترتيب مراعياً مدة الخدمة والمختص المفضل واليوم، ويعرض المقعد على أول مناسب بمهلة تأكيد. في النموذج الحي زر محاكاة يريك القرار كاملاً بسجل مكتوب.</p></details>
+    <details><summary>كيف تُمنع الحجوزات المزدوجة؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>النظام يعرض الأوقات المتاحة فقط ويشطب المحجوز ضمن جدولك المضبوط. وعند وصول حجز على واتساب تؤكده أنت، فتبقى الكلمة الأخيرة لك قبل تثبيت أي موعد.</p></details>
+    <details><summary>هل يحتاج العميل إنشاء حساب؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>يختار الخدمة والوقت ويكتب اسمه ورقم جواله فقط، فيصل الحجز إلى واتسابك. كل خطوة إضافية تقلل إتمام الحجز، لذلك أبقيناها أربع خطوات قصيرة.</p></details>
+    <details><summary>أريد دفعاً مسبقاً لتقليل عدم الحضور، هل يمكن؟ <svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-chev"/></svg></summary><p>ممكن كمرحلة ثانية باتفاق منفصل وبوابة دفع بحساب منشأتك. أبدأ معك بالحجز عبر واتساب وقائمة الانتظار والتذكير لأنها الأسرع إطلاقاً، ثم نضيف الدفع إن أثبتت الحجوزات حاجتك إليه.</p></details>
+  </section>
+
+  <section>
+    <div class="final">
+      <h2>مواعيدك تُحجز في أي ساعة، وإلغاءاتك تمتلئ وحدها</h2>
+      <p>أرسل لي خدماتك ومواعيد عملك على واتساب، وأرد بخطة قصيرة وسعر ثابت قبل أن تدفع شيئاً.</p>
+      <a class="btn wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%87%D8%B0%D9%87%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%85%D9%86%D8%B4%D8%A3%D8%AA%D9%8A%20%D9%88%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%B9%D9%85%D9%84%D9%8A%D8%8C%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%D9%8A" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> أرسل خدماتك الآن</a>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <span>موعدي، من عبد العليم الرفيد، مطوّر عربي مستقل. «عيادات نقاء» و«صالون لؤلؤة» نموذجان تجريبيان والصور توضيحية موثقة المصدر، ونسختك تُبنى باسم منشأتك وخدماتك الحقيقية.</span>
+    <nav aria-label="عروض أخرى"><a href="./">النظام الحي</a><a href="../">كل العروض</a><a href="../menu-qr/">سُفرة للمطاعم</a><a href="../excel-hr/">مسير للرواتب</a></nav>
+  </footer>
+</div>
+</body>
+</html>

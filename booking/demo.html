@@ -5,17 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>عيادات نقاء — حجز موعد (نموذج تجريبي)</title>
 <meta name="description" content="نموذج تجريبي لصفحة حجز عربية للعيادات والصالونات: اختر الخدمة والطبيب والموعد، ويصلك التأكيد عبر واتساب.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/favicon-booking.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-booking.png">
+<meta property="og:title" content="عيادات نقاء — حجز موعد (نموذج تجريبي)">
+<meta property="og:description" content="نموذج حي لصفحة حجز عربية: اختر الخدمة والطبيب والموعد، ويصلك التأكيد عبر واتساب.">
+<meta property="og:image" content="https://alrfide.github.io/gulf-offers/assets/img/og-booking.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/shared.css">
 <style>
-:root{--navy:#0d2b3e;--teal:#0e7c7b;--teal-d:#0a5f5e;--mint:#e7f3f1;--paper:#f7faf9;--line:#d8e6e3;--muted:#5d7370;--amber:#d98a1f}
+:root{--navy:#0d2b3e;--teal:#0e7c7b;--teal-d:#0a5f5e;--mint:#e7f3f1;--paper:#f7faf9;--line:#d8e6e3;--muted:#47635e;--amber:#d98a1f}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Readex Pro",system-ui,sans-serif;background:var(--paper);color:var(--navy);overflow-x:hidden;line-height:1.75}
 img{max-width:100%;display:block}
 button{font-family:inherit;cursor:pointer}
 .demo-flag{background:var(--navy);color:#cfe6e2;text-align:center;font-size:.82rem;padding:.45rem 1rem}
-.demo-flag a{color:#7fd1c8;font-weight:600}
+.demo-flag a{display:inline-block;padding:.45rem .3rem;color:#7fd1c8;font-weight:600}
 .wrap{width:min(1080px,100%);margin:0 auto;padding:0 1.2rem}
 header.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
 .brand{display:flex;align-items:center;gap:.65rem;font-weight:700;font-size:1.35rem}
@@ -55,17 +60,17 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .doc p{color:var(--muted);font-size:.83rem}
 .days{display:flex;gap:.55rem;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:none}
 .days::-webkit-scrollbar{display:none}
-.day{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:.6rem .95rem;text-align:center;min-width:76px;transition:.25s}
+.day{min-height:64px;flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:.6rem .95rem;text-align:center;min-width:76px;transition:.25s}
 .day small{display:block;color:var(--muted);font-size:.78rem}
 .day b{font-size:1.05rem}
 .day.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
 .day.sel small{color:#b9d4d1}
 .day:disabled{opacity:.38;cursor:default}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:.55rem}
-.slot{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:.6rem .3rem;font-weight:600;transition:.2s}
+.slot{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:.68rem .3rem;min-height:50px;font-weight:600;transition:.2s}
 .slot:hover:not(:disabled){border-color:var(--teal)}
 .slot.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
-.slot:disabled{background:#eef2f1;color:#a7b8b4;text-decoration:line-through;cursor:default}
+.slot:disabled{background:#edf2f1;color:#6e857f;text-decoration:line-through;cursor:default}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
 .field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
 .field input{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:.75rem .95rem;font-family:inherit;font-size:1rem;background:#fff}
@@ -73,9 +78,9 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .summary{margin-top:1.8rem;background:var(--mint);border-radius:18px;padding:1.1rem 1.3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;align-items:center}
 .summary .txt{font-weight:600}
 .summary .txt span{color:var(--muted);font-weight:400}
-.confirm{width:100%;margin-top:1rem;background:#1faa55;color:#fff;border:none;border-radius:16px;padding:1.05rem;font-size:1.08rem;font-weight:700;transition:.25s}
-.confirm:disabled{background:#b7c8c4;cursor:default}
-.confirm:not(:disabled):hover{background:#178a44}
+.confirm{width:100%;margin-top:1rem;background:#0f7a3e;display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:58px;color:#fff;border:none;border-radius:16px;padding:1.05rem;font-size:1.08rem;font-weight:700;transition:.25s}
+.confirm:disabled{background:#7d938e;cursor:default}
+.confirm:not(:disabled):hover{background:#0b6e35}
 .note{color:var(--muted);font-size:.85rem;text-align:center;margin-top:.6rem}
 footer{background:var(--navy);color:#b9d4d1;padding:2.2rem 0;text-align:center;font-size:.92rem}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.hero-photo img{height:280px}.fields{grid-template-columns:1fr}.book{padding:1.3rem}}
@@ -86,13 +91,13 @@ footer{background:var(--navy);color:#b9d4d1;padding:2.2rem 0;text-align:center;f
 
 <div class="wrap">
   <header class="top">
-    <div class="brand"><span class="mark">ن</span> عيادات نقاء</div>
+    <div class="brand"><span class="mark"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-heart"/></svg></span> عيادات نقاء</div>
     <div class="loc">جدة · حي الروضة<br>السبت – الخميس، 10 ص – 10 م</div>
   </header>
 
   <section class="hero">
     <div>
-      <h1>موعدك القادم… <span>محجوز في دقيقة</span>، بلا مكالمات وبلا انتظار على الخط</h1>
+      <h1>موعدك القادم <span>محجوز في دقيقة</span> من جوالك</h1>
       <p>اختر الخدمة والطبيب والوقت الذي يناسبك من المواعيد المتاحة فعلياً، ويصلنا حجزك على واتساب فوراً لنؤكده لك. أسنان وجلدية وتجميل تحت سقف واحد.</p>
       <div class="facts">
         <div><b>3</b><span>تخصصات في مكان واحد</span></div>
@@ -101,7 +106,7 @@ footer{background:var(--navy);color:#b9d4d1;padding:2.2rem 0;text-align:center;f
       </div>
     </div>
     <figure class="hero-photo">
-      <img src="../assets/img/photo-1622253692010-333f2da6031d.jpg" alt="طبيب في عيادات نقاء" onerror="this.src='../assets/img/photo-1559839734-2b71ea197ec2.jpg'">
+      <img src="../assets/img/clinic.webp" width="1280" height="860" alt="عيادة حديثة مضيئة جاهزة لاستقبال العملاء" fetchpriority="high">
       <figcaption><b>المواعيد المعروضة محدّثة:</b> ما تراه متاحاً هو متاح فعلاً، والمحجوز يظهر مشطوباً.</figcaption>
     </figure>
   </section>
@@ -130,7 +135,7 @@ footer{background:var(--navy);color:#b9d4d1;padding:2.2rem 0;text-align:center;f
       <div class="txt" id="summaryTxt">اختر الخدمة والطبيب والموعد ليظهر ملخص حجزك هنا</div>
       <div class="txt" id="summaryPrice"></div>
     </div>
-    <button class="confirm" id="confirmBtn" disabled>تأكيد الحجز عبر واتساب</button>
+    <button class="confirm" id="confirmBtn" disabled><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> تأكيد الحجز عبر واتساب</button>
     <p class="note">في النموذج التجريبي تصل الرسالة موسومة «تجربة حجز» إلى مطوّر العرض، وفي نسختك تصل إلى رقم عيادتك مباشرة.</p>
   </section>
 </div>
@@ -147,10 +152,10 @@ const SERVICES = [
   {id:"laser", name:"ليزر إزالة شعر — جلسة", desc:"منطقة واحدة، جهاز تبريد مدمج", price:349, mins:40, dept:"تجميل"}
 ];
 const DOCTORS = [
-  {id:"any",  name:"أقرب موعد متاح", spec:"أي مختص متفرغ", img:"../assets/img/photo-1576091160399-112ba8d25d1d.jpg"},
-  {id:"d1",   name:"د. خالد الشمري", spec:"طب وتجميل الأسنان", img:"../assets/img/photo-1622253692010-333f2da6031d.jpg"},
-  {id:"d2",   name:"د. ريم القحطاني", spec:"جلدية وتجميل", img:"../assets/img/photo-1559839734-2b71ea197ec2.jpg"},
-  {id:"d3",   name:"أ. نورة الدوسري", spec:"أخصائية بشرة وليزر", img:"../assets/img/photo-1596462502278-27bfdc403348.jpg"}
+  {id:"any",  name:"أقرب موعد متاح", spec:"أي مختص متفرغ", img:"../assets/img/doctor-any.webp"},
+  {id:"d1",   name:"د. خالد الشمري", spec:"طب وتجميل الأسنان", img:"../assets/img/doctor-m.webp"},
+  {id:"d2",   name:"د. ريم القحطاني", spec:"جلدية وتجميل", img:"../assets/img/doctor-f.webp"},
+  {id:"d3",   name:"أ. نورة الدوسري", spec:"أخصائية بشرة وليزر", img:"../assets/img/specialist-f.webp"}
 ];
 const TIMES = ["10:00 ص","10:45 ص","11:30 ص","12:15 م","1:00 م","4:00 م","4:45 م","5:30 م","6:15 م","7:00 م","7:45 م","8:30 م"];
 const state = {svc:null, doc:DOCTORS[0], day:null, time:null};
@@ -169,7 +174,7 @@ SERVICES.forEach(s => {
 DOCTORS.forEach(d => {
   const b = document.createElement("button");
   b.className = "doc" + (d.id === "any" ? " sel" : ""); b.dataset.id = d.id;
-  b.innerHTML = `<img src="${d.img}" alt="${d.name}" onerror="this.style.display='none'">
+  b.innerHTML = `<img src="${d.img}" width="800" height="600" loading="lazy" decoding="async" alt="${d.name}" onerror="this.style.display='none'">
     <span><h3>${d.name}</h3><p>${d.spec}</p></span>`;
   b.onclick = () => { state.doc = d; mark(docEl, b); renderSlots(); update(); };
   docEl.appendChild(b);

@@ -5,18 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مسير الرواتب — تنظيف وحساب رواتب الموظفين (نموذج تجريبي يعمل)</title>
 <meta name="description" content="أداة عربية تعمل في المتصفح: الصق بيانات موظفيك الفوضوية من Excel، فتُنظَّف وتُحسب الرواتب الصافية وتُصدَّر ملفاً نظيفاً.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/favicon-excel.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-excel.png">
+<meta property="og:title" content="مسير الرواتب — تنظيف وحساب رواتب الموظفين (نموذج يعمل)">
+<meta property="og:description" content="أداة عربية تعمل في المتصفح: الصق بيانات موظفيك فتُنظَّف وتُحسب الرواتب الصافية.">
+<meta property="og:image" content="https://alrfide.github.io/gulf-offers/assets/img/og-excel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/shared.css">
 <style>
-:root{--ink:#10231a;--green:#14663f;--green-d:#0d4d2e;--lime:#b7e4c7;--paper:#f4f7f2;--line:#d3e0d2;--muted:#5c7263;--amber:#b97a10;--red:#b3402e}
+:root{--ink:#10231a;--green:#14663f;--green-d:#0d4d2e;--lime:#b7e4c7;--paper:#f4f7f2;--line:#d3e0d2;--muted:#4c6653;--amber:#b97a10;--red:#b3402e}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:
   linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
   background-size:44px 44px;background-color:var(--paper);color:var(--ink);overflow-x:hidden;line-height:1.75}
 button{font-family:inherit;cursor:pointer}
 .demo-flag{background:var(--ink);color:#cfe8d8;text-align:center;font-size:.82rem;padding:.45rem 1rem}
-.demo-flag a{color:#8fe3ae;font-weight:600}
+.demo-flag a{display:inline-block;padding:.45rem .3rem;color:#8fe3ae;font-weight:600}
 .wrap{width:min(1140px,100%);margin:0 auto;padding:0 1.2rem}
 header{padding:2.2rem 0 1.4rem}
 .eyebrow{color:var(--green);font-weight:700;font-size:.9rem}
@@ -29,13 +34,14 @@ h1 span{color:var(--green)}
 textarea{width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:14px;padding:.9rem;font-family:"IBM Plex Mono",monospace;font-size:.86rem;direction:rtl;background:#fbfdfb}
 textarea:focus{outline:2px solid var(--green)}
 .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
-.btn{border:none;border-radius:999px;padding:.8rem 1.7rem;font-weight:700;font-size:.98rem;transition:.25s}
+.btn{border:none;border-radius:999px;padding:.85rem 1.7rem;min-height:52px;display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.98rem;transition:.25s}
 .btn.primary{background:var(--green);color:#fff}
 .btn.primary:hover{background:var(--green-d)}
 .btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--green)}
-.btn.wa{background:#1faa55;color:#fff;text-decoration:none;display:inline-block}
-label.file{display:inline-block;border:1.5px dashed var(--green);color:var(--green-d);border-radius:999px;padding:.75rem 1.5rem;font-weight:700;cursor:pointer;background:#f2f9f3}
+.btn.wa{background:#0f7a3e;color:#fff;text-decoration:none}
+.btn.wa:hover{background:#0b6e35}
+label.file{display:inline-flex;align-items:center;gap:.5rem;min-height:52px;border:1.5px dashed var(--green);color:var(--green-d);border-radius:999px;padding:.75rem 1.5rem;font-weight:700;cursor:pointer;background:#f2f9f3}
 label.file input{display:none}
 .report{display:none;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem}
 .report.show{display:flex}
@@ -49,7 +55,7 @@ th{background:var(--ink);color:#dff2e4;padding:.75rem .8rem;text-align:right;fon
 td{padding:.6rem .8rem;border-top:1px solid var(--line);white-space:nowrap}
 tbody tr:nth-child(even){background:#f7fbf7}
 .num{font-family:"IBM Plex Mono",monospace;direction:ltr;text-align:left}
-td input{width:64px;border:1.5px solid var(--line);border-radius:9px;padding:.3rem .45rem;font-family:"IBM Plex Mono",monospace;text-align:center}
+td input{width:70px;min-height:44px;border:1.5px solid var(--line);border-radius:9px;padding:.3rem .45rem;font-family:"IBM Plex Mono",monospace;text-align:center}
 .net{font-weight:700;color:var(--green-d)}
 tfoot td{background:#eef6ee;font-weight:700}
 .empty{color:var(--muted);text-align:center;padding:2rem 1rem}
@@ -63,8 +69,8 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;text-align:center}
 
 <div class="wrap">
   <header>
-    <span class="eyebrow">لأصحاب المنشآت ومسؤولي الموارد البشرية في الخليج</span>
-    <h1>مسير الرواتب: من ملف Excel فوضوي… <span>إلى رواتب صافية جاهزة</span></h1>
+    <span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-table"/></svg> لأصحاب المنشآت ومسؤولي الموارد البشرية في الخليج</span>
+    <h1>مسير الرواتب: من ملف Excel فوضوي <span>إلى رواتب صافية جاهزة</span></h1>
     <p class="lede">الصق بيانات موظفيك كما هي — أرقام عربية، مسافات زائدة، مكررات، هواتف بصيغ مختلفة — وستنظّفها الأداة، وتوحّد الهواتف، وتحسب صافي كل راتب بعد البدلات والخصومات وأيام الغياب، ثم تصدّر لك ملفاً نظيفاً يفتح في Excel بعربية سليمة.</p>
   </header>
 
@@ -73,11 +79,11 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;text-align:center}
     <p class="hint">الأعمدة المتوقعة: الاسم، الجوال، الراتب الأساسي، البدلات، الخصومات، أيام الغياب. يفصل بينها فاصلة أو Tab كما تنسخ من Excel مباشرة. جرّب أولاً بالبيانات التجريبية الفوضوية لتقارن قبل وبعد.</p>
     <textarea id="input" spellcheck="false" aria-label="بيانات الموظفين"></textarea>
     <div class="actions">
-      <button class="btn primary" id="runBtn">نظّف واحسب الرواتب</button>
+      <button class="btn primary" id="runBtn"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-calc"/></svg> نظّف واحسب الرواتب</button>
       <button class="btn ghost" id="sampleBtn">تحميل بيانات تجريبية فوضوية</button>
       <label class="file">أو ارفع ملف CSV<input type="file" id="fileInput" accept=".csv,.txt,.tsv"></label>
     </div>
-    <div class="report" id="report"></div>
+    <div class="report" id="report" aria-live="polite"></div>
   </section>
 
   <section class="panel">
@@ -95,8 +101,8 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;text-align:center}
       <p class="empty" id="emptyMsg">لم تُحسب بيانات بعد — اضغط «نظّف واحسب الرواتب».</p>
     </div>
     <div class="actions">
-      <button class="btn primary" id="exportBtn" disabled style="opacity:.45">تصدير الملف النظيف CSV</button>
-      <a class="btn wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AC%D8%B1%D8%A8%D8%AA%20%D9%86%D9%85%D9%88%D8%AF%D8%AC%20%D9%85%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B1%D9%88%D8%A7%D8%AA%D8%A8%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B3%D8%AE%D8%A9%20%D9%85%D8%B6%D8%A8%D9%88%D8%B7%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%86%D8%B4%D8%A3%D8%AA%D9%8A" target="_blank" rel="noopener">أريد نسخة لمنشأتي</a>
+      <button class="btn primary" id="exportBtn" disabled style="opacity:.45"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-download"/></svg> تصدير الملف النظيف CSV</button>
+      <a class="btn wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AC%D8%B1%D8%A8%D8%AA%20%D9%86%D9%85%D9%88%D8%AF%D8%AC%20%D9%85%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B1%D9%88%D8%A7%D8%AA%D8%A8%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B3%D8%AE%D8%A9%20%D9%85%D8%B6%D8%A8%D9%88%D8%B7%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%86%D8%B4%D8%A3%D8%AA%D9%8A" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-wa"/></svg> أريد نسخة لمنشأتي</a>
     </div>
   </section>
 

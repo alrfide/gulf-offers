@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alrfide.github.io/gulf-offers/sitemap.xml

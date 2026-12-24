@@ -45,7 +45,7 @@ h1,h2{text-wrap:balance}
   .topbar{flex-wrap:nowrap!important;gap:.5rem!important}
   .topbar nav{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:.15rem!important}
   .topbar nav::-webkit-scrollbar{display:none}
-  .topbar nav a{white-space:nowrap;padding:.5rem .6rem!important;font-size:.85rem!important}
+  .topbar nav a{white-space:nowrap;padding:.5rem .6rem!important;font-size:.85rem!important;display:inline-flex;align-items:center;min-height:44px}
   .logo{font-size:1.3rem!important;white-space:nowrap}
   .brand{font-size:1rem!important;white-space:nowrap}
 }

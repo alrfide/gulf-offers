@@ -6,7 +6,6 @@ These are illustrative stock photos, not photos of any client's business.
 
 | File | Unsplash photo ID | Subject |
 |---|---|---|
-| restaurant-interior.webp | photo-1555396273-367ea4eb4db5 | Bright cafe/restaurant interior |
 | grill-platter.webp | photo-1555939594-58d7cb561ad1 | Grilled skewers platter overhead |
 | kabsa.webp | photo-1563379091339-03b21ab4a4f8 | Spiced rice bowls |
 | mandi.webp | photo-1631515243349-e0cb75fb8d3a | Chicken over spiced rice bowl |

@@ -115,8 +115,8 @@ footer nav a:hover{background:#e7f0e7;color:var(--ink)}
 @media(max-width:440px){.steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.btn,.back-btn{transition:none}}
 </style>
-</head>
-<body>
+<style>.skip-link{position:absolute;inset-inline-start:12px;top:-60px;z-index:99;background:#0F766E;color:#fff;padding:10px 16px;border-radius:0 0 10px 10px;font-weight:700;text-decoration:none;transition:top .2s}.skip-link:focus{top:0}</style></head>
+<body><a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 <div class="wrap">
   <header class="topbar">
     <a class="logo" href="index.html"><span class="mark"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-table"/></svg></span>
@@ -124,7 +124,7 @@ footer nav a:hover{background:#e7f0e7;color:var(--ink)}
     <a class="back-btn" href="index.html"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-calc"/></svg> افتح النظام وجرّبه حياً</a>
   </header>
 
-  <div class="hero">
+  <div class="hero" id="main" tabindex="-1">
     <span class="sector"><svg class="ic" aria-hidden="true"><use href="../assets/icons.svg#i-users"/></svg> للمنشآت الصغيرة ومسؤولي الموارد البشرية في الخليج</span>
     <h1>رواتب موظفيك تخرج
       <span class="u">مدقّقة قبل الصرف<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 Q 60 2 110 7 T 198 5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>
